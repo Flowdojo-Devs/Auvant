@@ -24,6 +24,7 @@ Last updated: 2026-12-16.
 | `next@16.2.6` had critical advisories | Upgraded `next` and `eslint-config-next` to 16.5.2; no critical advisories remain |
 | `npm audit fix` moved `next-sanity` to 13.5 and broke build and typecheck | Pinned `next-sanity` to `~13.0` |
 | Ship Studio dev server exited with `Invalid Option: --port` | `dev` script forwards arguments to `next dev` |
+| Ship Studio dev server exited with `Task not found: ""next:dev"` (it runs the `dev` script without a shell, so quotes stay literal) | `dev` is now `node scripts/dev.mjs`; keep quotes out of it |
 | Lint error: `<a>` used for internal links in `Footer.jsx` | Replaced with `next/link` |
 | Unused `eslint-disable` comments in two SEO components | Removed |
 | Two lockfiles (`yarn.lock` and `package-lock.json`) | Removed `yarn.lock`; the project uses npm |

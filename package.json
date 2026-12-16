@@ -3,8 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "next:dev": "next dev --turbopack",
-    "dev": "npm-run-all --parallel --race \"next:dev -- {@}\" watch-typegen --",
+    "dev": "node scripts/dev.mjs",
     "build": "npm run sanity:typegen && next build",
     "start": "next start",
     "lint": "eslint",
