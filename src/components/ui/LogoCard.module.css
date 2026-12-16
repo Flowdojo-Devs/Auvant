@@ -1,0 +1,19 @@
+.card {
+  display: flex;
+  height: 100%;
+  min-height: 6.25rem;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1rem;
+  transition: background-color 0.3s;
+}
+.logo {
+  width: 100%;
+  transition: filter 0.3s;
+}
+.card:hover {
+  background: #426a45;
+}
+.card:hover .logo {
+  filter: brightness(0) invert(1);
+}

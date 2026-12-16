@@ -1,0 +1,143 @@
+/*
+  Sizes are in --u, one pixel of the 1440px design. Below 75rem the cards stack
+  under the rings; from there up they sit at both sides, joined by the lines.
+*/
+.wrap {
+  container-type: inline-size;
+}
+.stage {
+  --u: 0.0625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.orbit {
+  position: relative;
+  width: 100%;
+  max-width: 34.4375rem;
+  margin-inline: auto;
+}
+.core {
+  position: absolute;
+  left: 30.4%;
+  top: 19.7%;
+  width: 42.1%;
+}
+.dashed { animation: march 1.6s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -16; } }
+.link { display: none; }
+.line { stroke: var(--color-border); transition: stroke 0.3s; }
+.dot { fill: var(--color-neutral-10); stroke: var(--color-green); transition: fill 0.3s; }
+.cards {
+  display: grid;
+  gap: 1rem;
+}
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 24);
+  padding: calc(var(--u) * 24);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+.icon {
+  display: flex;
+  padding: calc(var(--u) * 6);
+  border-radius: 0.5rem;
+  background: linear-gradient(#f5f5f5, #fff);
+  box-shadow: 0 0.25rem 0.5rem #67676714;
+  transition: background-color 0.3s;
+}
+.icon img { width: calc(var(--u) * 24); filter: brightness(0); transition: filter 0.3s; }
+.copy { display: grid; gap: calc(var(--u) * 12); }
+.copy h3 {
+  font-family: var(--font-body);
+  font-size: calc(var(--u) * 18);
+  line-height: 1.111;
+  text-transform: capitalize;
+  color: var(--color-primary);
+}
+.copy p { font-size: calc(var(--u) * 15); line-height: 1.333; color: var(--color-muted); }
+
+/* the first card of the design is how a card looks on hover */
+.card:hover {
+  border-color: var(--color-green);
+  background: var(--color-neutral-10);
+  box-shadow: 0 0 0 0.25rem #65a3581a;
+}
+.card:hover .icon { background: var(--color-green); }
+.card:hover .icon img { filter: brightness(0) invert(1); }
+.stage:has([data-card="0"] > div:hover) [data-link="0"] path { stroke: var(--color-green); }
+.stage:has([data-card="0"] > div:hover) [data-link="0"] circle { fill: var(--color-green); }
+.stage:has([data-card="1"] > div:hover) [data-link="1"] path { stroke: var(--color-green); }
+.stage:has([data-card="1"] > div:hover) [data-link="1"] circle { fill: var(--color-green); }
+.stage:has([data-card="2"] > div:hover) [data-link="2"] path { stroke: var(--color-green); }
+.stage:has([data-card="2"] > div:hover) [data-link="2"] circle { fill: var(--color-green); }
+.stage:has([data-card="3"] > div:hover) [data-link="3"] path { stroke: var(--color-green); }
+.stage:has([data-card="3"] > div:hover) [data-link="3"] circle { fill: var(--color-green); }
+
+/* entrance: each line is drawn, then its card arrives */
+.slot { opacity: 0; translate: 0 1.25rem; }
+.stage[data-seen] .slot {
+  opacity: 1;
+  translate: none;
+  transition: opacity 0.5s, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(0.2s + var(--n) * 0.18s);
+}
+
+@media (min-width: 34rem) {
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 75rem) {
+  .stage {
+    --u: min(0.0625rem, 100cqw / 1251);
+    display: block;
+    position: relative;
+    width: calc(var(--u) * 1251);
+    height: calc(var(--u) * 462);
+    margin-inline: auto;
+  }
+  .orbit {
+    position: absolute;
+    left: calc(var(--u) * 350);
+    top: 0;
+    width: calc(var(--u) * 551);
+    max-width: none;
+  }
+  .link { display: inline; }
+  .cards { display: contents; }
+  .slot {
+    position: absolute;
+    width: calc(var(--u) * 350);
+    height: calc(var(--u) * 184);
+    left: 0;
+    top: calc(var(--u) * 53);
+  }
+  .slot[data-card="1"], .slot[data-card="3"] { top: calc(var(--u) * 253); }
+  .slot[data-card="2"], .slot[data-card="3"] { left: calc(var(--u) * 901); }
+
+  .line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .dot { opacity: 0; }
+  .stage[data-seen] .line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s ease-in-out calc(0.2s + var(--n) * 0.55s), stroke 0.3s;
+  }
+  .stage[data-seen] .dot {
+    opacity: 1;
+    transition: opacity 0.2s calc(0.2s + var(--n) * 0.55s), fill 0.3s;
+  }
+  .stage[data-seen] .slot { transition-delay: calc(0.65s + var(--n) * 0.55s); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashed { animation: none; }
+  .slot { opacity: 1; translate: none; }
+  .line { stroke-dashoffset: 0; }
+  .dot { opacity: 1; }
+  .stage[data-seen] .slot,
+  .stage[data-seen] .line,
+  .stage[data-seen] .dot { transition: none; }
+}

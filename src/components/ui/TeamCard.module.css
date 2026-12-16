@@ -1,0 +1,12 @@
+.frame {
+  position: relative;
+  aspect-ratio: 305 / 400;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: linear-gradient(var(--color-green), var(--color-green-deep));
+}
+.photo,
+.glow {
+  object-fit: cover;
+  pointer-events: none;
+}

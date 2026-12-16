@@ -1,0 +1,29 @@
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 29.75rem;
+  padding: 2rem 1rem;
+  background: var(--color-green-dark);
+}
+/* hold the entrance and loops of the visual on their first frame until seen */
+.waiting * {
+  animation-play-state: paused !important;
+}
+
+/* the notice sits centred under the card here */
+.stage > div:last-child {
+  align-items: center;
+}
+
+/* two crossing line grids make the dot pattern */
+.dots {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  background: url("/images/workspace/dots.svg") center / 51.16rem auto no-repeat;
+  -webkit-mask: url("/images/workspace/dots-mask.svg") center / 60.88rem auto no-repeat;
+  mask: url("/images/workspace/dots-mask.svg") center / 60.88rem auto no-repeat;
+}

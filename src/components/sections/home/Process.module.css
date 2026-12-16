@@ -1,0 +1,92 @@
+.light {
+  position: absolute;
+  top: -20rem;
+  right: -9rem;
+  width: 57.875rem;
+  max-width: none;
+  pointer-events: none;
+}
+.drop {
+  position: absolute;
+  width: 0.5rem;
+  animation: fall 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes fall {
+  from { translate: 0 -8rem; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { translate: 0 10rem; opacity: 0; }
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 28.125rem;
+  padding: 2.5rem 1rem;
+  background: url("/images/process/panel.svg") center / 100% 100%;
+}
+
+/*
+  One circle per wave. All grow at the same speed, started 2s apart, so they stay
+  the same distance from each other and never touch.
+*/
+.wave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  aspect-ratio: 1;
+  border: 0.0625rem solid var(--color-neutral-10);
+  border-radius: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  animation: wave 8s linear infinite;
+  pointer-events: none;
+}
+@keyframes wave {
+  from { width: 4rem; opacity: 0; }
+  15% { opacity: 0.35; }
+  75% { opacity: 0.2; }
+  to { width: 68rem; opacity: 0; }
+}
+
+.icon {
+  border-radius: 0.375rem;
+  padding: 0.375rem;
+  background: linear-gradient(#f5f5f580, #fff3);
+  box-shadow: 0 0.25rem 0.5rem #00000014;
+  transition: background-color 0.3s;
+}
+
+/* hover: the step gets a green wash and its icon turns green */
+.step {
+  position: relative;
+  isolation: isolate;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#65a35800, #65a35833);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.step:hover::before {
+  opacity: 1;
+}
+.step:hover .icon {
+  background: #6fb65a;
+}
+.rule {
+  flex: 1;
+  border-top: 0.0625rem solid;
+  border-image: linear-gradient(90deg, #49595800, #65a35866) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop { display: none; }
+  .wave { animation: none; opacity: 0.32; width: 23rem; }
+  .wave ~ .wave { display: none; }
+}

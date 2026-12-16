@@ -1,0 +1,29 @@
+.list {
+  --peek: 2rem;
+  --space: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.item {
+  position: sticky;
+  /* below the header; --fit (set by script) lowers it for tall cards */
+  top: calc(min(4.5rem, var(--fit, 4.5rem)) + var(--i) * var(--peek));
+  /* equal bottom edges for the sticky range, so the whole stack leaves together */
+  margin-bottom: calc((var(--count) - 1 - var(--i)) * var(--peek));
+}
+.item + .item {
+  margin-top: calc(var(--space) - (var(--count) - var(--i)) * var(--peek));
+}
+.card {
+  transform-origin: center;
+}
+@media (min-width: 62rem) {
+  .list {
+    --peek: 2.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    scale: 1 !important;
+  }
+}

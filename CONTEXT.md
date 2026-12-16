@@ -1,0 +1,122 @@
+# Auvant: project context
+
+Last updated: 2026-12-16.
+
+## What it is
+Marketing site for Auvant (AI-powered capital advisory for enterprise finance), built from the Flowdojo Next.js + Sanity starter. Process: `INSTRUCTIONS.md`.
+
+## Design source
+- Figma: https://www.figma.com/design/lBOCiw2z97W0dCFwN3FlbH/Nikhil-s-Internal?node-id=131-25444&m=dev
+- Home Page frame `131:25444`, 1440px only. Mobile and tablet layouts are our own design (approved approach).
+- The Figma section `131:25443` also has About `131:28318`, Platform `131:29856`, Insight/blog `131:32176` and Industries `131:33401` frames. No Contact design.
+- The footer follows the inner pages' version (`131:29816`: wordmark cropped to its top half) on every page, not the Home frame's full wordmark.
+
+## Status
+- Phase 0 (setup): done.
+- Phase 1 (style guide, fonts, navbar, footer): built, feedback applied. Live at `/style-guide`.
+- Phase 2 (Home page): next, section by section.
+- Phase 3 (Sanity) and Phase 4 (launch): not started.
+- Nothing is committed yet (branch `feat/setup`).
+
+## Home sections
+| # | Section | Figma node | Status |
+| --- | --- | --- | --- |
+| - | Navbar (header) | `131:25462` | Done |
+| 1 | Hero with dashboard | `131:25488` | Done |
+| 2 | Company logo strip | `131:26318` | Done |
+| 3 | One workspace for every capital decision | `131:26336` | Done |
+| 4 | From scattered numbers to a decision | `131:26557` | Done |
+| 5 | From first question to board approval | `131:26615` | Done |
+| 6 | The data is everywhere | `131:26770` | Done |
+| 7 | Plugs into the finance stack | `131:27176` | Done |
+| 8 | Client stories | `131:27235` | Done |
+| 9 | Pricing | `131:27288` | Done |
+| 10 | FAQs | `131:27402` | Done |
+| 11 | Closing call to action | `131:27442` | Built, waiting for approval |
+| - | Footer | `131:28278` | Done |
+
+Fidelity check at 1440px done 2026-12-16 (report: `.design/home/fidelity-report.md`, local only). Colours are theme tokens, images use `next/image`, sections use `<Container>` and are registered in `page-sections.tsx`.
+
+`src/app/page.js` renders the finished sections from `src/components/sections/home/` (static content until Phase 3).
+
+## About page (`/about-us`, Figma `131:28318`)
+| Section | Figma node | Status |
+| --- | --- | --- |
+| Hero with photo slider | `131:28362` | Done |
+| Our story (scroll fill, hover cards) | `131:28397` | Done |
+| Stats | `131:28552` | Done |
+| Four principles | `131:28566` | Done |
+| From the boardroom (stacking cards, `ui/StackCards`) | `131:28599` | Done |
+| Partners (`ui/TeamCard`) | `131:28677` | Done |
+| Client logos (`ui/LogoCard`) | `131:28737` | Done |
+| Closing CTA (shared `ClosingSection`) | `131:28980` | Built, waiting for approval |
+
+Components are in `src/components/sections/about/`. The starter's `/about` page was replaced.
+
+## Platform page (`/platform`, Figma `131:29856`)
+| Section | Figma node | Status |
+| --- | --- | --- |
+| Hero with capital model dashboard (built in code) | `131:29857` | Done |
+| Stats (shared `StatsSection`) | `131:30019` | Done |
+| Six modules (`ui/Tabs`) | `131:30033` | Done |
+| Ask Auvant AI (looping chat) | `131:30249` | Done |
+| Onboarding, first login to board day | `131:30454` | Done |
+| Security | `131:31212` | Done |
+| FAQs (shared `FaqsSection`; one answer repeated) | `131:31260` | Done |
+| Closing CTA (shared `ClosingSection`) | `131:31300` | Done |
+
+## Insights page (`/insights`, Figma `131:32176`)
+| Section | Figma node | Status |
+| --- | --- | --- |
+| Hero with photo | `131:32177` | Done |
+| Article grid with filters, search and pagination | `131:32241` | Done |
+| Reading paths | `131:32465` | Done |
+| Closing CTA (shared `ClosingSection`) | `131:32525` | Done |
+
+Nav and footer "Insights" links point here. The starter's `/blog` routes are left in place.
+The grid uses nine sample articles repeated to 50 (`sections/insights/articles.js`); "Read More" links to `#` (no article design yet). Reuse `ui/ArticleCard` and `ui/Pagination`.
+
+## Industries page (`/industries`, Figma `131:33401`)
+| Section | Figma node | Status |
+| --- | --- | --- |
+| Hero with truck photo | `131:33402` | Done |
+| Stats (shared `StatsSection`) | `131:33493` | Done |
+| Six sectors (`ui/SectorCard`; the tilted green card is the hover state) | `131:33507` | Done |
+| Challenge and how we solve it | `131:33666` | Skipped for now (user asked) |
+| Client logos (shared `LogoMarquee`) | `131:33731` | Done |
+| Four steps (shared `FeatureCardsSection`) | `131:33749` | Done |
+| One number per mandate (fixed featured case in the green panel; the other three are linked cards with a hover state) | `131:33782` | Done |
+| FAQs (shared `FaqsSection`; one answer repeated) | `131:33854` | Built, waiting for approval |
+| Closing CTA (shared `ClosingSection`) | `131:33894` | Built, waiting for approval |
+
+## Decisions
+- Every tab section uses `<Tabs>` (`src/components/ui/Tabs.jsx`); its motion is set by attribute (`data-rise`, `data-tab*`, styled in `globals.css`). Platform tabs 02-06 have placeholder copy and visuals (Figma has titles only).
+- Shared across pages: `Navbar` and `Footer` (`src/components/layout/`, footer added by `SiteShell`) `ClosingSection` (props `heading`, `text`, `button`) `StatsSection` (prop `stats`) `FaqsSection` (props `heading`, `text`, `items`), `LogoMarquee` and `FeatureCardsSection` (props `eyebrow`, `heading`, `cards`), all in `src/components/sections/shared/`.
+- Fonts: Geist and Hedvig Letters Serif (files supplied by the developer). Geist replaces Helvetica Neue on buttons.
+- Motion: keep `fd-animate` and Lenis.
+- Hero dashboard is built in code (not an image) so it can animate: counters, a moving chart, filling bars and five falling lines. It scales with its panel (`--u` = one Figma pixel); below 32rem it zooms in and skips the sidebar. Its background is baked to `public/images/hero/panel-bg.webp`.
+- Hover, focus, disabled and form error states are our own.
+- Low-contrast design colors are kept as designed (see `STYLE-GUIDE.md`).
+
+## Open questions
+- Card mockups in later sections: export from Figma as images, or build in code?
+- Favicon not supplied.
+- The mobile menu will be redesigned later (developer will say how).
+- Workspace tabs 02-04: Figma has titles only; descriptions and visuals are placeholders.
+- Workspace tabs: below 62rem the visual opens inside the open tab; from 62rem up it sits on the right (rendered once, placed by JS).
+- Timeline: Figma numbers the steps 01, 03, 04, 02; the site uses 01-04. Inactive steps at 50% opacity.
+- Play-once numbers and bars use the `data-count` and `data-grow` attributes (`src/animations/dataAnimations.js`).
+- Visual-plus-text rows use `<SplitFeature variant="left|right">` (`src/components/ui/SplitFeature.jsx`).
+- Animations run only while their `<section>` is on screen: CSS ones are paused by `data-offscreen` (`src/animations/pauseOffscreen.js`); JS loops must check `useInView`.
+- Client stories use Swiper (vertical). Photos do not move: a clip-path uncovers the next one. Stories 2 and 3 are placeholders.
+- Pricing: the monthly retainer price ($187.50) is assumed from "Save 20%"; needs confirming.
+- Prices roll with `<Odometer value="$150" key={value} />` (`src/components/ui/Odometer.jsx`).
+- Accordions use `<Accordion items={[{ question, answer }]} />` (`src/components/ui/Accordion.jsx`). FAQ answers 2-5 repeat the first.
+- Links without pages point to `#` (Advisory, Industries, Platform, Log In, most footer links).
+- Domain, contact form provider, Sanity project ID, git author details.
+
+## Environment notes
+- Ship Studio normally runs the dev server on port 3559; do not start another if one is listening.
+- Next.js generates `AGENTS.md` on dev start.
+
+Other logs: `ISSUES.md`, `STYLE-GUIDE.md`.

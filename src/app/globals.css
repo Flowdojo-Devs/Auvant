@@ -1,0 +1,552 @@
+@import "tailwindcss";
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* static: every token is emitted, so CSS modules can always use var(--color-*) */
+@theme static {
+  /* Brand colors (from Figma: Auvant Home) */
+  --color-neutral-10: #ffffff;
+  --color-neutral-20: #f5f5f5;
+  --color-neutral-30: #ededed;
+  --color-neutral-40: #d6d6d6;
+  --color-neutral-50: #b5b5b5;
+  --color-neutral-60: #878787;
+  --color-neutral-70: #606060;
+  --color-neutral-100: #101010;
+  --color-green: #65a358;
+  --color-green-dark: #203433;
+  --color-green-deep: #213534;
+  --color-teal: #003946;
+  --color-yellow: #fff080;
+  --color-orange: #f97316;
+  --color-black: #000000;
+  --color-neutral-15: #f6f6f6;
+
+  /* Semantic colors (use these) */
+  --color-primary: var(--color-neutral-100);
+  --color-secondary: var(--color-green);
+  --color-background: var(--color-neutral-10);
+  --color-background-secondary: var(--color-neutral-20);
+  --color-background-tertiary: var(--color-green-dark);
+  --color-surface: #fcfbfc;
+  --color-foreground: var(--color-neutral-100);
+  --color-muted: var(--color-neutral-70);
+  --color-subtle: var(--color-neutral-60);
+  --color-border: var(--color-neutral-30);
+  --color-text-dark: var(--color-neutral-100);
+  --color-text-light: var(--color-neutral-10);
+
+  /* Tints */
+  --color-green-tint: #65a3581a;
+  --color-success-bg: #f0f6ee;
+  --color-warning-bg: #fff4ec;
+  --color-watch-bg: #fdf0da;
+  --color-watch-text: #824800;
+  --color-notice: #f9cc16;
+  --color-ready-bg: #c6e89a;
+  --color-pill-dark: #2d4d4c;
+  --color-chart-actual: #6bad5a;
+  --color-track: #efefef;
+  --color-health-bg: #e4f3ec;
+  --color-health-text: #046443;
+  --color-error: #c2410c; /* not in the design */
+
+  /* Fonts (files in src/fonts, loaded in src/app/layout.js) */
+  --font-heading: var(--font-hedvig), ui-serif, Georgia, serif;
+  --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+
+  /* Radius */
+  --radius-chip: 0.375rem;
+  --radius-card: 0.5rem;
+  --radius-panel: 0.75rem;
+
+  /* Shadows */
+  --shadow-card: 0 0.0625rem 0.125rem 0 #82828214;
+  --shadow-soft: 0 0.25rem 0.5rem 0 #67676714;
+  --shadow-tab: 0 0.25rem 0.125rem -0.25rem #0000001f;
+  --shadow-ring: 0 0 0 0.25rem #65a3581a;
+
+  /* Breakpoints */
+  --breakpoint-xsmall: 30rem;
+  --breakpoint-small: 48rem;
+  --breakpoint-medium: 62rem;
+  --breakpoint-large: 75rem;
+  --breakpoint-xlarge: 90rem;
+
+  /* Type scale: desktop values are from Figma (1440px).
+     Smaller screens are set under "RESPONSIVE TYPE" below. */
+  --type-h1: 3.25rem;
+  --type-h1-leading: 1.154;
+  --type-h2: 3rem;
+  --type-h2-leading: 1.083;
+  --type-h3: 2rem;
+  --type-h3-leading: 1.25;
+
+  /* Containers */
+  --max-width-xsmall: 30rem;
+  --max-width-small: 48rem;
+  --max-width-medium: 62rem;
+  --max-width-large: 76.5rem;
+  --max-width-xlarge: 80rem; /* 1280px: 1440 frame minus 80px gutters */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.333;
+    font-synthesis: none;
+  }
+
+  img {
+    width: 100%;
+    display: block;
+  }
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.padding-global {
+  padding-inline: 1.25rem;
+}
+.section-padding {
+  padding-block: 3rem;
+}
+@media (min-width: 48rem) {
+  .padding-global {
+    padding-inline: 2rem;
+  }
+  .section-padding {
+    padding-block: 4rem;
+  }
+}
+@media (min-width: 75rem) {
+  .padding-global {
+    padding-inline: 5rem;
+  }
+  .section-padding {
+    padding-block: 5rem;
+  }
+}
+
+/* =========================
+   RESPONSIVE TYPE (not in Figma: our own mobile and tablet sizes)
+========================= */
+@media (max-width: 74.9375rem) {
+  :root {
+    --type-h1: 2.75rem;
+    --type-h1-leading: 1.182;
+    --type-h2: 2.5rem;
+    --type-h2-leading: 1.15;
+    --type-h3: 1.75rem;
+    --type-h3-leading: 1.286;
+  }
+}
+@media (max-width: 47.9375rem) {
+  :root {
+    --type-h1: 2.25rem;
+    --type-h1-leading: 1.167;
+    --type-h2: 2rem;
+    --type-h2-leading: 1.188;
+    --type-h3: 1.5rem;
+    --type-h3-leading: 1.333;
+  }
+}
+
+@layer components {
+  .container-small,
+  .container-medium,
+  .container-large,
+  .container-xlarge {
+    margin-inline: auto;
+    width: 100%;
+  }
+  .container-small { max-width: var(--max-width-small); }
+  .container-medium { max-width: var(--max-width-medium); }
+  .container-large { max-width: var(--max-width-large); }
+  .container-xlarge { max-width: var(--max-width-xlarge); }
+
+  /* Headings */
+  .heading-h1,
+  .heading-h2,
+  .heading-h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    text-transform: capitalize;
+  }
+  .heading-h1 { font-size: var(--type-h1); line-height: var(--type-h1-leading); }
+  .heading-h2 { font-size: var(--type-h2); line-height: var(--type-h2-leading); }
+  .heading-h3 { font-size: var(--type-h3); line-height: var(--type-h3-leading); }
+  .heading-h4 {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    line-height: 1.167;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+  .heading-h5 {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.111;
+    font-weight: 500;
+  }
+  .heading-h6 {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    line-height: 1.222;
+    letter-spacing: -0.03125rem;
+    font-weight: 400;
+  }
+
+  /* Body text */
+  .text-large { font-size: 1rem; line-height: 1.5; }
+  .text-body { font-size: 0.9375rem; line-height: 1.333; }
+  .text-small { font-size: 0.875rem; line-height: 1.143; }
+  .text-caption { font-size: 0.75rem; line-height: 1.1; }
+  .text-quote { font-size: 1.25rem; line-height: 1.4; }
+  .text-stat { font-size: 2.25rem; line-height: 1.083; font-weight: 500; }
+  @media (min-width: 48rem) {
+    .text-quote { font-size: 1.5rem; line-height: 1.4; }
+    .text-stat { font-size: 3rem; line-height: 1.083; }
+  }
+  @media (min-width: 75rem) {
+    .text-quote { font-size: 2rem; line-height: 1.25; }
+  }
+
+  /* Gradient headings (add to a heading class) */
+  .text-gradient-brand,
+  .text-gradient-light {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    /* keeps descenders inside the clipped background without shifting layout */
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .text-gradient-brand {
+    background-image: linear-gradient(127.67deg, #101010 5.24%, #65a358 65.89%);
+  }
+  .text-gradient-light {
+    background-image: linear-gradient(123.14deg, #ffffff 5.24%, #fff080 65.89%);
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.143;
+  }
+  .eyebrow-icon::before {
+    content: "";
+    width: 1.143em;
+    aspect-ratio: 1;
+    background-color: var(--color-green);
+    mask: url("/images/icon-eyebrow.svg") center / contain no-repeat;
+  }
+  .eyebrow-light { color: var(--color-text-light); }
+  .eyebrow-light::before { background-color: currentColor; }
+
+  /* Buttons (hover, focus and disabled states are not in Figma) */
+  .button-primary,
+  .button-secondary,
+  .button-link {
+    font-family: var(--font-body);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.143;
+    font-weight: 500;
+    border-radius: 624.9375rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .button-primary,
+  .button-secondary {
+    /* 10px / 24px including the 0.5px border */
+    padding: calc(0.625rem - 0.03125rem) calc(1.5rem - 0.03125rem);
+  }
+  .button-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border: 0.03125rem solid #ffffff52;
+    box-shadow: 0 0 0 0.0375rem #424242, inset 0 0.25rem 0.25rem 0 #3b3b3b;
+  }
+  .button-primary:hover { background-color: #313131; }
+  .button-secondary {
+    background-color: var(--color-neutral-10);
+    color: var(--color-foreground);
+    border: 0.03125rem solid #0000001f;
+    box-shadow: var(--shadow-soft), inset 0 0 0.25rem 0 #8a8a8a33;
+  }
+  .button-secondary:hover { background-color: var(--color-neutral-20); }
+  .button-link { color: var(--color-green); }
+  .button-link:hover { text-decoration: underline; text-underline-offset: 0.25rem; }
+  .button-sm { padding: calc(0.5rem - 0.03125rem) calc(1rem - 0.03125rem); }
+  .button-caret::after {
+    content: "";
+    width: 1.143em;
+    aspect-ratio: 1;
+    background-color: currentColor;
+    mask: url("/images/caret-right-white.svg") center / contain no-repeat;
+  }
+  :is(.button-primary, .button-secondary, .button-link):focus-visible {
+    outline: 0.125rem solid var(--color-green);
+    outline-offset: 0.1875rem;
+  }
+  :is(.button-primary, .button-secondary, .button-link):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Pills and badges */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border: 0.0625rem solid #afafaf1f;
+    border-radius: 624.9375rem;
+    background-color: var(--color-neutral-10);
+    box-shadow: 0 0.25rem 0.5rem 0 #b6b6b614;
+    font-size: 0.875rem;
+    line-height: 1.429;
+    color: var(--color-foreground);
+  }
+  .badge,
+  .badge-neutral,
+  .badge-watch {
+    display: inline-flex;
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--radius-chip);
+    font-size: 0.75rem;
+    line-height: 1.333;
+  }
+  .badge { background-color: var(--color-green-tint); color: var(--color-green); }
+  .badge-neutral { background-color: var(--color-neutral-20); color: var(--color-muted); }
+  .badge-watch { background-color: var(--color-watch-bg); color: var(--color-watch-text); }
+
+  /* Forms (not in Figma) */
+  .input-field {
+    width: 100%;
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-neutral-10);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9375rem;
+    line-height: 1.333;
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: var(--color-green);
+    box-shadow: var(--shadow-ring);
+  }
+  .input-field[aria-invalid="true"] { border-color: var(--color-error); }
+  .field-error { color: var(--color-error); font-size: 0.75rem; line-height: 1.333; }
+}
+
+/* =========================
+   LENIS
+========================= */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+.scroll-locked {
+  overflow: hidden;
+}
+
+/* =========================
+   ANIMATION INITIAL STATES
+========================= */
+[fd-animate] {
+  will-change: transform, opacity, visibility;
+}
+
+[fd-animate="fade-up"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 6.25rem, 0);
+}
+
+[fd-animate="fade-in-up"],
+[fd-animate="fade-in-bottom"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 5rem, 0);
+}
+
+[fd-animate="fade-in-left"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-5rem, 0, 0);
+}
+
+[fd-animate="fade-in-right"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(5rem, 0, 0);
+}
+
+[fd-animate="child-fade-up"] > *,
+[fd-animate="child-fade-in-up"] > *,
+[fd-animate="child-fade-in-bottom"] > * {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 5rem, 0);
+}
+
+[fd-animate="child-fade-in-left"] > * {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-5rem, 0, 0);
+}
+
+[fd-animate="child-fade-in-right"] > * {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(5rem, 0, 0);
+}
+
+[fd-animate="heading-anime"] [data-fd-char] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 110%, 0);
+}
+
+
+/* bars marked data-grow fill once when they come on screen (see dataAnimations.js) */
+[data-grow] {
+  transform-origin: left;
+  transition: scale 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-grow="wait"] {
+  scale: 0 1;
+  transition: none;
+}
+
+/* nothing animates in a section that is off screen (src/animations/pauseOffscreen.js) */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/*
+  Tab sections (<Tabs> in components/ui/Tabs.jsx) and staggered entrances.
+  Everything is switched on by attribute, so it works anywhere:
+    data-rise          slides up and fades in; --step sets its place in the stagger
+    data-tab           one tab, data-open on the open one, data-tab-body inside it
+    data-tab-progress  the line that fills, then the next tab opens
+    data-tab-dots      dot pattern behind a tab visual
+*/
+@layer components {
+  [data-rise] {
+    animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--step, 0) * 0.14s);
+  }
+  [data-tab] {
+    position: relative;
+    padding-block: 1rem;
+    border-bottom: 0.0625rem solid var(--color-border);
+    opacity: 0.64;
+    transition: opacity 0.3s, padding 0.3s;
+  }
+  [data-tab]:hover {
+    opacity: 1;
+  }
+  [data-tab][data-open] {
+    padding-inline: 1rem;
+    opacity: 1;
+  }
+  [data-tab-body] {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s, visibility 0.3s;
+  }
+  [data-tab-body] > div {
+    overflow: hidden;
+  }
+  [data-open] > [data-tab-body] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  [data-tab-progress] {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.0625rem;
+    border-bottom: 0.0625rem solid var(--color-green);
+    transform-origin: left;
+    animation: tab-progress 8s linear forwards;
+  }
+  /* two crossing line grids make the dot pattern */
+  [data-tab-dots] {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    background: url("/images/workspace/dots.svg") center / 51.16rem auto no-repeat;
+    -webkit-mask: url("/images/workspace/dots-mask.svg") center / 60.88rem auto no-repeat;
+    mask: url("/images/workspace/dots-mask.svg") center / 60.88rem auto no-repeat;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-rise],
+    [data-tab-progress] {
+      animation: none;
+    }
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+}

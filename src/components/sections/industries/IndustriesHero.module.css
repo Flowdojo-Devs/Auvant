@@ -1,0 +1,32 @@
+/* everything inside the panel is placed in percentages of the 620 x 564 design */
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 38.75rem;
+  aspect-ratio: 620 / 564;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+.haze {
+  position: absolute;
+  width: 139.74%; /* 866.4 / 620 */
+  max-width: none;
+  opacity: 0.8;
+  transform: scaleY(-1) rotate(172.09deg);
+  pointer-events: none;
+}
+.drop {
+  position: absolute;
+  width: 1.29%;
+  animation: fall 7s linear infinite both;
+}
+.drop img { width: 100%; }
+@keyframes fall {
+  from { translate: 0 -4rem; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { translate: 0 6rem; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop { animation: none; }
+}

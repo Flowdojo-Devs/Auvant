@@ -1,0 +1,52 @@
+.light {
+  position: absolute;
+  top: -20rem;
+  right: -9rem;
+  width: 57.875rem;
+  max-width: none;
+  pointer-events: none;
+}
+.drop {
+  position: absolute;
+  width: 0.5rem;
+  animation: fall 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes fall {
+  from { translate: 0 -4rem; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { translate: 0 6rem; opacity: 0; }
+}
+
+.card {
+  display: grid;
+  overflow: hidden;
+  border: 0.0625rem solid #ededed33;
+  border-radius: 0.5rem;
+  background: var(--color-green-dark);
+}
+/* shallow on phones, so the whole card fits under the header */
+.photo {
+  position: relative;
+  aspect-ratio: 2 / 1;
+}
+.photo img {
+  object-fit: cover;
+}
+@media (min-width: 62rem) {
+  .card {
+    grid-template-columns: 640fr 616fr;
+    min-height: 29.75rem;
+  }
+  .photo {
+    aspect-ratio: auto;
+  }
+  .flip .photo {
+    order: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop {
+    animation: none;
+  }
+}

@@ -1,0 +1,87 @@
+/*
+  On the 1440px design a slot is 220.5 wide. The middle photo is 302 x 400,
+  its neighbours 220.5 x 350 and the outer ones 220.5 x 280. All percentages
+  below are of the slot width.
+*/
+.slider {
+  --slot: 44vw;
+  /* as tall as the middle photo, so the page does not move while sizes change */
+  min-height: calc(var(--slot) * 1.8141);
+}
+.slider :global(.swiper-wrapper) {
+  align-items: center;
+}
+.slide {
+  width: var(--slot);
+}
+.photo {
+  position: relative;
+  overflow: hidden;
+  width: calc(100% + var(--near, 0) * 36.96%);
+  margin-left: calc(var(--near, 0) * -18.48%);
+  translate: calc(var(--side, 0) * 18.48%) 0;
+  border-radius: 0.75rem;
+  /* height comes from the padding, so it follows the slot width */
+  padding-top: calc(158.73% + var(--near, 0) * 22.68% - var(--far, 0) * 31.75%);
+  transition:
+    width 0.9s,
+    margin 0.9s,
+    translate 0.9s,
+    padding 0.9s;
+}
+.photo img {
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .slider {
+    --slot: 24vw;
+  }
+}
+@media (min-width: 62rem) {
+  .slider {
+    --slot: min(15.3125vw, 13.78125rem);
+  }
+}
+
+/* white fades at both ends of the row */
+.row {
+  position: relative;
+}
+.row::before,
+.row::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  width: 13.125%;
+  background: linear-gradient(90deg, var(--color-neutral-10), #fff0);
+  pointer-events: none;
+}
+.row::before {
+  left: 0;
+}
+.row::after {
+  right: 0;
+  scale: -1 1;
+}
+
+.drop {
+  position: absolute;
+  width: 0.5rem;
+  animation: fall 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes fall {
+  from { translate: 0 -4rem; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { translate: 0 6rem; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop {
+    animation: none;
+  }
+  .photo {
+    transition: none;
+  }
+}

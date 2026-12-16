@@ -1,0 +1,47 @@
+/* the panel is 620 x 560 on the 1440px design; --u is one of those pixels */
+.panel {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 40rem;
+  justify-self: center;
+}
+.stage {
+  --u: calc(100cqw / 620);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 620 / 560;
+  border-radius: calc(var(--u) * 12);
+  background: var(--color-green-deep);
+}
+.window {
+  position: absolute;
+  left: calc(var(--u) * 46);
+  top: calc(var(--u) * 46);
+}
+.drop {
+  position: absolute;
+  left: calc(var(--u) * 36);
+  top: calc(var(--u) * 402);
+  width: calc(var(--u) * 8);
+  animation: fall 7s linear infinite;
+}
+.drop img { width: 100%; }
+@keyframes fall {
+  from { translate: 0 -4rem; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { translate: 0 6rem; opacity: 0; }
+}
+/* small screens: zoom in so the numbers stay readable */
+@container (max-width: 32rem) {
+  .stage {
+    --u: calc(100cqw / 480);
+    aspect-ratio: 1;
+  }
+  .window {
+    left: calc(var(--u) * 24);
+    top: calc(var(--u) * 24);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop { animation: none; }
+}

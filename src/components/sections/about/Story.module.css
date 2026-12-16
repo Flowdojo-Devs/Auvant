@@ -1,0 +1,63 @@
+/* --fill: grey to green. --settle: green to the text colour. */
+.word {
+  color: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--color-primary) calc(var(--settle, 0) * 100%), var(--color-green)) calc(var(--fill, 0) * 100%),
+    var(--color-neutral-50)
+  );
+}
+
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-left: 0.0625rem solid var(--color-neutral-40);
+  padding-left: 0.9375rem;
+}
+/* coloured divider over the grey one */
+.column::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -0.0625rem;
+  border-left: 0.0625rem solid;
+  border-image: linear-gradient(var(--color-yellow), var(--color-green)) 1;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.column:hover::before {
+  opacity: 1;
+}
+
+.scale {
+  width: 100%;
+}
+.scale line {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.grey,
+.green {
+  transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.grey {
+  stroke: var(--color-neutral-40);
+  clip-path: inset(0 0 0 0);
+}
+.green {
+  clip-path: inset(0 100% 0 0);
+}
+.column:hover .grey {
+  clip-path: inset(0 0 0 100%);
+}
+.column:hover .green {
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .grey,
+  .green {
+    transition: none;
+  }
+}

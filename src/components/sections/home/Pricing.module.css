@@ -1,0 +1,80 @@
+.heading {
+  background: linear-gradient(127.67deg, var(--color-primary) 5.24%, var(--color-green) 65.89%);
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 6.25rem;
+  padding: 0.125rem;
+  background: var(--color-neutral-15);
+}
+.toggle button {
+  position: relative;
+  border-radius: 6.25rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.toggle button[aria-pressed="true"] {
+  color: var(--color-primary);
+}
+.thumb {
+  position: absolute;
+  inset-block: 0.125rem;
+  left: 0.125rem;
+  width: calc(50% - 0.125rem);
+  border-radius: 6.25rem;
+  background: var(--color-neutral-10);
+  box-shadow: 0 0.25rem 0.125rem -0.25rem #0000001f;
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  min-height: 32.25rem;
+  padding: 1rem;
+}
+.cardPlain {
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+.cardHighlight {
+  border: 0.0625rem solid var(--color-green);
+  border-radius: 0.75rem;
+  background: var(--color-neutral-10);
+}
+.popular {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  background: linear-gradient(205.83deg, var(--color-teal) 0.38%, var(--color-green) 68.46%, var(--color-yellow) 135.45%);
+}
+.cardPopular {
+  border-radius: 0.5rem;
+  background: var(--color-neutral-10);
+}
+.badge {
+  background: linear-gradient(96.09deg, var(--color-green-deep), var(--color-green) 50%, var(--color-green-deep));
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb { transition: none; }
+}

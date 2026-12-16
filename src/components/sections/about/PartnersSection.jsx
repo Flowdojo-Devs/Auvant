@@ -1,0 +1,59 @@
+import Image from "next/image";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+import Eyebrow from "@/components/ui/Eyebrow";
+import TeamCard from "@/components/ui/TeamCard";
+
+const PEOPLE = [
+  { photo: "/images/about/partner-1.png", name: "James Okafor", role: "Managing Partner" },
+  { photo: "/images/about/partner-2.png", name: "Elena Marchetti", role: "Partner" },
+  { photo: "/images/about/partner-3.png", name: "Sid Raman", role: "Head of Auvant Intelligence" },
+];
+
+export default function PartnersSection({
+  eyebrow = "Meet Our Team",
+  heading = "The partners who sign every recommendation.",
+  text = "Former CFOs, treasurers and strategy partners who have sat where you sit, and still answer for every recommendation they make.",
+  people = PEOPLE,
+  count = "200+",
+  countLabel = "CFOs Advised This Year",
+  button = { text: "Join Our Team", link: "#" },
+}) {
+  return (
+    <section className="bg-background-secondary py-12 md:py-16 large:py-20">
+      <Container className="flex flex-col gap-10 large:gap-16">
+        <div className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20" fd-animate="fade-up">
+          <div className="flex flex-col items-start gap-6">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h2 className="heading-h2 max-w-[37.5rem]">{heading}</h2>
+          </div>
+          <p className="max-w-[28.5rem] text-large text-muted">{text}</p>
+        </div>
+
+        <ul className="grid gap-5 xsmall:grid-cols-2 medium:grid-cols-4" fd-animate="child-fade-up">
+          {people.map((person) => (
+            <li key={person.name}>
+              <TeamCard {...person} />
+            </li>
+          ))}
+          <li>
+            <div className="relative flex aspect-[305/400] flex-col justify-between overflow-hidden rounded-lg bg-[#92bf86] p-5">
+              <Image src="/images/about/join-glow.svg" alt="" fill className="pointer-events-none object-cover" />
+              <div className="relative flex flex-col gap-2 text-white">
+                <div className="flex">
+                  {[1, 2, 3].map((n) => (
+                    <Image key={n} src={`/images/about/advisor-${n}.png`} alt="" width={41} height={41} className="-ml-3 w-[2.573rem] first:ml-0" />
+                  ))}
+                </div>
+                <p className="max-w-[13.625rem] text-[1.25rem] leading-[1.2]">
+                  <span className="font-medium">{count}</span> {countLabel}
+                </p>
+              </div>
+              <Button {...button} variant="secondary" caret className="relative w-full justify-center" />
+            </div>
+          </li>
+        </ul>
+      </Container>
+    </section>
+  );
+}

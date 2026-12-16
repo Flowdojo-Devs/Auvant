@@ -1,0 +1,110 @@
+.light {
+  position: absolute;
+  top: -14rem;
+  right: -10rem;
+  width: 45rem;
+  max-width: none;
+  pointer-events: none;
+}
+.drop {
+  position: absolute;
+  width: 0.5rem;
+  animation: fall 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes fall {
+  from { translate: 0 -6rem; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { translate: 0 8rem; opacity: 0; }
+}
+
+.card {
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  background: url("/images/stories/card-bg.svg") center / 100% 100%;
+}
+.photos {
+  display: grid;
+  width: 100%;
+  max-width: 14rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 0.25rem solid var(--color-neutral-10);
+  border-radius: 0.375rem;
+}
+.photos img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.shown {
+  clip-path: inset(0 0 0 0);
+}
+.covered {
+  clip-path: inset(100% 0 0 0);
+}
+/* name and company slide vertically, in step with the quote */
+.captions {
+  display: grid;
+  overflow: hidden;
+  color: var(--color-neutral-10);
+}
+.captions > div {
+  grid-area: 1 / 1;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.arrow {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 0.5rem;
+  border: 0.0625rem solid var(--color-neutral-10);
+  border-radius: 6.25rem;
+  background: #ffffff1a;
+  cursor: pointer;
+  transition: opacity 0.3s, background-color 0.3s;
+}
+.arrow img {
+  width: 1rem;
+}
+.arrow:hover:not(:disabled) {
+  background: #ffffff40;
+}
+.arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (min-width: 48rem) {
+  .card {
+    grid-template-columns: 14rem 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem;
+  }
+  .card > :last-child {
+    grid-column: 2;
+  }
+}
+@media (min-width: 62rem) {
+  .card {
+    grid-template-columns: 14rem 1fr auto;
+    gap: 4rem;
+    padding: 3.25rem;
+  }
+  .card > :last-child {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop { animation: none; }
+  .photos img,
+  .captions > div {
+    transition: none;
+  }
+}

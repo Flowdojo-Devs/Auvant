@@ -1,0 +1,44 @@
+.viewport {
+  overflow: hidden;
+  /* fade the logos out at both edges */
+  -webkit-mask-image: linear-gradient(90deg, #0000, #000 min(8.75rem, 15%), #000 calc(100% - min(8.75rem, 15%)), #0000);
+  mask-image: linear-gradient(90deg, #0000, #000 min(8.75rem, 15%), #000 calc(100% - min(8.75rem, 15%)), #0000);
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gap);
+  padding-right: var(--gap);
+  min-height: 2.75rem;
+  --gap: 2rem;
+}
+.item::after {
+  content: "";
+  align-self: center;
+  padding-block: 0.625rem;
+  border-left: 0.0625rem solid #e8dfd6;
+}
+.logo {
+  max-width: none;
+}
+@media (min-width: 48rem) {
+  .item {
+    --gap: 3.125rem;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
