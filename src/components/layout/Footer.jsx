@@ -33,7 +33,7 @@ export default function Footer() {
               <ul className="text-body space-y-2 text-muted">
                 {column.links.map((label) => (
                   <li key={label}>
-                    <Link href={routes[label] ?? "#"} className="transition-colors hover:text-foreground">
+                    <Link href={routes[label] ?? "#"} className="link-underline transition-colors hover:text-foreground">
                       {label}
                     </Link>
                   </li>

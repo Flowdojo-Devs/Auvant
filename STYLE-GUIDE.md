@@ -58,6 +58,7 @@ Accent and state tokens used by the home page: `black`, `neutral-15`, `notice`, 
 - **Forms:** `.input-field` (8px radius, green border and ring on focus, `aria-invalid="true"` for errors), `.field-error`.
 - **Pills and badges:** `.pill`, `.badge`, `.badge-neutral`, `.badge-watch`.
 - **Navbar:** sticky white bar; full-screen menu below 1200px.
+- **Link underline:** `.link-underline` draws a line in from the left on hover and out to the right after. Used by the navbar and footer links.
 
 ## Radius and effects
 
@@ -155,7 +156,7 @@ Use Tailwind's spacing scale (`gap-4`, `py-16`, `space-y-4`). Prefer `gap` and `
 
 ## Utilities
 
-Use Tailwind utilities for everything not covered above: `hidden`, `md:hidden`, `overflow-hidden`, `pointer-events-none`, `z-10`/`z-40`/`z-50`, `aspect-square`/`aspect-video`, `max-w-*`, `mx-auto`, `min-h-screen`. Only `.scroll-locked` and the layout, heading, text, eyebrow, button and input classes above are custom.
+Use Tailwind utilities for everything not covered above: `hidden`, `md:hidden`, `overflow-hidden`, `pointer-events-none`, `z-10`/`z-40`/`z-50`, `aspect-square`/`aspect-video`, `max-w-*`, `mx-auto`, `min-h-screen`. Only `.scroll-locked` and the layout, heading, text, eyebrow, button, input and link-underline classes above are custom.
 
 ---
 

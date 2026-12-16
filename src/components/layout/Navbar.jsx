@@ -81,7 +81,7 @@ export default function Navbar() {
           <span className="hidden border-l border-border py-1.5 large:block" aria-hidden="true" />
           <nav className="hidden items-center gap-6 large:flex">
             {navItems.map((item) => (
-              <Link key={item.label} href={item.href} className="text-small text-muted transition-colors hover:text-foreground">
+              <Link key={item.label} href={item.href} className="link-underline text-small text-muted transition-colors hover:text-foreground">
                 {item.label}
               </Link>
             ))}
