@@ -34,7 +34,7 @@ export default function Tabs({ tabs, renderVisual, intro, stageClassName = "min-
 
   return (
     <div ref={ref} className="grid grid-cols-[minmax(0,1fr)] gap-10 medium:grid-cols-2">
-      <div className="flex min-w-0 flex-col justify-center gap-10">
+      <div className="flex min-w-0 flex-col justify-center gap-10" fd-parent="">
         {intro}
         <ul className="flex flex-col gap-3">
           {tabs.map((tab, index) => {
@@ -67,9 +67,10 @@ export default function Tabs({ tabs, renderVisual, intro, stageClassName = "min-
         </ul>
       </div>
 
-      {desktop ? (
-        <Stage key={active} className={`${stageClassName} min-w-0 p-4 large:p-10`}>{visual}</Stage>
-      ) : null}
+      {/* always in the page, so the entrance sequence can find it before the visual is placed */}
+      <div className={desktop ? "grid min-w-0" : "hidden"} fd-parent="" fd-self="">
+        {desktop ? <Stage key={active} className={`${stageClassName} min-w-0 p-4 large:p-10`}>{visual}</Stage> : null}
+      </div>
     </div>
   );
 }

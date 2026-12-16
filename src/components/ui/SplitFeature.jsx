@@ -32,7 +32,7 @@ export default function SplitFeature({ variant = "left", title, text, points = [
   }, []);
 
   return (
-    <article className="grid overflow-hidden rounded-lg border border-border medium:grid-cols-2" fd-animate="fade-up">
+    <article className="grid overflow-hidden rounded-lg border border-border medium:grid-cols-2" fd-parent="" fd-self="">
       <div ref={stage} data-late className={`${s.stage} ${seen ? "" : s.waiting} ${variant === "right" ? "medium:order-last" : ""}`}>
         <div className={s.dots} aria-hidden="true" />
         {visual}

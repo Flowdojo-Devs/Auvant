@@ -16,7 +16,7 @@ export default function LogoMarquee({ title = "Trusted by CFOs Who Answer to Boa
   const half = [...logos, ...logos];
 
   return (
-    <section className="flex flex-col gap-4 py-10">
+    <section className="flex flex-col gap-4 py-10" fd-parent="">
       <p className="px-5 text-center text-[0.875rem] leading-[1.15] text-muted">{title}</p>
       <div className={s.viewport}>
         <ul className={s.track}>

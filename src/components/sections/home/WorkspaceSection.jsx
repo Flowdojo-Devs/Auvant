@@ -77,9 +77,9 @@ export default function WorkspaceSection({
           tabs={tabs}
           renderVisual={(visual) => <WorkspaceVisual visual={visual} />}
           intro={
-            <div className="flex flex-col items-start gap-6" fd-animate="fade-up">
+            <div className="flex flex-col items-start gap-6">
               <Eyebrow>{eyebrow}</Eyebrow>
-              <h2 className="heading-h2 max-w-[34rem]">{heading}</h2>
+              <h2 fd-animate="heading-reveal" className="heading-h2 max-w-[34rem]">{heading}</h2>
             </div>
           }
         />

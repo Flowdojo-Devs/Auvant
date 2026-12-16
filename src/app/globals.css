@@ -431,6 +431,41 @@ html.lenis {
   will-change: transform, opacity, visibility;
 }
 
+/* Entrance sequence (animations/revealSequence.js): hidden until their turn. */
+@media (prefers-reduced-motion: no-preference) {
+  [fd-parent]:not([data-fd-done])[fd-self],
+  [fd-parent]:not([data-fd-done]):not([fd-self]) > *:not([fd-animate="heading-reveal"], :has([fd-animate="heading-reveal"])),
+  [fd-parent]:not([data-fd-done]) :has([fd-animate="heading-reveal"]) > *:not([fd-animate="heading-reveal"], :has([fd-animate="heading-reveal"])) {
+    opacity: 0;
+  }
+}
+
+/* Heading reveal: hidden until split, then uncovered line by line. */
+@media (prefers-reduced-motion: no-preference) {
+  [fd-animate="heading-reveal"] {
+    visibility: hidden;
+  }
+}
+.reveal-line {
+  position: relative;
+  padding-bottom: 0.12em; /* room for descenders inside the mask */
+  margin-bottom: -0.12em;
+  mask-image: linear-gradient(90deg, #000 calc(var(--reveal, 0%) - 20%), transparent var(--reveal, 0%));
+}
+/* the green copy of the line that rides the leading edge; its fade gives the dark-to-light blend */
+.reveal-line::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  color: transparent;
+  background: var(--color-green);
+  background-clip: text;
+  -webkit-background-clip: text;
+  mask-image: linear-gradient(90deg, transparent calc(var(--reveal, 0%) - 55%), #000 calc(var(--reveal, 0%) - 25%));
+  pointer-events: none;
+}
+
 [fd-animate="fade-up"] {
   opacity: 0;
   visibility: hidden;

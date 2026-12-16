@@ -28,21 +28,21 @@ export default function OnboardingSection({
   return (
     <section className="py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
-        <div className="flex flex-col items-center gap-4 text-center" fd-animate="fade-up">
+        <div className="flex flex-col items-center gap-4 text-center" fd-parent="">
           <div className="flex flex-col items-center gap-6">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 className="heading-h2">{heading}</h2>
+            <h2 fd-animate="heading-reveal" className="heading-h2">{heading}</h2>
           </div>
           <p className="max-w-[28.5rem] text-large text-muted">{text}</p>
         </div>
 
         {/* 481 + 787 on the design, swapped on the second row */}
-        <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 large:grid-cols-[481fr_294fr_481fr]">
+        <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 large:grid-cols-[481fr_294fr_481fr]" fd-parent="">
           {steps.map((step, i) => {
             const look = LOOKS[i % LOOKS.length];
             const wide = i % 4 === 1 || i % 4 === 2;
             return (
-              <li key={step.id} data-replay={step.id === "model" ? "" : undefined} className={`${s.card} flex flex-col gap-4 rounded-lg border border-border p-4 ${look.card} ${wide ? "large:col-span-2" : ""}`} fd-animate="fade-up">
+              <li key={step.id} data-replay={step.id === "model" ? "" : undefined} className={`${s.card} flex flex-col gap-4 rounded-lg border border-border p-4 ${look.card} ${wide ? "large:col-span-2" : ""}`}>
                 <div className={`${s.head} flex items-start justify-between gap-3`}>
                   <div className="flex flex-col gap-2">
                     <h3 className="flex items-center gap-2 font-sans text-[1.125rem] leading-[1.111] font-medium text-primary capitalize">

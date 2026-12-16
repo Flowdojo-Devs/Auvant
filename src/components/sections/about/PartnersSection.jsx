@@ -22,15 +22,15 @@ export default function PartnersSection({
   return (
     <section className="bg-background-secondary py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
-        <div className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20" fd-animate="fade-up">
+        <div className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20" fd-parent="">
           <div className="flex flex-col items-start gap-6">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 className="heading-h2 max-w-[37.5rem]">{heading}</h2>
+            <h2 fd-animate="heading-reveal" className="heading-h2 max-w-[37.5rem]">{heading}</h2>
           </div>
           <p className="max-w-[28.5rem] text-large text-muted">{text}</p>
         </div>
 
-        <ul className="grid gap-5 xsmall:grid-cols-2 medium:grid-cols-4" fd-animate="child-fade-up">
+        <ul className="grid gap-5 xsmall:grid-cols-2 medium:grid-cols-4" fd-parent="">
           {people.map((person) => (
             <li key={person.name}>
               <TeamCard {...person} />

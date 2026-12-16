@@ -23,8 +23,8 @@ export default function ClientsSection({ heading = "Trusted by the boards and fi
   return (
     <section className="py-12 large:py-[3.75rem]">
       <Container className="flex flex-col items-center gap-6">
-        <h2 className="heading-h3 text-center leading-[1.625]" fd-animate="fade-up">{heading}</h2>
-        <ul className="grid w-full max-w-[71.25rem] grid-cols-2 border-t border-l border-border medium:grid-cols-4">
+        <h2 fd-animate="heading-reveal" className="heading-h3 text-center leading-[1.625]">{heading}</h2>
+        <ul className="grid w-full max-w-[71.25rem] grid-cols-2 border-t border-l border-border medium:grid-cols-4" fd-parent="" fd-stagger="0.08">
           {clients.map((client) => (
             <li key={client.name} className="border-r border-b border-border">
               <LogoCard {...client} />

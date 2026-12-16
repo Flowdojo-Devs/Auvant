@@ -16,7 +16,7 @@ export default function StatsSection({ stats = STATS }) {
   return (
     <section className="py-10">
       <Container>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 text-center capitalize medium:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 text-center capitalize medium:grid-cols-4" fd-parent="">
           {stats.map((stat) => (
             <li key={stat.label} className="flex flex-col gap-3">
               <p className="text-stat">

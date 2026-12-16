@@ -32,10 +32,10 @@ export default function AboutHeroSection({
         </span>
       ))}
 
-      <Container className="relative flex flex-col items-center gap-4 text-center">
+      <Container className="relative flex flex-col items-center gap-4 text-center" fd-parent="">
         <div className="flex flex-col items-center gap-6">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="heading-h1 max-w-[45.7rem]">{heading}</h1>
+          <h1 fd-animate="heading-reveal" className="heading-h1 max-w-[45.7rem]">{heading}</h1>
         </div>
         <div className="flex flex-col items-center gap-10">
           <p className="max-w-[35.75rem] text-large text-muted">{text}</p>
@@ -46,7 +46,7 @@ export default function AboutHeroSection({
         </div>
       </Container>
 
-      <div className={s.row}>
+      <div className={s.row} fd-parent="" fd-self="">
         <Container>
           <TeamSlider photos={photos} />
         </Container>

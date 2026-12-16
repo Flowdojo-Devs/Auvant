@@ -24,14 +24,14 @@ export default function FaqsSection({
   return (
     <section className="py-14 md:py-20">
       <Container className="grid gap-10 large:grid-cols-[minmax(0,30.125rem)_minmax(0,1fr)] large:items-start large:gap-20">
-        <div className="flex flex-col items-start gap-4" fd-animate="fade-up">
+        <div className="flex flex-col items-start gap-4" fd-parent="">
           <div className="flex flex-col items-start gap-6">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 className="heading-h2">{heading}</h2>
+            <h2 fd-animate="heading-reveal" className="heading-h2">{heading}</h2>
           </div>
           <p className="max-w-[30.125rem] text-body text-muted">{text}</p>
         </div>
-        <div fd-animate="fade-up">
+        <div fd-parent="" fd-self="">
           <Accordion items={items} />
         </div>
       </Container>

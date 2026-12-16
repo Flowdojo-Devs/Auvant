@@ -1,5 +1,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { initHeadingReveal } from "./headingReveal";
+import { initRevealSequence } from "./revealSequence";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,6 +65,8 @@ const splitHeading = (element) => {
 
 export const initAnimations = (container) => {
   const splitElements = [];
+  let stopHeadingReveal = () => {};
+  let stopSequence = () => {};
 
   const context = gsap.context(() => {
     fadeAnimations.forEach((animationName) => {
@@ -122,11 +126,16 @@ export const initAnimations = (container) => {
         scrollTrigger: createScrollTrigger(element),
       });
     });
+
+    stopHeadingReveal = initHeadingReveal(container);
+    stopSequence = initRevealSequence(container);
   }, container);
 
   ScrollTrigger.refresh();
 
   return () => {
+    stopHeadingReveal();
+    stopSequence();
     context.revert();
 
     splitElements.forEach(({ element, html }) => {

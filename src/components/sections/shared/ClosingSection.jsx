@@ -42,8 +42,8 @@ export default function ClosingSection({
             </span>
           ))}
 
-          <div className={s.copy} fd-animate="fade-up">
-            <h2 className="heading-h2 text-gradient-light max-w-[34.25rem]">{heading}</h2>
+          <div className={s.copy} fd-parent="">
+            <h2 fd-animate="heading-reveal" className="heading-h2 text-gradient-light max-w-[34.25rem]">{heading}</h2>
             <p className="max-w-[28.5rem] text-large text-white/80">{text}</p>
             <div className="mt-4">
               <Button {...button} variant="secondary" caret />

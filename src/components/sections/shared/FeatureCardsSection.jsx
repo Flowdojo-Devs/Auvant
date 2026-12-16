@@ -20,11 +20,11 @@ export default function FeatureCardsSection({
   return (
     <section className={`py-12 md:py-16 ${spacing}`}>
       <Container className="flex flex-col gap-10 large:gap-16">
-        <div className="flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+        <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className={`heading-h2 ${headingClassName}`}>{heading}</h2>
+          <h2 fd-animate="heading-reveal" className={`heading-h2 ${headingClassName}`}>{heading}</h2>
         </div>
-        <ul className="grid gap-3 small:grid-cols-2 large:grid-cols-4" fd-animate="child-fade-up">
+        <ul className="grid gap-3 small:grid-cols-2 large:grid-cols-4" fd-parent="">
           {cards.map((card) => (
             <li key={card.title}>
               <FeatureCard {...card} />

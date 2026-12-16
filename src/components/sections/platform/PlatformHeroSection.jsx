@@ -15,10 +15,10 @@ export default function PlatformHeroSection({
   return (
     <section className="py-10">
       <Container className="grid items-center gap-10 large:grid-cols-2">
-        <div className="flex flex-col items-start gap-4" fd-animate="fade-up">
+        <div className="flex flex-col items-start gap-4" fd-parent="">
           <div className="flex flex-col items-start gap-6">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="heading-h1 whitespace-pre-line">{heading}</h1>
+            <h1 fd-animate="heading-reveal" className="heading-h1 whitespace-pre-line">{heading}</h1>
           </div>
           <div className="flex flex-col items-start gap-10">
             <p className="max-w-[30rem] text-large text-muted">{text}</p>
@@ -29,13 +29,13 @@ export default function PlatformHeroSection({
           </div>
         </div>
 
-        <div className={s.panel} role="img" aria-label="Auvant live capital model dashboard">
+        <div fd-parent="" fd-self="" className={s.panel} role="img" aria-label="Auvant live capital model dashboard">
           <div className={s.stage} aria-hidden="true">
             <Image src="/images/platform/hero-glow.svg" alt="" fill loading="eager" />
             <span className={s.drop}>
               <Image src="/images/about/falling-line-white.svg" alt="" width={8} height={158} />
             </span>
-            <div className={s.window} fd-animate="fade-up">
+            <div className={s.window}>
               <ModelDashboard />
             </div>
           </div>

@@ -60,12 +60,12 @@ export default function StoriesSection({
           </span>
         ))}
 
-        <div className="relative flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+        <div className="relative flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow tone="light">{eyebrow}</Eyebrow>
-          <h2 className="heading-h2 text-gradient-light max-w-[36.25rem]">{heading}</h2>
+          <h2 fd-animate="heading-reveal" className="heading-h2 text-gradient-light max-w-[36.25rem]">{heading}</h2>
         </div>
 
-        <div className="relative flex flex-col items-center gap-6" fd-animate="fade-up">
+        <div className="relative flex flex-col items-center gap-6" fd-parent="">
           <div className={s.card}>
             {/* photos stay put; the next one is uncovered by its clip-path */}
             <div className="flex flex-col gap-4">

@@ -103,10 +103,10 @@ export default function TimelineSection({
   return (
     <section ref={section} className={s.section} style={{ "--steps": steps.length }}>
       <div ref={pinned} className="sticky flex flex-col gap-10 py-12 md:py-16 large:gap-16 large:py-20">
-        <Container className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20">
+        <Container className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20" fd-parent="">
           <div className="flex flex-1 flex-col items-start gap-6">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 className="heading-h2 max-w-[46.5rem]">{heading}</h2>
+            <h2 fd-animate="heading-reveal" className="heading-h2 max-w-[46.5rem]">{heading}</h2>
           </div>
           <div className="flex max-w-[28.5rem] flex-col items-start gap-6">
             <p className="text-large text-muted">{description}</p>
@@ -114,7 +114,7 @@ export default function TimelineSection({
           </div>
         </Container>
 
-        <div ref={viewport} className={s.viewport}>
+        <div ref={viewport} className={s.viewport} fd-parent="" fd-self="">
           <ol ref={track} className={`${s.track} gap-3 px-5 md:px-8 large:px-[max(5rem,calc((100vw-80rem)/2))]`}>
             {steps.map((step, index) => (
               <li key={step.title} aria-current={index === active ? "step" : undefined} className={`${s.step} ${index === active ? s.active : ""}`} style={{ "--i": index }}>

@@ -55,13 +55,13 @@ export default function PricingSection({
   return (
     <section className="py-14 md:py-20">
       <Container className="flex flex-col items-center gap-10 large:gap-12">
-      <div className="flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+      <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className={`heading-h2 max-w-[33rem] text-balance ${s.heading}`}>{heading}</h2>
+        <h2 fd-animate="heading-reveal" className={`heading-h2 max-w-[33rem] text-balance ${s.heading}`}>{heading}</h2>
       </div>
 
       <div className="flex w-full max-w-[80rem] flex-col items-center gap-8">
-        <div className="flex flex-wrap items-center justify-center gap-3" fd-animate="fade-up">
+        <div className="flex flex-wrap items-center justify-center gap-3" fd-parent="" fd-self="">
           <div className={s.toggle} role="group" aria-label="Billing period">
             <span className={s.thumb} style={{ translate: billing === "yearly" ? "100%" : "0" }} aria-hidden="true" />
             {BILLING.map(({ id, label }) => (
@@ -73,7 +73,7 @@ export default function PricingSection({
           <span className="rounded-full bg-green/10 px-3 py-2 text-[0.875rem] leading-[1.429] font-medium text-green">{saving}</span>
         </div>
 
-        <ul className="grid w-full max-w-[28rem] items-end gap-4 large:max-w-none large:grid-cols-3 large:gap-5" fd-animate="fade-up">
+        <ul className="grid w-full max-w-[28rem] items-end gap-4 large:max-w-none large:grid-cols-3 large:gap-5" fd-parent="">
           {plans.map((plan) => (
             <li key={plan.name} className={plan.popular ? s.popular : "flex"}>
               {plan.popular && <p className="px-4 text-[1.125rem] leading-[1.333] text-white">{popularLabel}</p>}

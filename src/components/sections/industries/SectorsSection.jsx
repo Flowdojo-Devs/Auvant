@@ -1,7 +1,6 @@
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import SectorCard from "@/components/ui/SectorCard";
-import { rise } from "@/components/ui/rise";
 
 const sector = (name, text, tags) => ({
   icon: `/images/industries/sector-${name.toLowerCase()}.svg`,
@@ -28,14 +27,14 @@ export default function SectorsSection({
   return (
     <section id="sectors" className="bg-[#f5f5f5] py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
-        <div className="flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+        <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="heading-h2 md:whitespace-pre-line">{heading}</h2>
+          <h2 fd-animate="heading-reveal" className="heading-h2 md:whitespace-pre-line">{heading}</h2>
         </div>
 
-        <ul className="mx-auto grid w-full max-w-[72.625rem] gap-x-3 gap-y-4 md:grid-cols-2 large:grid-cols-3">
+        <ul className="mx-auto grid w-full max-w-[72.625rem] gap-x-3 gap-y-4 md:grid-cols-2 large:grid-cols-3" fd-parent="">
           {sectors.map((item, i) => (
-            <li key={item.title} {...rise(i)} className={`relative hover:z-10 focus-within:z-10 ${i % 2 ? "[--tilt:5deg]" : ""}`}>
+            <li key={item.title} className={`relative hover:z-10 focus-within:z-10 ${i % 2 ? "[--tilt:5deg]" : ""}`}>
               <SectorCard {...item} />
             </li>
           ))}

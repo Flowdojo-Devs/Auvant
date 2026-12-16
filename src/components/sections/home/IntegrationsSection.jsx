@@ -63,9 +63,9 @@ export default function IntegrationsSection({
   return (
     <section className="overflow-hidden py-14 md:py-20">
       <Container className="flex flex-col gap-12 large:gap-16">
-      <div className="flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+      <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="heading-h2 max-w-[43rem]">{heading}</h2>
+        <h2 fd-animate="heading-reveal" className="heading-h2 max-w-[43rem]">{heading}</h2>
       </div>
 
       <div ref={stage} className={`relative mx-auto w-full max-w-[80rem] ${seen ? "" : s.waiting}`}>

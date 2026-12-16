@@ -19,11 +19,11 @@ export default function StorySection({
   return (
     <section className="section-padding">
       <Container className="flex flex-col gap-10 large:gap-16">
-        <div className="flex flex-col items-center gap-6 text-center">
+        <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow>{eyebrow}</Eyebrow>
           <ScrubText text={statement} className="heading-h3 max-w-[58.625rem] normal-case" />
         </div>
-        <ul className="grid gap-6 medium:grid-cols-[440fr_440fr_400fr] medium:gap-0" fd-animate="fade-up">
+        <ul className="grid gap-6 medium:grid-cols-[440fr_440fr_400fr] medium:gap-0" fd-parent="">
           {cards.map((card, index) => (
             <li key={card.title} data-hover-group className={`${s.column} medium:pr-4 medium:last:pr-0`}>
               <div className="flex-1">

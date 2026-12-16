@@ -47,11 +47,12 @@ export default function BoardroomSection({
         ))}
 
         <Container padded={false} className="relative flex flex-col gap-10 large:gap-16">
-          <div className="flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+          <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
             <Eyebrow tone="light">{eyebrow}</Eyebrow>
-            <h2 className="heading-h2 text-gradient-light max-w-[37.5rem]">{heading}</h2>
+            <h2 fd-animate="heading-reveal" className="heading-h2 text-gradient-light max-w-[37.5rem]">{heading}</h2>
           </div>
 
+          <div fd-parent="" fd-self="">
           <StackCards>
             {cards.map((card, index) => (
               <article key={card.title} className={`${s.card} ${index % 2 ? s.flip : ""}`}>
@@ -76,6 +77,7 @@ export default function BoardroomSection({
               </article>
             ))}
           </StackCards>
+          </div>
         </Container>
       </div>
     </section>

@@ -35,7 +35,7 @@ export default function ArticleGridSection({ articles = ARTICLES, categories = C
   return (
     <section ref={ref} className="py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10">
-        <div className="flex flex-col gap-7">
+        <div className="flex flex-col gap-7" fd-parent="" fd-self="">
           <div className="flex flex-col gap-4 large:flex-row large:items-center large:justify-between">
             <div role="group" aria-label="Filter by topic" className="flex max-w-full self-start overflow-x-auto rounded-full border border-border bg-[#f5f5f5] p-0.5">
               {[ALL, ...categories].map((name) => (
@@ -82,7 +82,7 @@ export default function ArticleGridSection({ articles = ARTICLES, categories = C
           )}
         </div>
 
-        <div className="flex flex-col items-center gap-4 md:flex-row md:justify-between">
+        <div className="flex flex-col items-center gap-4 md:flex-row md:justify-between" fd-parent="" fd-self="">
           <p className="text-sm text-muted" aria-live="polite">
             Showing <span className="font-medium text-black">{shown.length}</span> of{" "}
             <span className="font-medium text-black">{results.length}</span> Results

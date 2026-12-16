@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
-import { rise } from "@/components/ui/rise";
 
 // article pages do not exist yet, so every row links to "#"
 const rows = (...titles) => titles.map((title) => ({ title, link: "#" }));
@@ -36,16 +35,15 @@ export default function ReadingPathsSection({
   return (
     <section id="reading-paths" className="py-12 md:py-16 large:py-[6.25rem]">
       <Container className="flex flex-col gap-10 large:gap-16">
-        <div className="flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+        <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="heading-h2 md:whitespace-pre-line">{heading}</h2>
+          <h2 fd-animate="heading-reveal" className="heading-h2 md:whitespace-pre-line">{heading}</h2>
         </div>
 
-        <ul className="grid gap-3 large:grid-cols-3">
+        <ul className="grid gap-3 large:grid-cols-3" fd-parent="">
           {paths.map((path, i) => (
             <li
               key={path.title}
-              {...rise(i)}
               className="flex flex-col justify-between gap-10 rounded-lg border border-border bg-white p-6 shadow-[0_0.25rem_0.25rem_#82828214] transition-[border-color,box-shadow] duration-300 hover:border-green hover:shadow-[0_0_0_0.25rem_#65a3581a]"
             >
               <div className="flex flex-col items-start gap-6">

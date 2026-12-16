@@ -16,7 +16,7 @@ Marketing site for Auvant (AI-powered capital advisory for enterprise finance), 
 - Phase 1 (style guide, fonts, navbar, footer): built, feedback applied. Live at `/style-guide`.
 - Phase 2 (Home page): next, section by section.
 - Phase 3 (Sanity) and Phase 4 (launch): not started.
-- Repository: `nikhil257/Auvant` (public). Work is pushed to `dev/nikhil257`, authored by the developer only (no AI attribution).
+- Repository: `nikhil257/Auvant` (public). Work goes to `dev/nikhil257`, authored by the developer only (no AI attribution). Ask before every push.
 
 ## Home sections
 | # | Section | Figma node | Status |
@@ -94,6 +94,8 @@ The grid uses nine sample articles repeated to 50 (`sections/insights/articles.j
 - Shared across pages: `Navbar` and `Footer` (`src/components/layout/`, footer added by `SiteShell`) `ClosingSection` (props `heading`, `text`, `button`) `StatsSection` (prop `stats`) `FaqsSection` (props `heading`, `text`, `items`), `LogoMarquee` and `FeatureCardsSection` (props `eyebrow`, `heading`, `cards`), all in `src/components/sections/shared/`.
 - Fonts: Geist and Hedvig Letters Serif (files supplied by the developer). Geist replaces Helvetica Neue on buttons.
 - Motion: keep `fd-animate` and Lenis.
+- Entrance sequence: `fd-parent` on a section's outer blocks (`animations/revealSequence.js`, attributes documented there); heading first, the rest 0.2s later. Used by every section on all five pages (replaces `fade-up`). Inner animations stay as they are. Never put it on an element created after load: it would stay hidden.
+- Every h1 and h2 in `components/sections` uses `fd-animate="heading-reveal"` (`animations/headingReveal.js`, GSAP SplitText, green leading edge; approved). Add it to new headings. Inside a `fade-up` wrapper the heading stays put and only its neighbours slide.
 - Hero dashboard is built in code (not an image) so it can animate: counters, a moving chart, filling bars and five falling lines. It scales with its panel (`--u` = one Figma pixel); below 32rem it zooms in and skips the sidebar. Its background is baked to `public/images/hero/panel-bg.webp`.
 - Hover, focus, disabled and form error states are our own.
 - Low-contrast design colors are kept as designed (see `STYLE-GUIDE.md`).

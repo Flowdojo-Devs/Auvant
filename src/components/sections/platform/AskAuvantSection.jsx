@@ -33,11 +33,11 @@ export default function AskAuvantSection({
         </span>
 
         <Container className="relative grid items-stretch gap-10 large:grid-cols-2">
-          <div className="flex flex-col justify-center gap-10 large:order-last large:gap-16 large:py-10" fd-animate="fade-up">
+          <div className="flex flex-col justify-center gap-10 large:order-last large:gap-16 large:py-10" fd-parent="">
             <div className="flex flex-col items-start gap-3">
               <div className="flex flex-col items-start gap-6">
                 <Eyebrow tone="light">{eyebrow}</Eyebrow>
-                <h2 className="heading-h2 text-gradient-light">{heading}</h2>
+                <h2 fd-animate="heading-reveal" className="heading-h2 text-gradient-light">{heading}</h2>
               </div>
               <p className="text-large text-white/80">{text}</p>
             </div>
@@ -54,7 +54,7 @@ export default function AskAuvantSection({
             </ul>
           </div>
 
-          <div className="relative flex min-h-[30rem] items-center justify-center overflow-hidden rounded-lg p-3 md:p-8 large:min-h-[41.6875rem]">
+          <div fd-parent="" fd-self="" className="relative flex min-h-[30rem] items-center justify-center overflow-hidden rounded-lg p-3 md:p-8 large:min-h-[41.6875rem]">
             <Image src="/images/platform/chat-bg.svg" alt="" fill className="object-fill" />
             <AskChat {...chat} />
           </div>

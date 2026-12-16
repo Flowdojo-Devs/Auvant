@@ -39,12 +39,12 @@ export default function ProcessSection({
           </span>
         ))}
 
-        <div className="relative flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+        <div className="relative flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow tone="light">{eyebrow}</Eyebrow>
-          <h2 className="heading-h2 text-gradient-light max-w-[36.25rem]">{heading}</h2>
+          <h2 fd-animate="heading-reveal" className="heading-h2 text-gradient-light max-w-[36.25rem]">{heading}</h2>
         </div>
 
-        <div className="relative flex flex-col gap-16">
+        <div className="relative flex flex-col gap-16" fd-parent="">
           <div className="overflow-hidden rounded-lg">
             <div className={s.panel}>
               <Image width={1144} height={1} src={img("line-panel.svg")} alt="" className="absolute inset-x-0 top-1/2 w-full" />

@@ -35,12 +35,12 @@ export default function IndustriesHeroSection({
   return (
     <section className="py-10">
       <Container className="grid gap-10 large:grid-cols-2">
-        <div className="flex flex-col items-start justify-between gap-10 large:py-10" fd-animate="fade-up">
+        <div className="flex flex-col items-start justify-between gap-10 large:py-10" fd-parent="">
           <div className="flex flex-col items-start gap-4">
             <div className="flex flex-col items-start gap-6">
               <Eyebrow>{eyebrow}</Eyebrow>
               {/* 5px wider than its column in the browser; borrow from the gap to keep the design's two lines */}
-              <h1 className="heading-h1 large:-mr-3">{heading}</h1>
+              <h1 fd-animate="heading-reveal" className="heading-h1 large:-mr-3">{heading}</h1>
             </div>
             <div className="flex flex-col items-start gap-10">
               <p className="max-w-[31.5rem] text-large text-muted">{text}</p>
@@ -60,7 +60,7 @@ export default function IndustriesHeroSection({
           </ul>
         </div>
 
-        <div className={s.panel} fd-animate="fade-up">
+        <div className={s.panel} fd-parent="" fd-self="">
           <Image
             src="/images/industries/hero.webp"
             alt="An Auvant truck on a mountain road"

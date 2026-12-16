@@ -102,10 +102,10 @@ export default function ModulesSection({
   return (
     <section className="py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
-        <div className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20" fd-animate="fade-up">
+        <div className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20" fd-parent="">
           <div className="flex flex-col items-start gap-6">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 className="heading-h2 max-w-[25rem]">{heading}</h2>
+            <h2 fd-animate="heading-reveal" className="heading-h2 max-w-[25rem]">{heading}</h2>
           </div>
           <p className="max-w-[28.5rem] text-large text-muted">{text}</p>
         </div>

@@ -36,12 +36,12 @@ export default function ResultsSection({
   return (
     <section className="py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
-        <div className="flex flex-col items-center gap-6 text-center" fd-animate="fade-up">
+        <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="heading-h2 md:whitespace-pre-line">{heading}</h2>
+          <h2 fd-animate="heading-reveal" className="heading-h2 md:whitespace-pre-line">{heading}</h2>
         </div>
 
-        <div className="grid gap-3 large:grid-cols-[889fr_379fr]">
+        <div className="grid gap-3 large:grid-cols-[889fr_379fr]" fd-parent="">
           <div className={s.panel}>
         <div className="flex h-full flex-col justify-between gap-8">
           <div className="flex flex-col gap-6 medium:flex-row medium:items-start medium:justify-between">
