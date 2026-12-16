@@ -25,7 +25,7 @@ export default function SectorsSection({
   sectors = SECTORS,
 }) {
   return (
-    <section id="sectors" className="bg-[#f5f5f5] py-12 md:py-16 large:py-20">
+    <section id="sectors" className="section-tint py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
         <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow>{eyebrow}</Eyebrow>

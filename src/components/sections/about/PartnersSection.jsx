@@ -20,7 +20,7 @@ export default function PartnersSection({
   button = { text: "Join Our Team", link: "#" },
 }) {
   return (
-    <section className="bg-background-secondary py-12 md:py-16 large:py-20">
+    <section className="section-tint py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
         <div className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20" fd-parent="">
           <div className="flex flex-col items-start gap-6">

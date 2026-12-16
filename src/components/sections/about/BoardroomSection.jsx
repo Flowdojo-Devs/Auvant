@@ -36,7 +36,7 @@ export default function BoardroomSection({
   cards = CARDS,
 }) {
   return (
-    <section className="bg-background-secondary p-2 md:p-3">
+    <section className="section-tint p-2 md:p-3">
       {/* clip, not hidden: hidden would stop the cards from sticking */}
       <div className="relative overflow-clip rounded-lg bg-green-dark px-3 py-14 md:px-8 md:py-20 large:px-[4.25rem]">
         <Image src="/images/about/light.svg" alt="" width={926} height={1052} className={s.light} />

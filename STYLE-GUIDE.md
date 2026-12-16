@@ -57,6 +57,7 @@ Accent and state tokens used by the home page: `black`, `neutral-15`, `notice`, 
 - **Buttons:** `<Button text="Book a Demo" link="/contact" />`. Optional `variant` (`primary`, `secondary`, `link`), `size="sm"`, `caret`. Without `link` it renders a `<button>`. Geist 500.
 - **Forms:** `.input-field` (8px radius, green border and ring on focus, `aria-invalid="true"` for errors), `.field-error`.
 - **Pills and badges:** `.pill`, `.badge`, `.badge-neutral`, `.badge-watch`.
+- **Grey section bands:** use `.section-tint` on a `<section>` (not `bg-background-secondary`), so the fluid background shows through it.
 - **Navbar:** sticky white bar; full-screen menu below 1200px.
 - **Link underline:** `.link-underline` draws a line in from the left on hover and out to the right after. Used by the navbar and footer links.
 

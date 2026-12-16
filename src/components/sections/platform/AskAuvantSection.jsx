@@ -25,7 +25,7 @@ export default function AskAuvantSection({
   chat = CHAT,
 }) {
   return (
-    <section className="bg-background-secondary p-2 large:p-3">
+    <section className="section-tint p-2 large:p-3">
       <div className="relative overflow-hidden rounded-lg bg-green-dark py-12 md:py-16 large:py-20">
         <Image src="/images/platform/chat-light.svg" alt="" width={926} height={1052} className="pointer-events-none absolute -top-80 right-[-6rem] w-[57.875rem] max-w-none" />
         <span className={`${s.drop} max-medium:hidden`} aria-hidden="true">

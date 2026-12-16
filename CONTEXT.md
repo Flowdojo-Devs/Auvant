@@ -100,6 +100,8 @@ The grid uses nine sample articles repeated to 50 (`sections/insights/articles.j
 - Hover, focus, disabled and form error states are our own.
 - Low-contrast design colors are kept as designed (see `STYLE-GUIDE.md`).
 
+- Fluid background (`components/fluid/`, three.js): mounted once in `layout/SiteShell`, so on every page except `/studio`. It affects the background only, never images or content. Settings in `fluidConfig.ts`; `pressureRetention` must stay under 0.5 or the fluid never settles. Page background is #F7F7F7 where it is used.
+
 ## Open questions
 - Card mockups in later sections: export from Figma as images, or build in code?
 - Favicon not supplied.

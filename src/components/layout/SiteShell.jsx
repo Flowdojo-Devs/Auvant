@@ -5,6 +5,7 @@ import {usePathname} from "next/navigation";
 import Animations from "@/providers/Animations";
 import SmoothScrolling from "@/providers/SmoothScrolling";
 import Footer from "@/components/layout/Footer";
+import FluidLoader from "@/components/fluid/FluidLoader";
 
 export default function SiteShell({children}) {
   const pathname = usePathname();
@@ -15,11 +16,15 @@ export default function SiteShell({children}) {
   }
 
   return (
-    <SmoothScrolling>
-      <Animations>
-        {children}
-        <Footer />
-      </Animations>
-    </SmoothScrolling>
+    <>
+      {/* outside the animated wrappers: one canvas, kept across page changes */}
+      <FluidLoader />
+      <SmoothScrolling>
+        <Animations>
+          {children}
+          <Footer />
+        </Animations>
+      </SmoothScrolling>
+    </>
   );
 }

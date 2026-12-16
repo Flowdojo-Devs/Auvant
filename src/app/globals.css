@@ -431,6 +431,22 @@ html.lenis {
   will-change: transform, opacity, visibility;
 }
 
+/* Fluid background (components/fluid): the canvas paints the page, or this colour where it is off. */
+html.fluid-page body {
+  background-color: #f7f7f7;
+}
+html.fluid-page.has-fluid body {
+  background-color: transparent;
+}
+
+/* Grey section bands: solid, or a faint see-through shade so the fluid shows through. */
+.section-tint {
+  background-color: var(--color-background-secondary);
+}
+html.fluid-page.has-fluid .section-tint {
+  background-color: rgb(0 0 0 / 0.01);
+}
+
 /* Entrance sequence (animations/revealSequence.js): hidden until their turn. */
 @media (prefers-reduced-motion: no-preference) {
   [fd-parent]:not([data-fd-done])[fd-self],

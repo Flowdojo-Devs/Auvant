@@ -38,7 +38,7 @@ export default function DataSection({
   features = FEATURES,
 }) {
   return (
-    <section className="bg-background-secondary py-14 md:py-20">
+    <section className="section-tint py-14 md:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
       <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
         <Eyebrow>{eyebrow}</Eyebrow>

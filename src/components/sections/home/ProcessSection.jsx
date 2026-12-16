@@ -29,7 +29,7 @@ export default function ProcessSection({
   stats = STATS,
 }) {
   return (
-    <section className="bg-background-secondary p-2 md:p-3">
+    <section className="section-tint p-2 md:p-3">
       <div className="relative overflow-hidden rounded-lg bg-green-dark px-3 py-14 md:px-8 md:py-20 large:px-[4.25rem] large:py-16">
         <Container padded={false} className="flex flex-col gap-16">
         <Image width={926} height={1087} src={img("light.svg")} alt="" className={s.light} />
