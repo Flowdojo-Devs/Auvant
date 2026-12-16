@@ -16,7 +16,7 @@ Marketing site for Auvant (AI-powered capital advisory for enterprise finance), 
 - Phase 1 (style guide, fonts, navbar, footer): built, feedback applied. Live at `/style-guide`.
 - Phase 2 (Home page): next, section by section.
 - Phase 3 (Sanity) and Phase 4 (launch): not started.
-- Nothing is committed yet (branch `feat/setup`).
+- Repository: `nikhil257/Auvant` (public). Work is pushed to `dev/nikhil257`, authored by the developer only (no AI attribution).
 
 ## Home sections
 | # | Section | Figma node | Status |
@@ -113,7 +113,7 @@ The grid uses nine sample articles repeated to 50 (`sections/insights/articles.j
 - Prices roll with `<Odometer value="$150" key={value} />` (`src/components/ui/Odometer.jsx`).
 - Accordions use `<Accordion items={[{ question, answer }]} />` (`src/components/ui/Accordion.jsx`). FAQ answers 2-5 repeat the first.
 - Links without pages point to `#` (Advisory, Industries, Platform, Log In, most footer links).
-- Domain, contact form provider, Sanity project ID, git author details.
+- Domain, contact form provider, Sanity project ID.
 
 ## Environment notes
 - Ship Studio normally runs the dev server on port 3559; do not start another if one is listening.
