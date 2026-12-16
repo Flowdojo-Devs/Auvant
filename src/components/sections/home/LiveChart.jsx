@@ -46,6 +46,8 @@ export default function LiveChart({ className, width = WIDTH }) {
     let frame;
     let last = performance.now();
     const tick = (now) => {
+      // a queued frame can arrive after the page has been left, before cleanup runs
+      if (!line.current) return;
       time.current += Math.min(now - last, 100) / 450; // one new sample every 450ms
       last = now;
       const points = series(time.current, width);

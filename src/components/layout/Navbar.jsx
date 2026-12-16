@@ -7,11 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Button from "@/components/ui/Button";
 
-// Pages without a design or route yet point to "#".
 const navItems = [
-  { href: "#", label: "Advisory" },
   { href: "/industries", label: "Industries" },
-  { href: "/platform", label: "Platform", caret: true },
+  { href: "/platform", label: "Platform" },
   { href: "/insights", label: "Insights" },
   { href: "/about-us", label: "About Us" },
 ];
@@ -83,9 +81,8 @@ export default function Navbar() {
           <span className="hidden border-l border-border py-1.5 large:block" aria-hidden="true" />
           <nav className="hidden items-center gap-6 large:flex">
             {navItems.map((item) => (
-              <Link key={item.label} href={item.href} className="text-small flex items-center gap-1 text-muted transition-colors hover:text-foreground">
+              <Link key={item.label} href={item.href} className="text-small text-muted transition-colors hover:text-foreground">
                 {item.label}
-                {item.caret ? <Image src="/images/caret-down.svg" alt="" width={12} height={12} className="w-full max-w-3" /> : null}
               </Link>
             ))}
           </nav>

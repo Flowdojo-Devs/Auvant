@@ -112,7 +112,7 @@ The grid uses nine sample articles repeated to 50 (`sections/insights/articles.j
 - Pricing: the monthly retainer price ($187.50) is assumed from "Save 20%"; needs confirming.
 - Prices roll with `<Odometer value="$150" key={value} />` (`src/components/ui/Odometer.jsx`).
 - Accordions use `<Accordion items={[{ question, answer }]} />` (`src/components/ui/Accordion.jsx`). FAQ answers 2-5 repeat the first.
-- Links without pages point to `#` (Advisory, Industries, Platform, Log In, most footer links).
+- Links without pages point to `#` (Log In, most footer links).
 - Domain, contact form provider, Sanity project ID.
 
 ## Environment notes
