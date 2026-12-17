@@ -5,6 +5,7 @@ import {usePathname} from "next/navigation";
 import Animations from "@/providers/Animations";
 import SmoothScrolling from "@/providers/SmoothScrolling";
 import Footer from "@/components/layout/Footer";
+import PageTransition from "@/components/layout/PageTransition";
 import FluidLoader from "@/components/fluid/FluidLoader";
 
 export default function SiteShell({children}) {
@@ -19,6 +20,7 @@ export default function SiteShell({children}) {
     <>
       {/* outside the animated wrappers: one canvas, kept across page changes */}
       <FluidLoader />
+      <PageTransition />
       <SmoothScrolling>
         <Animations>
           {children}

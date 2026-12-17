@@ -13,14 +13,20 @@ export default function Animations({ children }) {
   useEffect(() => {
     if (!rootRef.current) return;
 
-    const cleanup = initAnimations(rootRef.current);
-    const cleanupData = initDataAnimations(rootRef.current);
-    const cleanupPause = initPauseOffscreen(rootRef.current);
+    const root = rootRef.current;
+    let cleanups = [];
+    const start = () => {
+      cleanups = [initAnimations(root), initDataAnimations(root), initPauseOffscreen(root)];
+    };
+
+    // behind the page-transition panel: wait for the reveal, so the entrances are seen
+    const phase = document.querySelector(".page-blinds")?.dataset.phase;
+    if (phase === "cover" || phase === "covered") window.addEventListener("page-reveal", start, { once: true });
+    else start();
 
     return () => {
-      cleanup?.();
-      cleanupData();
-      cleanupPause();
+      window.removeEventListener("page-reveal", start);
+      cleanups.forEach((cleanup) => cleanup?.());
     };
   }, [pathname]);
 

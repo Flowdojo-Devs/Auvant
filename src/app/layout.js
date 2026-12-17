@@ -38,7 +38,7 @@ export default async function RootLayout({ children }) {
   const { isEnabled: isDraftMode } = await draftMode();
 
   return (
-    <html lang="en" className={`${geist.variable} ${hedvig.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${hedvig.variable}`}>
       <body>
         <SiteShell>
           {children}

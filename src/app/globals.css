@@ -425,6 +425,93 @@ html.lenis {
 }
 
 /* =========================
+   PAGE TRANSITIONS (components/layout/PageTransition)
+   Horizontal blinds: one panel, cut into strips by a mask. Adjust them here.
+========================= */
+.page-blinds {
+  --blinds-strips: 30;
+  --blinds-color: rgb(43, 53, 48);
+  --blinds-cover: 0.7s;
+  --blinds-hold: 0.1s;
+  --blinds-reveal: 0.7s;
+  --blinds-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --blinds-strip: calc(100% / var(--blinds-strips));
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  min-height: 100lvh; /* also behind mobile browser toolbars */
+  z-index: 1000;
+  background-color: var(--blinds-color);
+  visibility: hidden; /* at rest; while visible it takes all clicks */
+}
+@property --blinds {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+/* each strip fills from its bottom edge upwards... */
+.page-blinds[data-phase="cover"] {
+  visibility: visible;
+  -webkit-mask-image: repeating-linear-gradient(to top, #000 0 calc(var(--blinds) * var(--blinds-strip)), #0000 0 var(--blinds-strip));
+  mask-image: repeating-linear-gradient(to top, #000 0 calc(var(--blinds) * var(--blinds-strip)), #0000 0 var(--blinds-strip));
+  animation: blinds-cover var(--blinds-cover) var(--blinds-ease) both;
+}
+/* ...is unmasked while solid, so no hairlines show between strips... */
+.page-blinds[data-phase="covered"] {
+  visibility: visible;
+}
+/* ...and empties the same way, shrinking towards its top edge */
+.page-blinds[data-phase="reveal"] {
+  visibility: visible;
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 calc(var(--blinds) * var(--blinds-strip)), #0000 0 var(--blinds-strip));
+  mask-image: repeating-linear-gradient(to bottom, #000 0 calc(var(--blinds) * var(--blinds-strip)), #0000 0 var(--blinds-strip));
+  animation: blinds-reveal var(--blinds-reveal) var(--blinds-ease) both;
+}
+@keyframes blinds-cover {
+  from {
+    --blinds: 0;
+  }
+  to {
+    --blinds: 1;
+  }
+}
+@keyframes blinds-reveal {
+  from {
+    --blinds: 1;
+  }
+  to {
+    --blinds: 0;
+  }
+}
+/* reduced motion: a short fade, no strips */
+@media (prefers-reduced-motion: reduce) {
+  .page-blinds[data-phase] {
+    --blinds-cover: 0.15s;
+    --blinds-reveal: 0.15s;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .page-blinds[data-phase="cover"] {
+    animation-name: blinds-fade-in;
+  }
+  .page-blinds[data-phase="reveal"] {
+    animation-name: blinds-fade-out;
+  }
+}
+@keyframes blinds-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes blinds-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* =========================
    ANIMATION INITIAL STATES
 ========================= */
 [fd-animate] {

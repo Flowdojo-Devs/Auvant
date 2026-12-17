@@ -1,6 +1,6 @@
 # Auvant: project context
 
-Last updated: 2026-12-16.
+Last updated: 2026-12-17.
 
 ## What it is
 Marketing site for Auvant (AI-powered capital advisory for enterprise finance), built from the Flowdojo Next.js + Sanity starter. Process: `INSTRUCTIONS.md`.
@@ -94,6 +94,7 @@ The grid uses nine sample articles repeated to 50 (`sections/insights/articles.j
 - Shared across pages: `Navbar` and `Footer` (`src/components/layout/`, footer added by `SiteShell`) `ClosingSection` (props `heading`, `text`, `button`) `StatsSection` (prop `stats`) `FaqsSection` (props `heading`, `text`, `items`), `LogoMarquee` and `FeatureCardsSection` (props `eyebrow`, `heading`, `cards`), all in `src/components/sections/shared/`.
 - Fonts: Geist and Hedvig Letters Serif (files supplied by the developer). Geist replaces Helvetica Neue on buttons.
 - Motion: keep `fd-animate` and Lenis.
+- Page transitions: horizontal blinds, one masked panel in `layout/PageTransition` (no View Transitions). Link click covers, routes while covered, then reveals; Back/Forward only reveal. Strips, colour and timing are `--blinds-*` on `.page-blinds` in `globals.css`. Entrance animations wait for the `page-reveal` event.
 - Entrance sequence: `fd-parent` on a section's outer blocks (`animations/revealSequence.js`, attributes documented there); heading first, the rest 0.2s later. Used by every section on all five pages (replaces `fade-up`). Inner animations stay as they are. Never put it on an element created after load: it would stay hidden.
 - Every h1 and h2 in `components/sections` uses `fd-animate="heading-reveal"` (`animations/headingReveal.js`, GSAP SplitText, green leading edge; approved). Add it to new headings. Inside a `fade-up` wrapper the heading stays put and only its neighbours slide.
 - Hero dashboard is built in code (not an image) so it can animate: counters, a moving chart, filling bars and five falling lines. It scales with its panel (`--u` = one Figma pixel); below 32rem it zooms in and skips the sidebar. Its background is baked to `public/images/hero/panel-bg.webp`.

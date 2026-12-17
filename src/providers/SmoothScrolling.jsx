@@ -21,7 +21,9 @@ export default function SmoothScrolling({ children }) {
 
     rafId = requestAnimationFrame(raf);
 
+    let locked = false; // held by the page transition
     const startLenis = () => {
+      if (locked) return;
       document.body.classList.remove("scroll-locked");
       lenis.start();
     };
@@ -38,6 +40,14 @@ export default function SmoothScrolling({ children }) {
       document.body.classList.add("scroll-locked");
       lenis.stop();
     };
+
+    // while locked, nothing else (such as the mobile menu) can restart scrolling
+    window.lenisLock = (lock) => {
+      locked = lock;
+      if (lock) window.lenisCustomStop();
+      else startLenis();
+    };
+    window.lenisTop = () => lenis.scrollTo(0, { immediate: true, force: true });
 
     return () => {
       cancelAnimationFrame(rafId);
