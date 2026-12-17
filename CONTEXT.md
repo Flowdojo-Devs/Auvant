@@ -89,6 +89,13 @@ The grid lists ten real articles (`sections/insights/articles.js`, text in `bodi
 | FAQs (shared `FaqsSection`; one answer repeated) | `131:33854` | Built, waiting for approval |
 | Closing CTA (shared `ClosingSection`) | `131:33894` | Built, waiting for approval |
 
+## Contact page (`/contact`, no Figma design)
+| Section | Status |
+| --- | --- |
+| Hero: heading, email, next steps and form (`sections/contact/ContactHeroSection`; layout from the developer's reference) | Done; step copy and consent line need approval. Form delivers nothing yet, Privacy Policy links to `#` |
+| Client stories (shared with Home) | Done |
+| FAQs (shared `FaqsSection`) | Done |
+
 ## Decisions
 - Every tab section uses `<Tabs>` (`src/components/ui/Tabs.jsx`); its motion is set by attribute (`data-rise`, `data-tab*`, styled in `globals.css`). Platform tabs 02-06 have placeholder copy and visuals (Figma has titles only).
 - Shared across pages: `Navbar` and `Footer` (`src/components/layout/`, footer added by `SiteShell`) `ClosingSection` (props `heading`, `text`, `button`) `StatsSection` (prop `stats`) `FaqsSection` (props `heading`, `text`, `items`), `LogoMarquee` and `FeatureCardsSection` (props `eyebrow`, `heading`, `cards`), all in `src/components/sections/shared/`.

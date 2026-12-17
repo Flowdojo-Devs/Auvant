@@ -411,6 +411,20 @@
     box-shadow: var(--shadow-ring);
   }
   .input-field[aria-invalid="true"] { border-color: var(--color-error); }
+  /* underline-only field, for forms on a card (focus turns the line green) */
+  .input-line {
+    width: 100%;
+    border-bottom: 0.0625rem solid var(--color-neutral-40);
+    padding-block: 0.5rem;
+    font-size: 1rem; /* under 16px, iOS zooms in on focus */
+    line-height: 1.5;
+    transition: border-color 0.3s ease;
+  }
+  .input-line:focus {
+    outline: none;
+    border-color: var(--color-green);
+    box-shadow: 0 0.0625rem 0 var(--color-green);
+  }
   .field-error { color: var(--color-error); font-size: 0.75rem; line-height: 1.333; }
 }
 
