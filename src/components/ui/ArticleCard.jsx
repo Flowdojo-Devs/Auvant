@@ -31,7 +31,7 @@ export default function ArticleCard({ category, title, excerpt, image, author, m
             <Image src={author.photo} alt="" width={32} height={32} className="size-8 rounded-md" />
             <div className="flex flex-col gap-1">
               <p className="text-sm font-medium leading-none tracking-[-0.02em] text-black">{author.name}</p>
-              <p className="text-xs leading-[1.1] text-muted">{minutes} min read · {date}</p>
+              <p className="text-xs leading-[1.1] text-muted">{[`${minutes} min read`, date].filter(Boolean).join(" · ")}</p>
             </div>
           </div>
           <span className="flex items-center gap-1.5 text-sm font-medium leading-[1.143] text-green">

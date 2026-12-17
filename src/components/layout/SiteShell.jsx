@@ -20,11 +20,12 @@ export default function SiteShell({children}) {
     <>
       {/* outside the animated wrappers: one canvas, kept across page changes */}
       <FluidLoader />
-      <PageTransition />
       <SmoothScrolling>
         <Animations>
-          {children}
-          <Footer />
+          <PageTransition key={pathname}>
+            {children}
+            <Footer />
+          </PageTransition>
         </Animations>
       </SmoothScrolling>
     </>

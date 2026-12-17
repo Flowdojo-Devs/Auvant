@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import ArticleGridSection from "@/components/sections/insights/ArticleGridSection";
+import { CLOSING } from "@/components/sections/insights/closing";
 import InsightsHeroSection from "@/components/sections/insights/InsightsHeroSection";
 import ReadingPathsSection from "@/components/sections/insights/ReadingPathsSection";
 import ClosingSection from "@/components/sections/shared/ClosingSection";
@@ -18,11 +19,7 @@ export default function InsightsPage() {
         <InsightsHeroSection />
         <ArticleGridSection />
         <ReadingPathsSection />
-        <ClosingSection
-          heading="One chart, one insight, every month."
-          text="The Monthly Brief: one chart, what it means for your balance sheet and two pieces worth your time. Free, and five minutes to read."
-          button={{ text: "Get The Brief", link: "#" }}
-        />
+        <ClosingSection {...CLOSING} />
       </main>
     </>
   );

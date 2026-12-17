@@ -307,11 +307,11 @@
     justify-content: center;
     gap: 0.375rem;
     font-size: 0.875rem;
-    line-height: 1.143;
+    line-height: 1.5;
     font-weight: 500;
     border-radius: 624.9375rem;
     cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .button-primary,
   .button-secondary {
@@ -324,14 +324,27 @@
     border: 0.03125rem solid #ffffff52;
     box-shadow: 0 0 0 0.0375rem #424242, inset 0 0.25rem 0.25rem 0 #3b3b3b;
   }
-  .button-primary:hover { background-color: #313131; }
+  /* white fill, same dark ring; the inner shade goes, or it would smudge the white */
+  .button-primary:hover:not(:disabled) {
+    background-color: var(--color-neutral-10);
+    color: var(--color-foreground);
+    box-shadow: 0 0 0 0.0375rem #424242, inset 0 0.25rem 0.25rem 0 transparent;
+    border-color: #5c5c5c; /* what the see-through border looks like on black */
+  }
+  .button-primary.button-caret:hover:not(:disabled)::after { transform: translateX(0.25rem); }
   .button-secondary {
     background-color: var(--color-neutral-10);
     color: var(--color-foreground);
     border: 0.03125rem solid #0000001f;
     box-shadow: var(--shadow-soft), inset 0 0 0.25rem 0 #8a8a8a33;
   }
-  .button-secondary:hover { background-color: var(--color-neutral-20); }
+  /* the reverse of the primary: takes its dark look */
+  .button-secondary:hover:not(:disabled) {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border-color: #ffffff52;
+    box-shadow: 0 0 0 0.0375rem #424242, inset 0 0.25rem 0.25rem 0 #3b3b3b;
+  }
   .button-link { color: var(--color-green); }
   .button-link:hover { text-decoration: underline; text-underline-offset: 0.25rem; }
   .button-sm { padding: calc(0.5rem - 0.03125rem) calc(1rem - 0.03125rem); }
@@ -341,6 +354,10 @@
     aspect-ratio: 1;
     background-color: currentColor;
     mask: url("/images/caret-right-white.svg") center / contain no-repeat;
+    /* the icon has about 4px of empty space each side: trim it, so the two
+       ends of the button look equal */
+    margin-inline: -0.25rem;
+    transition: transform 0.3s ease;
   }
   :is(.button-primary, .button-secondary, .button-link):focus-visible {
     outline: 0.125rem solid var(--color-green);
@@ -422,93 +439,6 @@ html.lenis {
 
 .scroll-locked {
   overflow: hidden;
-}
-
-/* =========================
-   PAGE TRANSITIONS (components/layout/PageTransition)
-   Horizontal blinds: one panel, cut into strips by a mask. Adjust them here.
-========================= */
-.page-blinds {
-  --blinds-strips: 30;
-  --blinds-color: rgb(43, 53, 48);
-  --blinds-cover: 0.7s;
-  --blinds-hold: 0.1s;
-  --blinds-reveal: 0.7s;
-  --blinds-ease: cubic-bezier(0.76, 0, 0.24, 1);
-  --blinds-strip: calc(100% / var(--blinds-strips));
-
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  min-height: 100lvh; /* also behind mobile browser toolbars */
-  z-index: 1000;
-  background-color: var(--blinds-color);
-  visibility: hidden; /* at rest; while visible it takes all clicks */
-}
-@property --blinds {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-/* each strip fills from its bottom edge upwards... */
-.page-blinds[data-phase="cover"] {
-  visibility: visible;
-  -webkit-mask-image: repeating-linear-gradient(to top, #000 0 calc(var(--blinds) * var(--blinds-strip)), #0000 0 var(--blinds-strip));
-  mask-image: repeating-linear-gradient(to top, #000 0 calc(var(--blinds) * var(--blinds-strip)), #0000 0 var(--blinds-strip));
-  animation: blinds-cover var(--blinds-cover) var(--blinds-ease) both;
-}
-/* ...is unmasked while solid, so no hairlines show between strips... */
-.page-blinds[data-phase="covered"] {
-  visibility: visible;
-}
-/* ...and empties the same way, shrinking towards its top edge */
-.page-blinds[data-phase="reveal"] {
-  visibility: visible;
-  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 calc(var(--blinds) * var(--blinds-strip)), #0000 0 var(--blinds-strip));
-  mask-image: repeating-linear-gradient(to bottom, #000 0 calc(var(--blinds) * var(--blinds-strip)), #0000 0 var(--blinds-strip));
-  animation: blinds-reveal var(--blinds-reveal) var(--blinds-ease) both;
-}
-@keyframes blinds-cover {
-  from {
-    --blinds: 0;
-  }
-  to {
-    --blinds: 1;
-  }
-}
-@keyframes blinds-reveal {
-  from {
-    --blinds: 1;
-  }
-  to {
-    --blinds: 0;
-  }
-}
-/* reduced motion: a short fade, no strips */
-@media (prefers-reduced-motion: reduce) {
-  .page-blinds[data-phase] {
-    --blinds-cover: 0.15s;
-    --blinds-reveal: 0.15s;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .page-blinds[data-phase="cover"] {
-    animation-name: blinds-fade-in;
-  }
-  .page-blinds[data-phase="reveal"] {
-    animation-name: blinds-fade-out;
-  }
-}
-@keyframes blinds-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes blinds-fade-out {
-  to {
-    opacity: 0;
-  }
 }
 
 /* =========================

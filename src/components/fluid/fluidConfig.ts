@@ -11,5 +11,5 @@ export const fluidConfig = {
   blur: 15,
   lighten: 1.25,
   lightenMix: 0.75,
-  grain: 0.07,
+  grain: 0,
 };

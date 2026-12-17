@@ -1,4 +1,5 @@
-// Sample content until the articles come from Sanity.
+// The article list, from "Auvant Insights" (Word document). Full text is in bodies.js.
+// Static until the articles come from Sanity.
 export const CATEGORIES = ["Capital Structure", "M&A", "Restructuring", "AI Finance"];
 
 const AUTHORS = {
@@ -7,26 +8,107 @@ const AUTHORS = {
   priya: { name: "Priya Raman", photo: "/images/insights/authors/priya.webp" },
 };
 
-const SAMPLES = [
-  ["M&A", "Synergies that survive the first 100 days", "Which savings show up on schedule, which slip, and how to price the difference before you sign.", "james", 7, "Nov 17, 2026"],
-  ["Capital Structure", "The 2028 refinancing wall, and why it matters now", "Over a third of our clients’ debt comes due in a single year. Boards that start now get to choose their window.", "elena", 8, "Nov 12, 2026"],
-  ["M&A", "What boards miss in mid-market valuations", "Five assumptions that quietly move the price, and how to test them before you vote.", "james", 6, "Nov 5, 2026"],
-  ["AI Finance", "How we review every AI answer before the board sees it", "Inside the partner review step behind Auvant Intelligence.", "james", 5, "Oct 29, 2026"],
-  ["Capital Structure", "Refinancing in a higher-for-longer market", "When to move on maturities, and when waiting is the cheaper option.", "elena", 7, "Oct 22, 2026"],
-  ["Restructuring", "Covenant headroom: the early-warning metric", "Why the headroom trend tells you more than the covenant itself.", "elena", 6, "Oct 15, 2026"],
-  ["Restructuring", "Building one version of the numbers", "What changes when the CFO and the advisor work in the same live model.", "priya", 5, "Oct 8, 2026"],
-  ["M&A", "Case study: a listed industrial cuts leverage by a full turn", "How a carve-out, a refinancing and a buyback fit into one plan.", "james", 9, "Oct 1, 2026"],
-  ["Restructuring", "When to call your lenders before they call you", "The early conversations that keep your options open when ratios start to drift.", "elena", 5, "Sep 24, 2026"],
-].map(([category, title, excerpt, author, minutes, date], i) => ({
-  category,
-  title,
-  excerpt,
-  author: AUTHORS[author],
-  minutes,
-  date,
-  image: `/images/insights/article-${i + 1}.webp`,
-  link: "#",
-}));
+const POSTS = [
+  {
+    slug: "synergies-that-survive-the-first-100-days",
+    category: "M&A",
+    title: "Synergies that survive the first 100 days",
+    excerpt: "Which savings show up on schedule, which slip, and how to price the difference before you sign.",
+    author: "james",
+    minutes: 3,
+    date: "Nov 17, 2026",
+    image: "/images/insights/article-1.webp",
+  },
+  {
+    slug: "the-2028-refinancing-wall-and-why-it-matters-now",
+    category: "Capital Structure",
+    title: "The 2028 refinancing wall, and why it matters now",
+    excerpt: "A concentration of debt maturities can narrow a board's options. Companies that start now have more time to choose their funding window.",
+    author: "elena",
+    minutes: 3,
+    date: "Nov 12, 2026",
+    image: "/images/insights/article-2.webp",
+  },
+  {
+    slug: "what-boards-miss-in-mid-market-valuations",
+    category: "M&A",
+    title: "What boards miss in mid-market valuations",
+    excerpt: "Five assumptions that quietly move the price, and how to test them before you vote.",
+    author: "james",
+    minutes: 3,
+    date: "Nov 5, 2026",
+    image: "/images/insights/article-3.webp",
+  },
+  {
+    slug: "how-we-review-every-ai-answer-before-the-board-sees-it",
+    category: "AI Finance",
+    title: "How we review every AI answer before the board sees it",
+    excerpt: "Inside the partner review step behind Auvant Intelligence.",
+    author: "james",
+    minutes: 3,
+    date: "Oct 29, 2026",
+    image: "/images/insights/article-4.webp",
+  },
+  {
+    slug: "refinancing-in-a-higher-for-longer-market",
+    category: "Capital Structure",
+    title: "Refinancing in a higher-for-longer market",
+    excerpt: "When to move on maturities, and when waiting is the cheaper option.",
+    author: "elena",
+    minutes: 3,
+    date: "Oct 22, 2026",
+    image: "/images/insights/article-5.webp",
+  },
+  {
+    slug: "covenant-headroom-the-early-warning-metric",
+    category: "Restructuring",
+    title: "Covenant headroom: the early-warning metric",
+    excerpt: "Why the headroom trend tells you more than the covenant itself.",
+    author: "elena",
+    minutes: 3,
+    date: "Oct 15, 2026",
+    image: "/images/insights/article-6.webp",
+  },
+  {
+    slug: "building-one-version-of-the-numbers",
+    category: "Restructuring",
+    title: "Building one version of the numbers",
+    excerpt: "What changes when the CFO and the advisor work in the same live model.",
+    author: "priya",
+    minutes: 3,
+    date: "Oct 8, 2026",
+    image: "/images/insights/article-7.webp",
+  },
+  {
+    slug: "case-study-a-listed-industrial-cuts-leverage-by-a-full-turn",
+    category: "M&A",
+    title: "Case study: a listed industrial cuts leverage by a full turn",
+    excerpt: "How a carve-out, a refinancing and a buyback fit into one plan.",
+    author: "james",
+    minutes: 3,
+    date: "Oct 1, 2026",
+    image: "/images/insights/article-8.webp",
+  },
+  {
+    slug: "when-to-call-your-lenders-before-they-call-you",
+    category: "Restructuring",
+    title: "When to call your lenders before they call you",
+    excerpt: "The early conversations that keep your options open when ratios start to drift.",
+    author: "elena",
+    minutes: 3,
+    date: "Sep 24, 2026",
+    image: "/images/insights/article-9.webp",
+  },
+  {
+    slug: "funding-the-next-two-years",
+    category: "Capital Structure",
+    title: "Funding the next two years",
+    excerpt: "A practical framework for aligning debt maturities, liquidity and capital commitments over the next 24 months.",
+    author: "elena",
+    minutes: 3,
+    date: null,
+    image: "/images/insights/hero.webp",
+  },
+];
 
-// The design lists 50 results; the nine samples repeat to fill them.
-export const ARTICLES = Array.from({ length: 50 }, (_, i) => ({ ...SAMPLES[i % SAMPLES.length], id: i }));
+export const ARTICLES = POSTS.map((post) => ({ ...post, id: post.slug, author: AUTHORS[post.author], link: `/insights/${post.slug}` }));

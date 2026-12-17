@@ -2,9 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
+import { ARTICLES } from "./articles";
 
-// article pages do not exist yet, so every row links to "#"
-const rows = (...titles) => titles.map((title) => ({ title, link: "#" }));
+// each row is the start of an article's title, and links to that article
+const rows = (...titles) =>
+  titles.map((title) => {
+    const article = ARTICLES.find((a) => a.title.toLowerCase().includes(title.toLowerCase()));
+    return { title, link: article?.link ?? "/insights" };
+  });
 
 const PATHS = [
   {

@@ -74,7 +74,7 @@ Components are in `src/components/sections/about/`. The starter's `/about` page 
 | Closing CTA (shared `ClosingSection`) | `131:32525` | Done |
 
 Nav and footer "Insights" links point here. The starter's `/blog` routes are left in place.
-The grid uses nine sample articles repeated to 50 (`sections/insights/articles.js`); "Read More" links to `#` (no article design yet). Reuse `ui/ArticleCard` and `ui/Pagination`.
+The grid lists ten real articles (`sections/insights/articles.js`, text in `bodies.js`, generated from the developer's Word document; static until Sanity). Article pages are at `/insights/[slug]`: hero, body with a table of contents built from the h2s and share buttons, More Insights, closing CTA (`closing.js`), footer. No Figma design; layout follows the developer's reference in our own styles. The article body enters as one block (`fd-parent fd-self`); its h2s have no heading reveal (developer's choice). Article 10 has no date yet and borrows the hero photo.
 
 ## Industries page (`/industries`, Figma `131:33401`)
 | Section | Figma node | Status |
@@ -94,7 +94,7 @@ The grid uses nine sample articles repeated to 50 (`sections/insights/articles.j
 - Shared across pages: `Navbar` and `Footer` (`src/components/layout/`, footer added by `SiteShell`) `ClosingSection` (props `heading`, `text`, `button`) `StatsSection` (prop `stats`) `FaqsSection` (props `heading`, `text`, `items`), `LogoMarquee` and `FeatureCardsSection` (props `eyebrow`, `heading`, `cards`), all in `src/components/sections/shared/`.
 - Fonts: Geist and Hedvig Letters Serif (files supplied by the developer). Geist replaces Helvetica Neue on buttons.
 - Motion: keep `fd-animate` and Lenis.
-- Page transitions: horizontal blinds, one masked panel in `layout/PageTransition` (no View Transitions). Link click covers, routes while covered, then reveals; Back/Forward only reveal. Strips, colour and timing are `--blinds-*` on `.page-blinds` in `globals.css`. Entrance animations wait for the `page-reveal` event.
+- Page transitions: React `<ViewTransition>` default cross-fade, no custom CSS (`layout/PageTransition`, keyed by pathname in `SiteShell`). Browser Back/Forward do not animate (React limitation).
 - Entrance sequence: `fd-parent` on a section's outer blocks (`animations/revealSequence.js`, attributes documented there); heading first, the rest 0.2s later. Used by every section on all five pages (replaces `fade-up`). Inner animations stay as they are. Never put it on an element created after load: it would stay hidden.
 - Every h1 and h2 in `components/sections` uses `fd-animate="heading-reveal"` (`animations/headingReveal.js`, GSAP SplitText, green leading edge; approved). Add it to new headings. Inside a `fade-up` wrapper the heading stays put and only its neighbours slide.
 - Hero dashboard is built in code (not an image) so it can animate: counters, a moving chart, filling bars and five falling lines. It scales with its panel (`--u` = one Figma pixel); below 32rem it zooms in and skips the sidebar. Its background is baked to `public/images/hero/panel-bg.webp`.
