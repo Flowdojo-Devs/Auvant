@@ -1,9 +1,23 @@
 "use client";
 
 import Lenis from "lenis";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 export default function SmoothScrolling({ children }) {
+  const lenisRef = useRef(null);
+  const pathname = usePathname();
+
+  // A glide still running when the page changes would drag the new page back
+  // down. Stopping and restarting drops it, keeping wherever the router put us.
+  // A layout effect: after the router has scrolled, before the next frame.
+  useLayoutEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis || lenis.isStopped) return;
+    lenis.stop();
+    lenis.start();
+  }, [pathname]);
+
   useEffect(() => {
     const lenis = new Lenis({
       lerp: 0.08,
@@ -12,6 +26,8 @@ export default function SmoothScrolling({ children }) {
       wheelMultiplier: 1,
       infinite: false,
     });
+
+    lenisRef.current = lenis;
 
     let rafId;
     function raf(time) {
@@ -22,7 +38,7 @@ export default function SmoothScrolling({ children }) {
     rafId = requestAnimationFrame(raf);
 
     const startLenis = () => {
-      document.body.classList.remove("scroll-locked");
+      document.documentElement.classList.remove("scroll-locked");
       lenis.start();
     };
 
@@ -35,7 +51,8 @@ export default function SmoothScrolling({ children }) {
     window.lenisCustomStart = startLenis;
 
     window.lenisCustomStop = function () {
-      document.body.classList.add("scroll-locked");
+      // on <html>: locking <body> would unstick the navbar
+      document.documentElement.classList.add("scroll-locked");
       lenis.stop();
     };
 

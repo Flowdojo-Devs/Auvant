@@ -6,7 +6,7 @@ export default function ArticleCard({ category, title, excerpt, image, author, m
   return (
     <Link
       href={link}
-      className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white shadow-[0_0.25rem_0.25rem_#82828214] transition-shadow duration-300 hover:shadow-[0_0.75rem_2rem_#82828233]"
+      className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-white shadow-[0_0.25rem_0.25rem_#82828214] transition-colors duration-300 hover:border-green"
     >
       <div className="relative aspect-[5/3] overflow-hidden">
         <Image
@@ -21,7 +21,7 @@ export default function ArticleCard({ category, title, excerpt, image, author, m
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 p-4">
+      <div className="flex flex-1 flex-col gap-4 px-6 pb-6 pt-4">
         <div className="flex flex-1 flex-col gap-2">
           <h3 className="max-w-[20rem] font-sans text-lg font-medium capitalize leading-[1.333] text-primary">{title}</h3>
           <p className="text-[0.9375rem] leading-[1.333] text-muted">{excerpt}</p>

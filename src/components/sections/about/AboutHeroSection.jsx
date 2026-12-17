@@ -46,7 +46,7 @@ export default function AboutHeroSection({
         </div>
       </Container>
 
-      <div className={s.row} fd-parent="" fd-self="">
+      <div fd-parent="" fd-self="">
         <Container>
           <TeamSlider photos={photos} />
         </Container>

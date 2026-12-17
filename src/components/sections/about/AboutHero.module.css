@@ -44,26 +44,10 @@
   }
 }
 
-/* white fades at both ends of the row */
-.row {
-  position: relative;
-}
-.row::before,
-.row::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset-block: 0;
-  width: 13.125%;
-  background: linear-gradient(90deg, var(--color-neutral-10), #fff0);
-  pointer-events: none;
-}
-.row::before {
-  left: 0;
-}
-.row::after {
-  right: 0;
-  scale: -1 1;
+/* both ends fade out. A mask on the slider, not white overlays: it follows the
+   photos at any screen width and lets the background through */
+.slider {
+  mask-image: linear-gradient(90deg, #0000, #000 8.5%, #000 91.5%, #0000);
 }
 
 .drop {
