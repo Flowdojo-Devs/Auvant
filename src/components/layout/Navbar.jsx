@@ -17,30 +17,27 @@ const navItems = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
-  const toggleRef = useRef(null);
   const tlRef = useRef(null);
 
   // Built lazily on first open: the menu starts display:none, so tweens built
   // up front would cache a zero-size reference.
   const buildTimeline = () => {
     const menu = menuRef.current;
-    const toggle = toggleRef.current;
     const scrim = menu.querySelector(".mobile-menu-scrim");
     const layers = menu.querySelectorAll(".mobile-menu-layer");
     const links = menu.querySelectorAll(".mobile-nav-link-text");
-    const label = toggle.querySelectorAll(".menu-toggle-text");
-    const icon = toggle.querySelector(".menu-toggle-icon");
+    const content = menu.querySelectorAll(".mobile-menu-content");
 
     gsap.set(layers, { xPercent: 100 });
     gsap.set(links, { yPercent: 120 });
+    gsap.set(content, { autoAlpha: 0 });
 
     return gsap
       .timeline({ paused: true, defaults: { ease: "power4.inOut" } })
       .to(scrim, { autoAlpha: 1, duration: 0.3 }, 0)
-      .to(layers, { xPercent: 0, stagger: 0.08, duration: 0.5 }, 0)
-      .to(label, { yPercent: -100, duration: 0.4 }, 0)
-      .to(icon, { rotate: 315, duration: 0.4 }, 0)
-      .to(links, { yPercent: 0, stagger: 0.05, duration: 0.5 }, 0.25)
+      .to(layers, { xPercent: 0, stagger: 0.1, duration: 0.6 }, 0)
+      .to(content, { autoAlpha: 1, duration: 0.3 }, 0.3)
+      .to(links, { yPercent: 0, stagger: 0.05, duration: 0.5 }, 0.35)
       .eventCallback("onReverseComplete", () =>
         menu.classList.add("hidden"),
       );
@@ -96,27 +93,19 @@ export default function Navbar() {
         </div>
 
         <button
-          ref={toggleRef}
           type="button"
-          className="relative z-60 flex items-center gap-2 rounded-full bg-primary py-1.5 pl-4 pr-1.5 text-sm font-medium text-white large:hidden"
+          className="relative z-60 flex p-1 text-primary large:hidden"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
           onClick={() => setOpen(!isOpen)}
         >
-          <span className="relative block max-h-[1lh] overflow-hidden whitespace-nowrap">
-            <span className="menu-toggle-text block leading-4">Menu</span>
-            <span className="menu-toggle-text block leading-4">Close</span>
-          </span>
-          <span className="flex items-center justify-center rounded-full bg-white/10 p-2">
-            <svg
-              className="menu-toggle-icon w-[0.75rem] origin-center"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path d="M7.33 16V0h1.34v16H7.33Z" fill="currentColor" />
-              <path d="M16 8.67H0V7.33h16v1.34Z" fill="currentColor" />
+          {/* the hamburger turns out as the cross turns in */}
+          <span className="grid *:col-start-1 *:row-start-1 *:w-6 *:transition-[opacity,rotate] *:duration-300">
+            <svg className={isOpen ? "rotate-90 opacity-0" : ""} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 4.75h20v1.5H2zM2 11.25h20v1.5H2zM2 17.75h20v1.5H2z" />
+            </svg>
+            <svg className={isOpen ? "" : "-rotate-90 opacity-0"} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M10.5859 12L2.79297 4.20706L4.20718 2.79285L12.0001 10.5857L19.793 2.79285L21.2072 4.20706L13.4143 12L21.2072 19.7928L19.793 21.2071L12.0001 13.4142L4.20718 21.2071L2.79297 19.7928L10.5859 12Z" />
             </svg>
           </span>
         </button>
@@ -130,13 +119,13 @@ export default function Navbar() {
       >
         <div className="mobile-menu-scrim absolute inset-0 bg-black/50 opacity-0" />
 
-        <nav className="absolute inset-y-0 right-0 flex w-full flex-col justify-center overflow-hidden bg-background-tertiary px-8 text-white">
+        <nav className="absolute inset-y-0 right-0 isolate flex w-full flex-col justify-center overflow-hidden px-8 text-white">
           <div className="absolute inset-0 -z-10">
             <div className="mobile-menu-layer absolute inset-0 bg-secondary" />
             <div className="mobile-menu-layer absolute inset-0 bg-background-tertiary" />
           </div>
 
-          <ul className="flex flex-col">
+          <ul className="mobile-menu-content flex flex-col">
             {navItems.map((item) => (
               <li
                 key={item.label}
@@ -153,7 +142,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="mobile-nav-link-text mt-8">
+          <div className="mobile-menu-content mobile-nav-link-text mt-8">
             <Button
               link="/contact"
               text="Book a Demo"
