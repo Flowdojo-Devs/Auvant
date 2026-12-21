@@ -42,7 +42,7 @@ export default function LiveChart({ className, width = WIDTH }) {
   const inView = useInView(svg);
 
   useEffect(() => {
-    if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!inView) return;
     let frame;
     let last = performance.now();
     const tick = (now) => {

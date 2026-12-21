@@ -132,12 +132,3 @@
   }
   .stage[data-seen] .slot { transition-delay: calc(0.65s + var(--n) * 0.55s); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dashed { animation: none; }
-  .slot { opacity: 1; translate: none; }
-  .line { stroke-dashoffset: 0; }
-  .dot { opacity: 1; }
-  .stage[data-seen] .slot,
-  .stage[data-seen] .line,
-  .stage[data-seen] .dot { transition: none; }
-}

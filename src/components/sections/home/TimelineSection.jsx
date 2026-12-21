@@ -52,7 +52,6 @@ export default function TimelineSection({
   // The section is taller than its content; while the content sticks, the page
   // scroll becomes a 0-1 progress that moves the cards and picks the active step.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = section.current;
     const box = pinned.current;
     let top = 0;

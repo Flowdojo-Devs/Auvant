@@ -56,7 +56,7 @@ div:nth-of-type(3) > .chip { animation-delay: -2.6s; }
   .card:hover .head img { filter: brightness(0) invert(1); }
   .card:hover .head > span { background: var(--color-neutral-10); }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   /* connect: the rings grow, then the feeds fade in */
   .card:hover .ring { animation: ring 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .card:hover .dashed { animation: ring 0.7s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both, march 1.6s linear infinite; }
@@ -89,10 +89,4 @@ div:nth-of-type(3) > .chip { animation-delay: -2.6s; }
 @keyframes draw {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dashed,
-  .pulse,
-  .chip { animation: none; }
 }

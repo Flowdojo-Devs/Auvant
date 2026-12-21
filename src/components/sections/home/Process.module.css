@@ -84,9 +84,3 @@
   border-top: 0.0625rem solid;
   border-image: linear-gradient(90deg, #49595800, #65a35866) 1;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .drop { display: none; }
-  .wave { animation: none; opacity: 0.32; width: 23rem; }
-  .wave ~ .wave { display: none; }
-}

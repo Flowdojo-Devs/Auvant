@@ -30,8 +30,6 @@ const aroundHeading = (wrapper, heading) => {
 };
 
 export const initRevealSequence = (container) => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-
   const mobile = window.matchMedia("(max-width: 61.99875rem)").matches;
   const tweens = [];
   const observers = new Map();

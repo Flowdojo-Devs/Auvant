@@ -14,7 +14,7 @@ export default function ArticleCard({ category, title, excerpt, image, author, m
           alt=""
           fill
           sizes="(min-width: 62rem) 26rem, (min-width: 48rem) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <span className="absolute left-4 top-4 rounded-md border border-border bg-white px-2.5 py-1 text-xs leading-[1.167] text-primary">
           {category}

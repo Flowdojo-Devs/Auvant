@@ -93,8 +93,3 @@
 .card:is(:hover, :focus-visible) .tag { color: #fff; background: #ffffff1a; border-color: #ededed80; }
 .card:is(:hover, :focus-visible) .more { color: #fff; border-top-color: #ffffff33; }
 .card:is(:hover, :focus-visible) .more img { filter: brightness(0) invert(1); }
-
-@media (prefers-reduced-motion: reduce) {
-  .face { transition: none; }
-  .card:is(:hover, :focus-visible) .face { transform: none; }
-}

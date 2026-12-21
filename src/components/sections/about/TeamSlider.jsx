@@ -27,7 +27,7 @@ export default function TeamSlider({ photos }) {
 
   useEffect(() => {
     if (!swiper?.autoplay) return;
-    if (inView && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) swiper.autoplay.start();
+    if (inView) swiper.autoplay.start();
     else swiper.autoplay.stop();
   }, [swiper, inView]);
 

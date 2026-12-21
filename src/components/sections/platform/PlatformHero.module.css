@@ -42,6 +42,3 @@
     top: calc(var(--u) * 24);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .drop { animation: none; }
-}

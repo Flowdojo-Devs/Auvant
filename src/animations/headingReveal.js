@@ -9,8 +9,6 @@ gsap.registerPlugin(SplitText);
   gradient stays, and the split is undone once the heading has played.
 */
 export const initHeadingReveal = (container) => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-
   // An observer rather than ScrollTrigger: it needs no measured position, so
   // content that changes height higher up the page cannot leave a heading hidden.
   const playing = new Map();

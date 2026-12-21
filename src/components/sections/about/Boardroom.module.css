@@ -45,8 +45,3 @@
     order: 2;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .drop {
-    animation: none;
-  }
-}

@@ -37,9 +37,3 @@
   30% { left: 57%; }
   65% { left: 43%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .fill,
-  .thumb {
-    animation: none;
-  }
-}

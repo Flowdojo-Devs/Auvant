@@ -22,8 +22,3 @@
     --peek: 2.25rem;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    scale: 1 !important;
-  }
-}

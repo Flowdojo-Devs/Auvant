@@ -239,8 +239,3 @@
   color: var(--color-muted);
   white-space: nowrap;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .drop { display: none; }
-  .meterFill { animation: none; }
-}

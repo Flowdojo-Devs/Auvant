@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import useInView from "../home/useInView";
-import useMediaQuery from "../home/useMediaQuery";
 import s from "./AskAuvant.module.css";
 
 /*
@@ -35,13 +34,11 @@ function Answer({ text }) {
 export default function AskChat({ question, answer, sources, reviewer }) {
   const ref = useRef(null);
   const inView = useInView(ref);
-  const still = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [phase, setPhase] = useState(0);
   const [typed, setTyped] = useState(0);
-  const shown = still ? DONE : phase;
 
   useEffect(() => {
-    if (!inView || still) return;
+    if (!inView) return;
     const typing = phase === TYPING && typed < question.length;
     const timer = setTimeout(
       () => {
@@ -52,9 +49,9 @@ export default function AskChat({ question, answer, sources, reviewer }) {
       typing ? KEY : HOLD[phase],
     );
     return () => clearTimeout(timer);
-  }, [inView, still, phase, typed, question.length]);
+  }, [inView, phase, typed, question.length]);
 
-  const show = (from) => (shown >= from ? "" : undefined);
+  const show = (from) => (phase >= from ? "" : undefined);
 
   return (
     <div ref={ref} className={s.card} role="img" aria-label={`${question} ${answer.replaceAll("*", "")}`}>
@@ -73,7 +70,7 @@ export default function AskChat({ question, answer, sources, reviewer }) {
             </p>
 
             <div className="relative mt-2 w-full">
-              {shown === 3 ? (
+              {phase === 3 ? (
                 <span className={s.typing}>
                   <i />
                   <i />
@@ -104,7 +101,7 @@ export default function AskChat({ question, answer, sources, reviewer }) {
           </div>
 
           <div className="relative flex items-center gap-2 rounded-md border border-border bg-background-secondary py-2 pr-2 pl-4 text-large">
-            {shown === TYPING ? (
+            {phase === TYPING ? (
               // the newest letters stay in view, as in a real input
               <p className="flex min-w-0 flex-1 justify-end overflow-hidden whitespace-pre text-primary">
                 <span className="mr-auto">
@@ -115,7 +112,7 @@ export default function AskChat({ question, answer, sources, reviewer }) {
             ) : (
               <p className="flex-1 text-[#878787]">Ask Questions...</p>
             )}
-            <span data-pressed={shown === 2 ? "" : undefined} className={s.send}>
+            <span data-pressed={phase === 2 ? "" : undefined} className={s.send}>
               <Image src="/images/platform/send.svg" alt="" width={16} height={16} className="w-4" />
             </span>
           </div>

@@ -7,7 +7,6 @@ const FluidBackground = dynamic(() => import("./FluidBackground"), { ssr: false 
 
 const supported = () =>
   !window.matchMedia("(pointer: coarse)").matches &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
   Boolean(document.createElement("canvas").getContext("webgl2"));
 
 /** The fluid background for the whole site, mounted once in SiteShell. Three.js only loads where it can run. */

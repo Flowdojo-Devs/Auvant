@@ -25,11 +25,6 @@ export default function ScrubText({ text, className = "" }) {
       });
     };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      paint(1);
-      return;
-    }
-
     const trigger = ScrollTrigger.create({
       trigger: element,
       start: "top 85%",

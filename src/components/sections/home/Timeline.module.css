@@ -3,10 +3,8 @@
   --overflow: 0px;
 }
 /* reserve the scroll length from the first paint, so what follows does not start early */
-@media (prefers-reduced-motion: no-preference) {
-  .section {
-    min-height: 250vh;
-  }
+.section {
+  min-height: 250vh;
 }
 .viewport {
   position: relative;
@@ -115,17 +113,4 @@
 }
 .active .text {
   color: #ffffffcc;
-}
-
-/* no pinning with reduced motion: the row is swiped by hand */
-@media (prefers-reduced-motion: reduce) {
-  .viewport {
-    overflow-x: auto;
-  }
-  .viewport::after {
-    display: none;
-  }
-  .step {
-    opacity: 1;
-  }
 }

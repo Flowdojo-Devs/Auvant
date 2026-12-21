@@ -101,9 +101,3 @@
   20%, 80% { opacity: 1; }
   to { translate: 0 6rem; opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .drop { animation: none; }
-  .message[data-shown],
-  [data-shown] .word,
-  [data-shown] .chip { transition: none; }
-}

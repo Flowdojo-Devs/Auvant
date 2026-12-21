@@ -32,7 +32,6 @@ export default function Odometer({ value, duration = 2.5 }) {
   const root = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const context = gsap.context(() => {
       const timeline = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", once: true } });
       root.current.querySelectorAll("[data-from]").forEach((strip, i) => {

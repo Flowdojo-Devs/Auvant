@@ -101,10 +101,3 @@
     grid-column: auto;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .drop { animation: none; }
-  .photos img,
-  .captions > div {
-    transition: none;
-  }
-}

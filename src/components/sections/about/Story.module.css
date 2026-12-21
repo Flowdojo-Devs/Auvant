@@ -55,9 +55,3 @@
 .column:hover .green {
   clip-path: inset(0 0 0 0);
 }
-@media (prefers-reduced-motion: reduce) {
-  .grey,
-  .green {
-    transition: none;
-  }
-}

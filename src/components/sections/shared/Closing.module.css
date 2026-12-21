@@ -157,11 +157,3 @@
     bottom: 3.6cqw;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .art [data-rise],
-  .brief,
-  .fade,
-  .drop {
-    animation: none;
-  }
-}

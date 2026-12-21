@@ -197,11 +197,6 @@
     transform: scaleX(1);
     transform-origin: left;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .link-underline::after {
-      transition: none;
-    }
-  }
 
   .container-small,
   .container-medium,
@@ -479,19 +474,15 @@ html.fluid-page.has-fluid .section-tint {
 }
 
 /* Entrance sequence (animations/revealSequence.js): hidden until their turn. */
-@media (prefers-reduced-motion: no-preference) {
-  [fd-parent]:not([data-fd-done])[fd-self],
-  [fd-parent]:not([data-fd-done]):not([fd-self]) > *:not([fd-animate="heading-reveal"], :has([fd-animate="heading-reveal"])),
-  [fd-parent]:not([data-fd-done]) :has([fd-animate="heading-reveal"]) > *:not([fd-animate="heading-reveal"], :has([fd-animate="heading-reveal"])) {
-    opacity: 0;
-  }
+[fd-parent]:not([data-fd-done])[fd-self],
+[fd-parent]:not([data-fd-done]):not([fd-self]) > *:not([fd-animate="heading-reveal"], :has([fd-animate="heading-reveal"])),
+[fd-parent]:not([data-fd-done]) :has([fd-animate="heading-reveal"]) > *:not([fd-animate="heading-reveal"], :has([fd-animate="heading-reveal"])) {
+  opacity: 0;
 }
 
 /* Heading reveal: hidden until split, then uncovered line by line. */
-@media (prefers-reduced-motion: no-preference) {
-  [fd-animate="heading-reveal"] {
-    visibility: hidden;
-  }
+[fd-animate="heading-reveal"] {
+  visibility: hidden;
 }
 .reveal-line {
   position: relative;
@@ -639,12 +630,6 @@ html.fluid-page.has-fluid .section-tint {
     background: url("/images/workspace/dots.svg") center / 51.16rem auto no-repeat;
     -webkit-mask: url("/images/workspace/dots-mask.svg") center / 60.88rem auto no-repeat;
     mask: url("/images/workspace/dots-mask.svg") center / 60.88rem auto no-repeat;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    [data-rise],
-    [data-tab-progress] {
-      animation: none;
-    }
   }
 }
 @keyframes rise-in {

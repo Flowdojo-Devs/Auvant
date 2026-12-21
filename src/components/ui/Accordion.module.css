@@ -64,9 +64,3 @@
   line-height: 1.333;
   color: var(--color-muted);
 }
-@media (prefers-reduced-motion: reduce) {
-  .panel,
-  .question {
-    transition: none;
-  }
-}

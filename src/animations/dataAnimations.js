@@ -13,8 +13,6 @@ const DURATION = 1800;
 const SELECTOR = "[data-count], [data-grow]";
 
 export const initDataAnimations = (container) => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-
   const counters = new Map(); // element -> { text, frame }
   const seen = new WeakSet();
 
