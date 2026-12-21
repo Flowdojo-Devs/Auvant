@@ -50,6 +50,7 @@ import { presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { mainDocuments, locations } from "@/sanity/presentation/resolve";
 import { schemaTypes } from "@/sanity/schemaTypes";
+import { dataset, projectId } from "@/sanity/env";
 
 
 
@@ -58,8 +59,9 @@ export default defineConfig({
   basePath: "/studio",
   name: 'default',
   title: 'Next Starter',
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
+  // fallbacks from env.js: the build fails if either one is undefined
+  projectId,
+  dataset,
   plugins : [
     structureTool({
       structure,
