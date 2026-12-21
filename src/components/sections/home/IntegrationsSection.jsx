@@ -84,7 +84,6 @@ export default function IntegrationsSection({
               <path key={r} className={s.arc} style={{ "--i": i }} d={`M${640 - r} 640A${r} ${r} 0 0 1 ${640 + r} 640`} />
             ))}
           </svg>
-          <div className={s.fade} aria-hidden="true" />
 
           <ul aria-label="Integrations">
             {ITEMS.map((item, i) => {
