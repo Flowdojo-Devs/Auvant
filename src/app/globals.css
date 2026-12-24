@@ -105,6 +105,23 @@
     font-family: var(--font-heading);
   }
 
+  /* No widows: headings balance their lines, running text never ends on a single word */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  blockquote,
+  figcaption,
+  dd {
+    text-wrap: pretty;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

@@ -1,0 +1,88 @@
+/* 404: the dark green of the inner-page hero, with a glowing green horizon rising from the bottom. */
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  padding-block: 8rem 14rem;
+  background: linear-gradient(#0f1b1a 0%, var(--color-green-deep) 60%, #1f3d33 100%);
+  color: #fff;
+  text-align: center;
+}
+.copy { position: relative; z-index: 2; }
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0.0625rem solid #ffffff2e;
+  border-radius: 624.9375rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  background: #ffffff14;
+  backdrop-filter: blur(0.5rem);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.badge span {
+  border-radius: 624.9375rem;
+  padding: 0.125rem 0.625rem;
+  background: var(--color-green);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.heading {
+  max-width: 48rem;
+  color: #fff;
+  text-wrap: balance;
+}
+.text {
+  max-width: 32rem;
+  color: #ffffffb3;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.lime { background: var(--color-ready-bg); color: var(--color-green-dark); }
+
+/* the horizon: a blurred green arc with a bright rim */
+.glow,
+.arc {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  translate: -50% 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.glow {
+  width: 150%;
+  max-width: 120rem;
+  background: radial-gradient(closest-side, #65a358 55%, #65a35800 100%);
+  filter: blur(2.5rem);
+  opacity: 0.7;
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+.arc {
+  width: 118%;
+  max-width: 96rem;
+  translate: -50% 87%;
+  background: radial-gradient(closest-side, #1f3d33 78%, #8bbd7c 92%, #cfe5c5 100%);
+  filter: blur(0.75rem);
+  opacity: 0.85;
+}
+@keyframes breathe {
+  to { opacity: 0.95; scale: 1.04; }
+}
+
+@media (min-width: 62rem) {
+  .heading { font-size: 4.5rem; }
+}

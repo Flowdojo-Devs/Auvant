@@ -7,6 +7,7 @@ import SmoothScrolling from "@/providers/SmoothScrolling";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/layout/PageTransition";
 import FluidLoader from "@/components/fluid/FluidLoader";
+import NoWidows from "@/components/layout/NoWidows";
 
 export default function SiteShell({children}) {
   const pathname = usePathname();
@@ -20,6 +21,7 @@ export default function SiteShell({children}) {
     <>
       {/* outside the animated wrappers: one canvas, kept across page changes */}
       <FluidLoader />
+      <NoWidows />
       <SmoothScrolling>
         <Animations>
           <PageTransition key={pathname}>

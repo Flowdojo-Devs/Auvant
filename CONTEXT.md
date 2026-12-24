@@ -96,9 +96,37 @@ The grid lists ten real articles (`sections/insights/articles.js`, text in `bodi
 | Client stories (shared with Home) | Done |
 | FAQs (shared `FaqsSection`) | Done |
 
+## Capital Modelling product page (`/products/capital-modelling`, no Figma design)
+Structure follows the datashake.com/platform page the developer named (sequence only; copy, visuals and styles are ours). Earlier sections (what we do, pinned how-it-works, scenario toggle, AI/human, outcomes) were removed at the developer's request. Components are in `src/components/sections/products/`. Not in the nav yet.
+| Section | Status |
+| --- | --- |
+| Hero (shared `GradientHero` with `CapitalMockup`; kept from the first version) | Built, waiting for approval |
+| The platform (shared `FeatureCardsSection`, four cards) | Approved by developer |
+| Story section (`PlatformStory`, chosen from three variants: pinned heading with four step cards, dark scenario panel via `ScenarioBuilderSection`, editorial use-case list) | Built, waiting for approval |
+| FAQs (shared `FaqsSection`) and closing CTA (shared `ClosingSection`) | Built, waiting for approval |
+
+## Scenario Planning product page (`/products/scenario-planning`, no Figma design)
+Replicates the layout of coframe.com/ai-revenue-optimization section by section (left-aligned split hero with an email field, mono eyebrows, two-line headings with the second line green, tinted dotted panels with small white cards, alternating light and dark bands). Copy and figures are ours and illustrative; fonts and colours are Auvant's. Skipped on purpose, as the developer asked: the customer-story block and the integrations block. Navbar, footer and closing CTA are ours. Components are in `src/components/sections/scenario/` (shared pieces in `bits.jsx`, styles in `scenario.module.css`). Not in the nav yet.
+| Section | Status |
+| --- | --- |
+| Hero (split, email field, `LogoMarquee` strip) | Built, waiting for approval |
+| Product overview (three panels), Impact (refinancing test panel), client quote (first Home story) | Built, waiting for approval |
+| Scenario types, How it works (four panels and a getting-started card) | Built, waiting for approval |
+| Entities (dark band), Use cases (tabs with a changing panel), Modelling and judgement (dark band) | Built, waiting for approval |
+| Control and trust, Related, FAQs (shared `FaqsSection`), closing CTA (shared `ClosingSection`) | Built, waiting for approval |
+
+## Board Materials product page (`/products/board-materials`, no Figma design)
+Uses the Scenario Planning page as its template (same band rhythm, mono eyebrows, tinted panels, auto tabs, dark bands); content and finance visuals are new. Hero is the shared `GradientHero` with a board pack window (`board/BoardMockup`). Components are in `src/components/sections/board/`; `QuoteSection`, `TrustSection` and `RelatedSection` (from `scenario/`) now take props. Copy and figures are ours and illustrative. Not in the nav yet.
+| Section | Status |
+| --- | --- |
+| Hero (`GradientHero` with `BoardMockup`), What are board materials, Impact (one pack page), client quote | Built, waiting for approval |
+| What goes in the pack, How it works (four steps), Source of truth (dark band) | Built, waiting for approval |
+| Use cases (auto tabs), Drafting and judgement (dark band), Control and trust, Related, FAQs, closing CTA | Built, waiting for approval |
+
 ## Decisions
 - Every tab section uses `<Tabs>` (`src/components/ui/Tabs.jsx`); its motion is set by attribute (`data-rise`, `data-tab*`, styled in `globals.css`). Platform tabs 02-06 have placeholder copy and visuals (Figma has titles only).
 - Shared across pages: `Navbar` and `Footer` (`src/components/layout/`, footer added by `SiteShell`) `ClosingSection` (props `heading`, `text`, `button`) `StatsSection` (prop `stats`) `FaqsSection` (props `heading`, `text`, `items`), `LogoMarquee` and `FeatureCardsSection` (props `eyebrow`, `heading`, `cards`), all in `src/components/sections/shared/`.
+- Inner page template (`shared/GradientHero`, props `badge`, `heading`, `text`, `buttons`, `floaters`, `visual`, `label`): green gradient hero, centred heading, rings with dots, a product window rising from the bottom and floating cards. Reference: a fintech hero the developer supplied. Every new product or inner page starts with it; the page supplies its own `visual` and floaters (see `sections/products/CapitalHeroSection`).
 - Fonts: Geist and Hedvig Letters Serif (files supplied by the developer). Geist replaces Helvetica Neue on buttons.
 - Motion: keep `fd-animate` and Lenis.
 - Page transitions: React `<ViewTransition>` default cross-fade, no custom CSS (`layout/PageTransition`, keyed by pathname in `SiteShell`). Browser Back/Forward do not animate (React limitation).
@@ -109,6 +137,9 @@ The grid lists ten real articles (`sections/insights/articles.js`, text in `bodi
 - Low-contrast design colors are kept as designed (see `STYLE-GUIDE.md`).
 
 - Fluid background (`components/fluid/`, three.js): mounted once in `layout/SiteShell`, so on every page except `/studio`. It affects the background only, never images or content. Settings in `fluidConfig.ts`; `pressureRetention` must stay under 0.5 or the fluid never settles. Page background is #F7F7F7 where it is used.
+
+- No widows: `globals.css` sets `text-wrap: balance` on headings and `pretty` on running text, and `layout/NoWidows` joins the last two words of every text block with a non-breaking space (skips counters and split headings). Hero dashboard and other mock-up labels are included.
+- Scenario Planning "Impact" shows the supplied `refinancing-test.svg` as an inline, animated component (`scenario/RefinancingTest`): cards rise in, lines draw left to right, bars fill, the cycle repeats every 9s.
 
 ## Open questions
 - Card mockups in later sections: export from Figma as images, or build in code?

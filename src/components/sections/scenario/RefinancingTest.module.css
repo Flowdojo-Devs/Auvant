@@ -1,0 +1,60 @@
+/* Refinancing test: scoped styles for the inline SVG, plus its motion. One cycle is 9s. */
+.scroll { overflow-x: auto; }
+.svg { display: block; width: 100%; min-width: 44rem; height: auto; }
+.svg text { font-family: var(--font-body); fill: #171a1b; }
+.label { font-size: 11px; font-weight: 400; letter-spacing: 0.55px; fill: #777b79; }
+.metric { font-size: 36px; font-weight: 600; letter-spacing: -1.8px; }
+.card { fill: #fff; stroke: #e9eae8; stroke-width: 1; }
+.green { fill: #609552; }
+.positive { font-size: 12px; font-weight: 600; fill: #1a6245; }
+.case { font-size: 16px; fill: #595b59; }
+.caseValue { font-size: 16px; font-weight: 500; text-anchor: end; }
+.track { fill: #f3f4f2; }
+.axis { font-size: 11px; fill: #777b79; letter-spacing: 0.3px; }
+
+/* cards rise in once, one after another */
+.rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+.num { animation: fade 0.8s ease 0.4s both; }
+@keyframes fade { from { opacity: 0; } }
+
+/* the projected lines are revealed left to right, then hold, then start again */
+.wipe { transform-box: fill-box; transform-origin: left; animation: wipe 9s ease-in-out 0.7s infinite; }
+@keyframes wipe {
+  0% { transform: scaleX(0); }
+  30%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+.area { animation: area 9s ease-in-out 0.7s infinite; }
+@keyframes area {
+  0%, 10% { opacity: 0; }
+  32%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.end { transform-box: fill-box; transform-origin: center; animation: end 9s ease-in-out 0.7s infinite; }
+@keyframes end {
+  0%, 28% { opacity: 0; scale: 0.4; }
+  34% { opacity: 1; scale: 1.6; }
+  40%, 92% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 0.4; }
+}
+
+/* the bars fill with the cycle */
+.bar { transform-box: fill-box; transform-origin: left; animation: bar 9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s infinite; }
+@keyframes bar {
+  0% { transform: scaleX(0); }
+  18%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+.live { transform-box: fill-box; transform-origin: center; animation: live 2s ease-in-out infinite; }
+@keyframes live { 50% { scale: 1.5; opacity: 0.6; } }
+
+.approve { animation: approve 9s ease-in-out 0.7s infinite; }
+@keyframes approve {
+  0%, 40% { fill: #1e2529; }
+  48%, 88% { fill: #2f7a3d; }
+  100% { fill: #1e2529; }
+}

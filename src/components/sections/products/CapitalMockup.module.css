@@ -1,0 +1,170 @@
+/* The hero's capital model window: white cards, serif green figures and dashed green links on a faint grid. */
+.window {
+  overflow: hidden;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--color-neutral-10);
+  color: var(--color-primary);
+  text-align: left;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 0.0625rem solid var(--color-border);
+  padding: 0.75rem 1rem;
+}
+.lights { display: flex; gap: 0.3125rem; }
+.lights i { width: 0.5rem; aspect-ratio: 1; border-radius: 50%; background: var(--color-neutral-40); }
+.title { font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--color-subtle); }
+.live {
+  border-radius: 624.9375rem;
+  padding: 0.125rem 0.5rem;
+  background: var(--color-success-bg);
+  color: var(--color-health-text);
+  font-size: 0.625rem;
+}
+
+.body {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.25rem 1rem 1rem;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--color-neutral-30) 0.0625rem, #0000 0.0625rem),
+    linear-gradient(90deg, var(--color-neutral-30) 0.0625rem, #0000 0.0625rem);
+  background-size: 2rem 2rem;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, #0000 75%);
+  opacity: 0.8;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.625rem;
+}
+.kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--color-neutral-10);
+  box-shadow: 0 0.5rem 1.5rem #1010101a;
+  animation: bob 5.6s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from { transform: translateY(-0.1875rem); }
+  to { transform: translateY(0.1875rem); }
+}
+.label { font-size: 0.75rem; font-weight: 500; }
+.value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-green);
+}
+.note { display: none; color: var(--color-subtle); font-size: 0.6875rem; }
+/* the dashed green link running down from each figure to the charts, with a packet of data on it */
+.link {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 1.75rem;
+  border-left: 0.09375rem dashed var(--color-green);
+  animation: march 1.4s linear infinite;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.4375rem;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--color-green);
+  box-shadow: 0 0 0 0.25rem #65a35833;
+  animation: drop 2.6s ease-in infinite;
+}
+@keyframes drop {
+  from { top: 0; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { top: 100%; opacity: 0; }
+}
+.kpi:nth-child(2) .link::after { animation-delay: -0.9s; }
+.kpi:nth-child(3) .link::after { animation-delay: -1.7s; }
+
+.panels { display: grid; gap: 0.75rem; }
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: var(--color-neutral-10);
+  box-shadow: 0 0.5rem 1.5rem #1010101a;
+}
+.heading { font-size: 0.75rem; font-weight: 500; }
+.stack { display: flex; gap: 0.1875rem; }
+.segment { display: block; }
+.fill { display: flex; align-items: center; justify-content: center; min-height: 3rem; border-radius: 0.1875rem; font-size: 0.8125rem; }
+.legend { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--color-subtle); font-size: 0.625rem; }
+
+.chart { display: block; width: 100%; min-height: 3.5rem; aspect-ratio: 220 / 84; overflow: visible; }
+.area { animation: reveal 6s ease-in-out infinite; }
+.line {
+  stroke: var(--color-green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 6s ease-in-out infinite;
+}
+.floor {
+  stroke: var(--color-orange);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+.dot {
+  fill: var(--color-green);
+  stroke: #fff;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  animation: pulse 2s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes draw {
+  0% { stroke-dashoffset: 1; }
+  45%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes reveal {
+  0% { opacity: 0; }
+  45%, 100% { opacity: 1; }
+}
+@keyframes pulse {
+  to { scale: 1.5; }
+}
+@keyframes march {
+  to { border-left-color: var(--color-green); }
+}
+
+@media (min-width: 40rem) {
+  .panels { grid-template-columns: 1fr 1fr; }
+  .value { font-size: 1.875rem; }
+  .note { display: block; }
+}
