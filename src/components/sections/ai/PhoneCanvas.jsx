@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
@@ -156,6 +157,21 @@ function drawDash() {
   return c.cv;
 }
 
+/** The Dynamic Island: a black pill with the front camera, drawn once and kept fixed while the screens scroll under it. */
+function islandTexture() {
+  const cv = document.createElement("canvas");
+  cv.width = 320;
+  cv.height = 96;
+  const c = cv.getContext("2d");
+  c.fillStyle = "#050607"; rr(c, 0, 0, 320, 96, 48); c.fill();
+  c.fillStyle = "#12161c"; c.beginPath(); c.arc(256, 48, 26, 0, 7); c.fill();
+  c.fillStyle = "#0a0d12"; c.beginPath(); c.arc(256, 48, 17, 0, 7); c.fill();
+  c.fillStyle = "#2b3a66"; c.beginPath(); c.arc(251, 43, 5, 0, 7); c.fill();
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 /**
  * All the screens stacked in one tall texture, so changing screen is a scroll: the texture window slides down the strip.
  * The rounded screen corners come from a separate mask, so the content can run straight through them.
@@ -229,6 +245,7 @@ export default function PhoneCanvas({ rootRef }) {
     let model = null;
     let screen = null;
     let strip = null;
+    let island = null;
     let size = null;
     let visible = false;
     let drawn = false;
@@ -248,7 +265,9 @@ export default function PhoneCanvas({ rootRef }) {
     resize();
     window.addEventListener("resize", resize);
 
-    new GLTFLoader().load("/models/smartphone.glb", (gltf) => {
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    loader.load("/models/smartphone.glb", (gltf) => {
       model = gltf.scene;
       const box = new THREE.Box3().setFromObject(model);
       size = box.getSize(new THREE.Vector3());
@@ -263,6 +282,18 @@ export default function PhoneCanvas({ rootRef }) {
       screen.position.set(0, 0, size.z / 2 + size.z * 0.02);
       screen.renderOrder = 1;
       pivot.add(screen);
+      // Dynamic Island, centred near the top of the screen
+      const sw = size.x * 0.895;
+      const sh = size.y * 0.955;
+      const iw = sw * 0.3;
+      island = new THREE.Mesh(
+        new THREE.PlaneGeometry(iw, iw * 0.3),
+        new THREE.MeshBasicMaterial({ map: islandTexture(), transparent: true, toneMapped: false, depthWrite: false }),
+      );
+      island.userData.baseY = sh / 2 - sh * 0.028 - (iw * 0.3) / 2;
+      island.position.set(0, island.userData.baseY, size.z / 2 + size.z * 0.025);
+      island.renderOrder = 2;
+      pivot.add(island);
     });
 
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: "200px" });
@@ -307,6 +338,8 @@ export default function PhoneCanvas({ rootRef }) {
       // each section has its own screen: changing screen scrolls the strip up, like content scrolled on a real phone
       const s = last ? n - 1 : i + e;
       strip.map.offset.y = 1 - (s + 1) / strip.count;
+      // the island widens a little while the screen changes, like the real one reacting
+      island.scale.x = 1 + 0.45 * Math.sin(Math.PI * (s - Math.floor(s)));
       renderer.render(scene, camera);
     };
     tick();
