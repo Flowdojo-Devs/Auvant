@@ -8,7 +8,13 @@ const columns = [
   { title: "Company", links: ["Customers", "Pricing", "Careers", "Security"] },
   { title: "Resources", links: ["Docs", "API", "Changelog", "Status", "Insights"] },
 ];
-const routes = { Insights: "/insights" };
+const routes = {
+  Insights: "/insights",
+  "Capital modeling": "/products/capital-modelling",
+  "Scenario planning": "/products/scenario-planning",
+  "Board materials": "/products/board-materials",
+  "Auvant AI": "/products/auvant-ai",
+};
 
 export default function Footer() {
   return (

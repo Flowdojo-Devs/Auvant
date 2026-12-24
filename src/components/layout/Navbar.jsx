@@ -3,12 +3,16 @@
 import Container from "@/components/ui/Container";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Button from "@/components/ui/Button";
+import { PRODUCTS } from "./ProductPreviews";
+import s from "../sections/scenario/scenario.module.css";
 
 const navItems = [
   { href: "/industries", label: "Industries" },
+  { label: "Product", menu: true },
   { href: "/platform", label: "Platform" },
   { href: "/insights", label: "Insights" },
   { href: "/about-us", label: "About Us" },
@@ -16,6 +20,9 @@ const navItems = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [productOpen, setProductOpen] = useState(false);
+  const [hovered, setHovered] = useState(0);
+  const pathname = usePathname();
   const menuRef = useRef(null);
   const tlRef = useRef(null);
 
@@ -59,6 +66,18 @@ export default function Navbar() {
     }
   };
 
+  // close the Product menu after any navigation, and on Escape
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setProductOpen(false);
+  }
+  useEffect(() => {
+    const onKey = (event) => event.key === "Escape" && setProductOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   useEffect(
     () => () => {
       tlRef.current?.kill();
@@ -68,7 +87,7 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className="sticky top-0 z-50 w-full" onMouseLeave={() => setProductOpen(false)}>
       <div className="relative z-50 bg-background py-3">
         <Container className="flex items-center justify-between">
         <div className="flex items-center gap-6">
@@ -77,11 +96,27 @@ export default function Navbar() {
           </Link>
           <span className="hidden border-l border-border py-1.5 large:block" aria-hidden="true" />
           <nav className="hidden items-center gap-6 large:flex">
-            {navItems.map((item) => (
-              <Link key={item.label} href={item.href} className="link-underline text-small text-muted transition-colors hover:text-foreground">
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.menu ? (
+                <button
+                  key={item.label}
+                  type="button"
+                  aria-expanded={productOpen}
+                  aria-controls="product-menu"
+                  onMouseEnter={() => setProductOpen(true)}
+                  onFocus={() => setProductOpen(true)}
+                  onClick={() => setProductOpen((open) => !open)}
+                  className="link-underline flex cursor-pointer items-center gap-1 text-small text-muted transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                  <svg viewBox="0 0 12 12" className={`h-2.5 w-2.5 transition-transform duration-300 ${productOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+                </button>
+              ) : (
+                <Link key={item.label} href={item.href} onMouseEnter={() => setProductOpen(false)} className="link-underline text-small text-muted transition-colors hover:text-foreground">
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
         </div>
 
@@ -112,6 +147,34 @@ export default function Navbar() {
       </Container>
       </div>
 
+      {/* Product menu (desktop): names on the left, a preview of the hovered page on the right */}
+      <div
+        id="product-menu"
+        data-open={productOpen ? "" : undefined}
+        className="invisible absolute inset-x-0 top-full z-40 hidden -translate-y-2 border-t border-border bg-background opacity-0 shadow-[0_1.5rem_2rem_-1rem_#0000001a] transition-[opacity,translate,visibility] duration-300 data-[open]:visible data-[open]:translate-y-0 data-[open]:opacity-100 large:block"
+      >
+        <Container className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] gap-8 py-6">
+          <ul className="flex flex-col gap-1">
+            {PRODUCTS.map((item, i) => (
+              <li key={item.title}>
+                <Link
+                  href={item.href}
+                  onMouseEnter={() => setHovered(i)}
+                  onFocus={() => setHovered(i)}
+                  className={`group flex items-center justify-between gap-4 rounded-lg border p-4 transition-colors ${hovered === i ? "border-border bg-white" : "border-transparent"}`}
+                >
+                  <span className="flex flex-col gap-1"><span className="font-heading text-[1.25rem] leading-none">{item.title}</span><span className="max-w-[20rem] text-body text-muted">{item.text}</span></span>
+                  <span className={`text-muted transition-transform duration-300 ${hovered === i ? "translate-x-1 text-foreground" : ""}`} aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className={`${s.panel} min-h-[15rem]`} data-tone={PRODUCTS[hovered].tone} aria-hidden="true">
+            <div key={hovered} className="flex w-full justify-center" style={{ animation: "menu-preview 0.4s ease both" }}>{PRODUCTS[hovered].preview}</div>
+          </div>
+        </Container>
+      </div>
+
       <div
         ref={menuRef}
         className="fixed inset-0 z-40 hidden"
@@ -126,20 +189,24 @@ export default function Navbar() {
           </div>
 
           <ul className="mobile-menu-content flex flex-col">
-            {navItems.map((item) => (
-              <li
-                key={item.label}
-                className="overflow-hidden border-b border-white/10 py-2 first:border-t"
-              >
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="mobile-nav-link-text block py-3 font-heading text-4xl leading-none transition-colors hover:text-secondary"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {navItems.map((item) =>
+              item.menu ? (
+                <li key={item.label} className="overflow-hidden border-b border-white/10 py-2 first:border-t">
+                  <p className="mobile-nav-link-text block pt-3 pb-1 font-heading text-4xl leading-none">{item.label}</p>
+                  <ul className="mobile-nav-link-text flex flex-col pb-2">
+                    {PRODUCTS.map((product) => (
+                      <li key={product.title}><Link href={product.href} onClick={() => setOpen(false)} className="block py-1.5 text-large text-white/70 transition-colors hover:text-white">{product.title}</Link></li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li key={item.label} className="overflow-hidden border-b border-white/10 py-2 first:border-t">
+                  <Link href={item.href} onClick={() => setOpen(false)} className="mobile-nav-link-text block py-3 font-heading text-4xl leading-none transition-colors hover:text-secondary">
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
 
           <div className="mobile-menu-content mobile-nav-link-text mt-8">

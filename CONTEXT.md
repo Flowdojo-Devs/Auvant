@@ -97,16 +97,15 @@ The grid lists ten real articles (`sections/insights/articles.js`, text in `bodi
 | FAQs (shared `FaqsSection`) | Done |
 
 ## Capital Modelling product page (`/products/capital-modelling`, no Figma design)
-Structure follows the datashake.com/platform page the developer named (sequence only; copy, visuals and styles are ours). Earlier sections (what we do, pinned how-it-works, scenario toggle, AI/human, outcomes) were removed at the developer's request. Components are in `src/components/sections/products/`. Not in the nav yet.
+Rebuilt on the Board Materials / Scenario Planning template at the developer's request; the hero is kept (shared `GradientHero` with `CapitalMockup`). Components are in `src/components/sections/products/`. The earlier platform cards, `PlatformStory` and `ScenarioBuilderSection` were removed. In the nav (Product menu).
 | Section | Status |
 | --- | --- |
-| Hero (shared `GradientHero` with `CapitalMockup`; kept from the first version) | Built, waiting for approval |
-| The platform (shared `FeatureCardsSection`, four cards) | Approved by developer |
-| Story section (`PlatformStory`, chosen from three variants: pinned heading with four step cards, dark scenario panel via `ScenarioBuilderSection`, editorial use-case list) | Built, waiting for approval |
-| FAQs (shared `FaqsSection`) and closing CTA (shared `ClosingSection`) | Built, waiting for approval |
+| Hero (kept), What is a capital model, animated "One live model" illustration (`CapitalImpactSection`, `CapitalGrowth`: capital structure by entity and a 12-month liquidity runway), client quote | Built, waiting for approval |
+| How it works (four steps, no "getting started" card), Entities and currencies (dark band with the globe) | Built, waiting for approval |
+| Use cases (auto tabs), Modelling and judgement (dark band), Control and trust, Related, FAQs, closing CTA | Built, waiting for approval |
 
 ## Scenario Planning product page (`/products/scenario-planning`, no Figma design)
-Replicates the layout of coframe.com/ai-revenue-optimization section by section (left-aligned split hero with an email field, mono eyebrows, two-line headings with the second line green, tinted dotted panels with small white cards, alternating light and dark bands). Copy and figures are ours and illustrative; fonts and colours are Auvant's. Skipped on purpose, as the developer asked: the customer-story block and the integrations block. Navbar, footer and closing CTA are ours. Components are in `src/components/sections/scenario/` (shared pieces in `bits.jsx`, styles in `scenario.module.css`). Not in the nav yet.
+Replicates the layout of coframe.com/ai-revenue-optimization section by section (left-aligned split hero with an email field, mono eyebrows, two-line headings with the second line green, tinted dotted panels with small white cards, alternating light and dark bands). Copy and figures are ours and illustrative; fonts and colours are Auvant's. Skipped on purpose, as the developer asked: the customer-story block and the integrations block. Navbar, footer and closing CTA are ours. Components are in `src/components/sections/scenario/` (shared pieces in `bits.jsx`, styles in `scenario.module.css`). In the nav (Product menu).
 | Section | Status |
 | --- | --- |
 | Hero (split, email field, `LogoMarquee` strip) | Built, waiting for approval |
@@ -116,14 +115,22 @@ Replicates the layout of coframe.com/ai-revenue-optimization section by section 
 | Control and trust, Related, FAQs (shared `FaqsSection`), closing CTA (shared `ClosingSection`) | Built, waiting for approval |
 
 ## Board Materials product page (`/products/board-materials`, no Figma design)
-Uses the Scenario Planning page as its template (same band rhythm, mono eyebrows, tinted panels, auto tabs, dark bands); content and finance visuals are new. Hero is the shared `GradientHero` with a board pack window (`board/BoardMockup`). Components are in `src/components/sections/board/`; `QuoteSection`, `TrustSection` and `RelatedSection` (from `scenario/`) now take props. Copy and figures are ours and illustrative. Not in the nav yet.
+Uses the Scenario Planning page as its template (same band rhythm, mono eyebrows, tinted panels, auto tabs, dark bands); content and finance visuals are new. Hero is the shared `GradientHero` with a board pack window (`board/BoardMockup`). Components are in `src/components/sections/board/`; `QuoteSection`, `TrustSection` and `RelatedSection` (from `scenario/`) now take props. Copy and figures are ours and illustrative. In the nav (Product menu).
 | Section | Status |
 | --- | --- |
 | Hero (`GradientHero` with `BoardMockup`), What are board materials, Impact (one pack page), client quote | Built, waiting for approval |
 | What goes in the pack, How it works (four steps), Source of truth (dark band) | Built, waiting for approval |
 | Use cases (auto tabs), Drafting and judgement (dark band), Control and trust, Related, FAQs, closing CTA | Built, waiting for approval |
 
+## Auvant AI product page (`/products/auvant-ai`, no Figma design)
+Four ordinary sections with no fixed or viewport heights (`sections/ai/AiStorySection`: hero, ask, features, dashboard). The supplied `public/models/smartphone.glb` is drawn by three.js on one fixed canvas (`PhoneCanvas`); it measures the `[data-slot]` placeholders every frame and travels between them as they pass the middle of the screen (hero right, ask left, features centre (the phone does a full flip on the way and arrives front-facing), then it fades into the dashboard `[data-dash]`). The answer UI (question, answer, bars, sources) is a canvas texture on the phone screen. Then `AiHowSection` (four steps), client quote, `TrustSection`, `RelatedSection`, FAQs, closing CTA. In the nav (Product menu, with a preview) and the footer. Copy and figures are ours and illustrative.
+| Section | Status |
+| --- | --- |
+| 3D story (hero, ask, features, dashboard), How it works, quote, trust, related, FAQs, closing CTA | Built, waiting for approval |
+
 ## Decisions
+- Navbar has a Product dropdown (desktop, hover or focus): the three product pages on the left, a small illustration of the hovered page on the right (`layout/ProductPreviews.jsx`). On mobile the three pages are listed under "Product". The footer's Product column links to the same pages.
+- Dark bands end with `Points` (`scenario/bits.jsx`): three icon, title and text points in the same columns on every page. The globe (`scenario/Globe`) draws a drop shadow on the floor under it.
 - Every tab section uses `<Tabs>` (`src/components/ui/Tabs.jsx`); its motion is set by attribute (`data-rise`, `data-tab*`, styled in `globals.css`). Platform tabs 02-06 have placeholder copy and visuals (Figma has titles only).
 - Shared across pages: `Navbar` and `Footer` (`src/components/layout/`, footer added by `SiteShell`) `ClosingSection` (props `heading`, `text`, `button`) `StatsSection` (prop `stats`) `FaqsSection` (props `heading`, `text`, `items`), `LogoMarquee` and `FeatureCardsSection` (props `eyebrow`, `heading`, `cards`), all in `src/components/sections/shared/`.
 - Inner page template (`shared/GradientHero`, props `badge`, `heading`, `text`, `buttons`, `floaters`, `visual`, `label`): green gradient hero, centred heading, rings with dots, a product window rising from the bottom and floating cards. Reference: a fintech hero the developer supplied. Every new product or inner page starts with it; the page supplies its own `visual` and floaters (see `sections/products/CapitalHeroSection`).

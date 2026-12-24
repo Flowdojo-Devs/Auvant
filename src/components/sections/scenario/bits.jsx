@@ -40,3 +40,24 @@ export function PanelItem({ tone, title, text, children, href }) {
     </div>
   );
 }
+
+const ICONS = {
+  person: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+  grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+};
+
+/** Three icon-title-text points under a dark band: the same columns, icon size and text width on every page. */
+export function Points({ items }) {
+  return (
+    <ul className="grid gap-x-8 gap-y-10 small:grid-cols-3" fd-parent="">
+      {items.map((point) => (
+        <li key={point.title} className="flex flex-col items-start gap-4">
+          <svg viewBox="0 0 24 24" className="h-5 w-5 text-white/70" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[point.icon]} /></svg>
+          <h3 className="heading-h5 text-white">{point.title}</h3>
+          <p className="max-w-[16rem] text-body text-white/60">{point.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}

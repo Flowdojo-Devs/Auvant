@@ -1,0 +1,24 @@
+/* Capital illustration: scoped styles for the inline SVG, plus its motion. One cycle is 10s. */
+.scroll { overflow-x: auto; }
+.svg { display: block; width: 100%; min-width: 44rem; height: auto; }
+.svg text { font-family: var(--font-body); fill: #515955; }
+.lbl { font-size: 13px; font-weight: 500; letter-spacing: 1.3px; }
+.val { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; fill: #171a1b !important; }
+.total { font-size: 22px; font-weight: 600; letter-spacing: -0.6px; fill: #171a1b !important; }
+.svg .axis { font-size: 10px; font-weight: 400; letter-spacing: 0.4px; fill: #829080; }
+
+.card { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+
+/* every bar grows on a repeating cycle */
+.seg { transform-box: fill-box; transform-origin: left; animation: grow-x 10s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes grow-x { 0%, 3% { transform: scaleX(0); } 16%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.bar { transform-box: fill-box; transform-origin: bottom; animation: grow-y 10s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes grow-y { 0%, 6% { transform: scaleY(0); } 22%, 92% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+
+.floor { stroke-dasharray: 1; animation: floor 10s ease-in-out 1.6s infinite; }
+@keyframes floor { 0%, 4% { stroke-dashoffset: 1; stroke-opacity: 0; } 8% { stroke-opacity: 1; } 22%, 92% { stroke-dashoffset: 0; stroke-opacity: 1; } 100% { stroke-dashoffset: 1; stroke-opacity: 0; } }
+.connect { stroke-dasharray: 1; animation: floor 10s ease-in-out 0.8s infinite; }
+
+.pop { transform-box: fill-box; transform-origin: bottom center; animation: pop 10s ease-in-out 1.8s infinite; }
+@keyframes pop { 0%, 18% { opacity: 0; transform: translateY(0.5rem); } 28%, 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0.5rem); } }

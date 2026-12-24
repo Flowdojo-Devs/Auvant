@@ -53,14 +53,37 @@ export default function Globe({ className = "" }) {
       angle += SPEED * 16;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.clearRect(0, 0, width, height);
-      const radius = Math.min(width * 0.46, height * 0.5);
+      const radius = Math.min(width * 0.46, height * 0.42);
       const cx = width / 2;
-      const cy = height * 0.52;
+      const cy = height * 0.46;
       const tilt = 0.35;
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
       const cosT = Math.cos(tilt);
       const sinT = Math.sin(tilt);
+
+      // drop shadow on the "floor" under the globe, plus a faint glow behind it so the sphere has depth
+      context.globalAlpha = 1;
+      const floor = context.createRadialGradient(cx, cy + radius * 1.12, 0, cx, cy + radius * 1.12, radius * 0.95);
+      floor.addColorStop(0, "rgba(0,0,0,0.75)");
+      floor.addColorStop(0.55, "rgba(0,0,0,0.3)");
+      floor.addColorStop(1, "rgba(0,0,0,0)");
+      context.save();
+      context.translate(cx, cy + radius * 1.12);
+      context.scale(1, 0.16);
+      context.translate(-cx, -(cy + radius * 1.12));
+      context.fillStyle = floor;
+      context.beginPath();
+      context.arc(cx, cy + radius * 1.12, radius * 0.95, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+      const body = context.createRadialGradient(cx - radius * 0.35, cy - radius * 0.35, radius * 0.1, cx, cy, radius);
+      body.addColorStop(0, "rgba(255,255,255,0.07)");
+      body.addColorStop(1, "rgba(255,255,255,0)");
+      context.fillStyle = body;
+      context.beginPath();
+      context.arc(cx, cy, radius, 0, Math.PI * 2);
+      context.fill();
 
       for (const [x, y, z, land] of POINTS) {
         // spin around the vertical axis, then tip the globe toward the viewer

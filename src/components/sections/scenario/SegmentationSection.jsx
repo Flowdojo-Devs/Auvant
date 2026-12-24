@@ -1,12 +1,12 @@
 import Button from "@/components/ui/Button";
-import { Band, Header } from "./bits";
+import { Band, Header, Points } from "./bits";
 import Globe from "./Globe";
 import s from "./scenario.module.css";
 
 const POINTS = [
-  { title: "Find the entities at risk", text: "See which entities carry the most exposure and where headroom is thinnest.", d: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0" },
-  { title: "Tailor the plan", text: "Adapt funding and timing to what each entity and currency needs.", d: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" },
-  { title: "Measure headroom by entity", text: "Learn what each scenario does for every part of the group.", d: "M4 20V10M10 20V4M16 20v-7M22 20H2" },
+  { title: "Find the entities at risk", text: "See which entities carry the most exposure and where headroom is thinnest.", icon: "person" },
+  { title: "Tailor the plan", text: "Adapt funding and timing to what each entity and currency needs.", icon: "grid" },
+  { title: "Measure headroom by entity", text: "Learn what each scenario does for every part of the group.", icon: "chart" },
 ];
 
 /** Dark band: a dotted field with two entity cards joined to it, and three points below. */
@@ -27,15 +27,7 @@ export default function SegmentationSection() {
         </div>
       </div>
 
-      <ul className="grid gap-8 small:grid-cols-3" fd-parent="">
-        {POINTS.map((point) => (
-          <li key={point.title} className="flex flex-col gap-4">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 text-white/70" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={point.d} /></svg>
-            <h3 className="heading-h5 text-white">{point.title}</h3>
-            <p className="max-w-[16rem] text-body text-white/60">{point.text}</p>
-          </li>
-        ))}
-      </ul>
+      <Points items={POINTS} />
     </Band>
   );
 }

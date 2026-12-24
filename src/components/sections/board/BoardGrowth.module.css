@@ -1,0 +1,53 @@
+/* Board growth illustration: scoped styles for the inline SVG, plus its motion. One cycle is 10s. */
+.scroll { overflow-x: auto; }
+.svg { display: block; width: 100%; min-width: 44rem; height: auto; }
+.svg text { font-family: var(--font-body); font-size: 15px; font-weight: 500; letter-spacing: 1.3px; fill: #515955; }
+.rule { stroke: #e3e7e2; stroke-width: 1; }
+.placeholder { fill: #d9dfd7; }
+.grid { stroke: #e2e8e0; stroke-width: 1; }
+.svg .axis { font-size: 10px; letter-spacing: 0.15px; font-weight: 400; fill: #829080; }
+
+/* the documents slide in one after another, then drift gently */
+.doc { animation: slide 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, drift 7s ease-in-out 1s infinite alternate; }
+@keyframes slide { from { opacity: 0; transform: translateX(-2.5rem); } }
+@keyframes drift { to { transform: translateY(-5px); } }
+
+/* the connector draws from the documents to the chart */
+.connect { stroke-dasharray: 1; animation: draw 10s ease-in-out 0.6s infinite; }
+@keyframes draw {
+  0%, 4% { stroke-dashoffset: 1; }
+  14%, 94% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+.node { transform-box: fill-box; transform-origin: center; animation: pop 10s ease-in-out 0.6s infinite; }
+@keyframes pop { 0%, 4% { scale: 0; } 8%, 94% { scale: 1; } 100% { scale: 0; } }
+
+.chart { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+.axes { animation: fade 1s ease 0.9s both; }
+@keyframes fade { from { opacity: 0; } }
+
+/* the lines are revealed left to right, then hold, then start again */
+.wipe { transform-box: fill-box; transform-origin: left; animation: wipe 10s ease-in-out 1s infinite; }
+@keyframes wipe {
+  0% { transform: scaleX(0); }
+  38%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+.area { animation: area 10s ease-in-out 1s infinite; }
+@keyframes area { 0%, 10% { opacity: 0; } 40%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.end, .halo { transform-box: fill-box; transform-origin: center; animation: end 10s ease-in-out 1s infinite; }
+@keyframes end {
+  0%, 34% { opacity: 0; scale: 0.3; }
+  42% { opacity: 1; scale: 1.5; }
+  48%, 92% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 0.3; }
+}
+.halo { animation-name: halo; }
+@keyframes halo {
+  0%, 34% { opacity: 0; scale: 0.3; }
+  48%, 70% { opacity: 1; scale: 1; }
+  59% { scale: 1.8; opacity: 0.4; }
+  92% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 0.3; }
+}

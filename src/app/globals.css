@@ -660,3 +660,8 @@ html.fluid-page.has-fluid .section-tint {
     transform: scaleX(0);
   }
 }
+
+/* the Product menu's preview fades up when you hover another page */
+@keyframes menu-preview {
+  from { opacity: 0; transform: translateY(0.5rem); }
+}

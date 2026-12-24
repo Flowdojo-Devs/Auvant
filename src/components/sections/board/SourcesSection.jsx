@@ -1,6 +1,12 @@
 import Button from "@/components/ui/Button";
-import { Band, Header } from "../scenario/bits";
+import { Band, Header, Points } from "../scenario/bits";
 import s from "../scenario/scenario.module.css";
+
+const POINTS = [
+  { icon: "chart", title: "Spot the change", text: "See what moved since the last pack and why, in one view." },
+  { icon: "grid", title: "Tie out in seconds", text: "Totals reconcile to the ledger, so nobody rechecks the sums." },
+  { icon: "person", title: "Keep a clear record", text: "Each version, edit and approval is logged for the audit committee." },
+];
 
 const SOURCES = [["ERP", "Trial balance", "Today 06:00"], ["Treasury", "Cash positions", "Today 06:10"], ["Banks", "Facility balances", "Today 06:15"]];
 
@@ -29,11 +35,7 @@ export default function SourcesSection() {
           </div>
         </div>
       </div>
-      <ul className="grid gap-8 large:grid-cols-3" fd-parent="">
-        {[["Spot the change", "See what moved since the last pack and why, in one view."], ["Tie out in seconds", "Totals reconcile to the ledger, so nobody rechecks the sums."], ["Keep a clear record", "Each version, edit and approval is logged for the audit committee."]].map(([title, text]) => (
-          <li key={title} className="flex flex-col gap-2"><h3 className="heading-h5 text-white">{title}</h3><p className="max-w-[20rem] text-body text-white/60">{text}</p></li>
-        ))}
-      </ul>
+      <Points items={POINTS} />
     </Band>
   );
 }
