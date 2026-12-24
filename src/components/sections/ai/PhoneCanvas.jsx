@@ -230,6 +230,7 @@ export default function PhoneCanvas({ rootRef }) {
     let visible = false;
     let drawn = false;
     let raf = 0;
+    let lastMask = "";
     let vw = 1;
     let vh = 1;
 
@@ -304,6 +305,12 @@ export default function PhoneCanvas({ rootRef }) {
       const pb = POSES[j];
 
       const alpha = 1;
+      // while the phone rests in the hero its lower part fades into the page (a mask on the canvas, so the shadow fades too)
+      const fade = !last && i === 0 ? 1 - e : 0;
+      const mask = fade > 0.001
+        ? `linear-gradient(#000 ${y}px, rgba(0,0,0,${(1 - fade).toFixed(3)}) ${y + h * 0.47}px)`
+        : "none";
+      if (mask !== lastMask) { canvas.style.maskImage = mask; canvas.style.webkitMaskImage = mask; lastMask = mask; }
 
       pivot.visible = alpha > 0.01;
       if (!pivot.visible) {

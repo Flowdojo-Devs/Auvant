@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import FeatureCard from "@/components/ui/FeatureCard";
+import AiHero from "./AiHero";
 import PhoneCanvas from "./PhoneCanvas";
 
 const ICONS = ["sparkle", "database", "check-square", "chart", "gear", "lock"];
@@ -38,18 +38,7 @@ export default function AiStorySection() {
     <div ref={root}>
       <PhoneCanvas rootRef={root} />
 
-      {/* 1 hero */}
-      <section aria-label="Auvant AI" className="overflow-hidden bg-[linear-gradient(#213534_0%,#25463a_30%,#3f7a47_62%,#8bbd7c_100%)] py-12 large:py-20">
-        <div className={`${WRAP} grid items-center gap-10 large:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]`}>
-          <div className="flex max-w-[36rem] flex-col items-start gap-5 text-white" fd-parent="">
-            <p className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[0.875rem] backdrop-blur">Auvant AI</p>
-            <h1 fd-animate="heading-reveal" className="heading-h1 text-[#f6f2e7]">Ask your capital a question. Get an answer you can sign.</h1>
-            <p className="max-w-[28rem] text-large text-white/75">Auvant AI answers in plain English from your live capital model, shows where every figure came from, and has a senior partner review what reaches the board.</p>
-            <div className="flex flex-wrap items-center gap-3"><Button text="Book a Demo" link="/contact" variant="secondary" caret className="!bg-ready-bg" /><Button text="Explore the platform" link="/platform" variant="secondary" caret className="!border-transparent !bg-transparent !text-white" /></div>
-          </div>
-          <Slot />
-        </div>
-      </section>
+      <AiHero />
 
       {/* 2 ask: phone on the left */}
       <section className="overflow-hidden py-12 large:py-20">
