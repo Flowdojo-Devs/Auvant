@@ -10,13 +10,16 @@ const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 
 const W = 640;
 const H = 1354;
+let S = 2; // texture pixels per drawing unit; set to fit the GPU in screenTextures
+let dashImage = null; // the supplied dashboard.svg, once decoded
 
 /** Common frame of every phone screen: background, app header and the input bar. Returns the 2d context. */
 function frame(pill, input = true, header = true) {
   const cv = document.createElement("canvas");
-  cv.width = W;
-  cv.height = H;
+  cv.width = W * S;
+  cv.height = H * S;
   const c = cv.getContext("2d");
+  c.scale(S, S);
   c.sans = getComputedStyle(document.body).fontFamily;
   c.fillStyle = "#f4f2ea";
   c.fillRect(0, 0, W, H);
@@ -25,11 +28,11 @@ function frame(pill, input = true, header = true) {
   c.fillStyle = "#203433"; c.beginPath(); c.arc(70, 168, 18, 0, 7); c.fill();
   c.fillStyle = "#17201d"; c.font = `600 32px ${c.sans}`; c.fillText("Auvant AI", 102, 169);
   c.fillStyle = "#e4f1dd"; rr(c, W - 196, 148, 152, 42, 21); c.fill();
-  c.fillStyle = "#3f7a47"; c.font = `500 24px ${c.sans}`; c.textAlign = "center"; c.fillText(pill, W - 120, 170); c.textAlign = "left";
+  c.fillStyle = "#3f7a47"; c.font = `600 25px ${c.sans}`; c.textAlign = "center"; c.fillText(pill, W - 120, 170); c.textAlign = "left";
   }
   if (input) {
     c.fillStyle = "#fff"; rr(c, 36, H - 190, W - 72, 92, 46); c.fill();
-    c.fillStyle = "#8d968f"; c.font = `400 29px ${c.sans}`; c.fillText("Ask Auvant anything…", 76, H - 144);
+    c.fillStyle = "#8d968f"; c.font = `500 29px ${c.sans}`; c.fillText("Ask Auvant anything…", 76, H - 144);
   }
   c.cv = cv;
   return c;
@@ -37,11 +40,11 @@ function frame(pill, input = true, header = true) {
 const bubble = (c, y, h, fill, color, lines, right = false) => {
   const x = right ? 120 : 36;
   c.fillStyle = fill; rr(c, x, y, W - 156 + (right ? 0 : 84), h, 34); c.fill();
-  c.fillStyle = color; c.font = `500 28px ${c.sans}`;
+  c.fillStyle = color; c.font = `600 29px ${c.sans}`;
   lines.forEach((l, i) => c.fillText(l, x + 30, y + h / 2 + (i - (lines.length - 1) / 2) * 40));
 };
 const chips = (c, y) => [["ERP", 44], ["TREASURY", 130], ["BANKS", 300]].forEach(([label, x]) => {
-  c.font = `500 21px ${c.sans}`;
+  c.font = `600 22px ${c.sans}`;
   const w = c.measureText(label).width + 36;
   c.fillStyle = "#e4f1dd"; rr(c, x, y, w, 42, 8); c.fill();
   c.fillStyle = "#3f7a47"; c.fillText(label, x + 18, y + 22);
@@ -60,7 +63,7 @@ function drawAsk() {
 function drawAnswer() {
   const c = frame("Answer");
   bubble(c, 236, 78, "#111", "#fff", ["What if rates rise 100 bps?"], true);
-  c.font = `400 29px ${c.sans}`;
+  c.font = `500 29px ${c.sans}`;
   const seg = (parts, x, y) => parts.forEach(([text, color]) => { c.fillStyle = color; c.fillText(text, x, y); x += c.measureText(text).width; });
   seg([["Headroom falls to ", "#5a665f"], ["1.45x", "#f97316"], [", below the 1.5x", "#5a665f"]], 44, 372);
   seg([["floor. Refinancing the 2027 notes", "#5a665f"]], 44, 414);
@@ -68,7 +71,7 @@ function drawAnswer() {
   c.strokeStyle = "#e2e2dc"; c.lineWidth = 2; rr(c, 36, 506, W - 72, 232, 30); c.stroke();
   [["Base", "1.80x", 0.5, "#d3d3cc"], ["Rates +100", "1.45x", 0.36, "#f97316"], ["Refinance", "2.05x", 0.8, "#65a358"]].forEach(([n, v, w, col], i) => {
     const y = 566 + i * 66;
-    c.fillStyle = "#17201d"; c.font = `400 27px ${c.sans}`; c.fillText(n, 66, y);
+    c.fillStyle = "#17201d"; c.font = `500 27px ${c.sans}`; c.fillText(n, 66, y);
     c.fillStyle = "#ecece6"; rr(c, 260, y - 7, 230, 14, 7); c.fill();
     c.fillStyle = col; rr(c, 260, y - 7, 230 * w, 14, 7); c.fill();
     c.fillStyle = "#17201d"; c.textAlign = "right"; c.fillText(v, W - 66, y); c.textAlign = "left";
@@ -87,72 +90,28 @@ function drawTrust() {
     c.fillStyle = "#65a358"; c.beginPath(); c.arc(92, y + 65, 26, 0, 7); c.fill();
     c.strokeStyle = "#fff"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(80, y + 66); c.lineTo(90, y + 77); c.lineTo(106, y + 54); c.stroke();
     c.fillStyle = "#17201d"; c.font = `600 29px ${c.sans}`; c.fillText(title, 142, y + 50);
-    c.fillStyle = "#6b766f"; c.font = `400 24px ${c.sans}`; c.fillText(sub, 142, y + 88);
+    c.fillStyle = "#6b766f"; c.font = `600 25px ${c.sans}`; c.fillText(sub, 142, y + 88);
   });
   return c.cv;
 }
 
-// 4 dashboard: the same model as a live view. Drawn as a landscape screen (1354 x 640) and turned into the portrait canvas,
-// because the phone itself is rotated to landscape in the last scene.
+// 4 dashboard: the supplied dashboard.svg. The phone is turned landscape in the last scene, so the picture is drawn
+// sideways into the portrait canvas (the phone's rotation turns it upright). The SVG is vector, so it stays sharp at any scale.
 function drawDash() {
   const c = frame(null, false, false);
+  if (!dashImage) return c.cv;
   c.save();
   c.translate(W, 0);
   c.rotate(Math.PI / 2);
-  const L = H; // landscape width
-  const x0 = 130;
-  const x1 = L - 44;
-  c.fillStyle = "#203433"; c.beginPath(); c.arc(x0 + 12, 58, 13, 0, 7); c.fill();
-  c.fillStyle = "#17201d"; c.font = `600 27px ${c.sans}`; c.fillText("Capital dashboard", x0 + 38, 59);
-  c.fillStyle = "#e4f1dd"; rr(c, x1 - 96, 38, 96, 40, 20); c.fill();
-  c.fillStyle = "#3f7a47"; c.font = `500 20px ${c.sans}`; c.textAlign = "center"; c.fillText("Live", x1 - 48, 59); c.textAlign = "left";
-  const tw = (x1 - x0 - 48) / 4;
-  [["Total capital", "$240M", "+3.2%"], ["Net debt / EBITDA", "2.0x", "-0.1"], ["Liquidity", "$48M", "+6.5%"], ["Headroom", "2.05x", "+14%"]].forEach(([l, v, d], i) => {
-    const x = x0 + i * (tw + 16);
-    c.fillStyle = "#fff"; rr(c, x, 104, tw, 124, 22); c.fill();
-    c.fillStyle = "#7a857e"; c.font = `500 17px ${c.sans}`; c.fillText(l.toUpperCase(), x + 22, 136);
-    c.fillStyle = "#17201d"; c.font = `500 46px ${c.sans}`; c.fillText(v, x + 22, 184);
-    c.font = `500 46px ${c.sans}`;
-    const vw = c.measureText(v).width;
-    c.font = `500 16px ${c.sans}`;
-    const dw = c.measureText(d).width + 20;
-    c.fillStyle = "#e4f1dd"; rr(c, x + 22 + vw + 12, 168, dw, 28, 8); c.fill();
-    c.fillStyle = "#2f7a3f"; c.fillText(d, x + 22 + vw + 22, 183);
-  });
-  // chart
-  const cw = 640;
-  c.fillStyle = "#fff"; rr(c, x0, 248, cw, 230, 22); c.fill();
-  c.fillStyle = "#7a857e"; c.font = `500 17px ${c.sans}`; c.fillText("HEADROOM, 12 MONTHS", x0 + 22, 280);
-  const pts = [0.1, 0.16, 0.2, 0.3, 0.34, 0.45, 0.52, 0.62, 0.7, 0.8, 0.88, 0.96];
-  const px = (i) => x0 + 26 + (i * (cw - 52)) / 11;
-  const py = (v) => 450 - v * 140;
-  c.beginPath(); pts.forEach((v, i) => (i ? c.lineTo(px(i), py(v)) : c.moveTo(px(i), py(v)))); c.lineTo(px(11), 458); c.lineTo(px(0), 458); c.closePath(); c.fillStyle = "#65a35826"; c.fill();
-  c.beginPath(); pts.forEach((v, i) => (i ? c.lineTo(px(i), py(v)) : c.moveTo(px(i), py(v)))); c.strokeStyle = "#65a358"; c.lineWidth = 5; c.lineJoin = "round"; c.stroke();
-  // entities
-  c.fillStyle = "#fff"; rr(c, x0, 494, cw, 114, 22); c.fill();
-  [["Americas", "$112M", "Healthy", "#2f7a3f"], ["EMEA", "$86M", "Watch", "#f97316"], ["APAC", "$42M", "Healthy", "#2f7a3f"]].forEach(([n, v, s, col], i) => {
-    const y = 520 + i * 34;
-    c.fillStyle = "#17201d"; c.font = `500 21px ${c.sans}`; c.fillText(n, x0 + 24, y);
-    c.fillText(v, x0 + 330, y);
-    c.fillStyle = col; c.textAlign = "right"; c.fillText(s, x0 + cw - 24, y); c.textAlign = "left";
-  });
-  // ask panel
-  const ax = x0 + cw + 16;
-  const aw = x1 - ax;
-  c.fillStyle = "#fff"; rr(c, ax, 248, aw, 360, 22); c.fill();
-  c.fillStyle = "#65a358"; c.beginPath(); c.arc(ax + 30, 282, 6, 0, 7); c.fill();
-  c.fillStyle = "#7a857e"; c.font = `500 17px ${c.sans}`; c.fillText("ASK AUVANT", ax + 46, 283);
-  c.fillStyle = "#111"; rr(c, ax + aw - 330, 314, 306, 52, 26); c.fill();
-  c.fillStyle = "#fff"; c.font = `500 20px ${c.sans}`; c.fillText("What if rates rise 100 bps?", ax + aw - 306, 340);
-  c.fillStyle = "#f1eee6"; rr(c, ax + 24, 386, aw - 48, 118, 22); c.fill();
-  c.fillStyle = "#5a665f"; c.font = `400 20px ${c.sans}`;
-  ["Headroom falls to 1.45x, below the", "1.5x floor. Refinancing the 2027", "notes lifts it to 2.05x."].forEach((l, i) => c.fillText(l, ax + 44, 416 + i * 32));
-  [["ERP", 0], ["TREASURY", 70], ["BANKS", 190]].forEach(([label, dx]) => {
-    c.font = `500 15px ${c.sans}`;
-    const w = c.measureText(label).width + 28;
-    c.fillStyle = "#e4f1dd"; rr(c, ax + 24 + dx, 548, w, 32, 8); c.fill();
-    c.fillStyle = "#3f7a47"; c.fillText(label, ax + 38 + dx, 564);
-  });
+  const L = H; // landscape width in drawing units
+  const left = 128; // keep clear of the island side
+  const right = 36;
+  const maxW = L - left - right;
+  const maxH = W - 72;
+  const k = Math.min(maxW / dashImage.naturalWidth, maxH / dashImage.naturalHeight);
+  const w = dashImage.naturalWidth * k;
+  const h = dashImage.naturalHeight * k;
+  c.drawImage(dashImage, left + (maxW - w) / 2, (W - h) / 2, w, h);
   c.restore();
   return c.cv;
 }
@@ -173,28 +132,49 @@ function islandTexture() {
 }
 
 /**
- * All the screens stacked in one tall texture, so changing screen is a scroll: the texture window slides down the strip.
- * The rounded screen corners come from a separate mask, so the content can run straight through them.
+ * One texture per screen (each 2x, so at most 1280 x 2708: fine for every GPU). The phone material blends two of them with a
+ * vertical offset, which is what makes a screen change read as a scroll. The rounded corners come from a separate mask.
  */
 function screenTextures(renderer) {
-  const shots = [drawAsk(), drawAnswer(), drawTrust(), drawDash()];
-  const strip = document.createElement("canvas");
-  strip.width = W;
-  strip.height = H * shots.length;
-  const sc = strip.getContext("2d");
-  shots.forEach((cv, i) => sc.drawImage(cv, 0, i * H));
+  S = 2;
+  const maps = [drawAsk(), drawAnswer(), drawTrust(), drawDash()].map((cv) => {
+    const map = new THREE.CanvasTexture(cv);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    map.wrapS = map.wrapT = THREE.ClampToEdgeWrapping;
+    return map;
+  });
   const mask = document.createElement("canvas");
-  mask.width = W;
-  mask.height = H;
+  mask.width = W * S;
+  mask.height = H * S;
   const mc = mask.getContext("2d");
+  mc.scale(S, S);
   mc.fillStyle = "#000"; mc.fillRect(0, 0, W, H);
   mc.fillStyle = "#fff"; rr(mc, 0, 0, W, H, 92); mc.fill();
-  const map = new THREE.CanvasTexture(strip);
-  map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  map.repeat.set(1, 1 / shots.length);
-  const alphaMap = new THREE.CanvasTexture(mask);
-  return { map, alphaMap, count: shots.length };
+  return { maps, alphaMap: new THREE.CanvasTexture(mask) };
+}
+
+/** The screen material: shows screen A scrolled up by `uScroll` with screen B coming in under it, sampled a little sharper than plain mipmapping. */
+function screenMaterial(tex) {
+  const uniforms = { uMapB: { value: tex.maps[1] }, uScroll: { value: 0 }, uBias: { value: -0.9 } };
+  const m = new THREE.MeshBasicMaterial({ map: tex.maps[0], alphaMap: tex.alphaMap, transparent: true, toneMapped: false, depthWrite: false });
+  m.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform sampler2D uMapB;\nuniform float uScroll;\nuniform float uBias;")
+      .replace(
+        "#include <map_fragment>",
+        `#ifdef USE_MAP
+          vec2 uvA = vec2(vMapUv.x, vMapUv.y - uScroll);
+          vec2 uvB = vec2(vMapUv.x, vMapUv.y - uScroll + 1.0);
+          vec4 sA = texture2D(map, vec2(uvA.x, clamp(uvA.y, 0.0, 1.0)), uBias);
+          vec4 sB = texture2D(uMapB, vec2(uvB.x, clamp(uvB.y, 0.0, 1.0)), uBias);
+          diffuseColor *= (uvA.y >= 0.0 ? sA : sB);
+        #endif`,
+      );
+  };
+  m.userData.uniforms = uniforms;
+  return m;
 }
 
 // the phone's pose in each scene: hero, ask, features (front again after a full flip on the way), dashboard
@@ -244,7 +224,7 @@ export default function PhoneCanvas({ rootRef }) {
     const slots = [...root.querySelectorAll("[data-slot]")];
     let model = null;
     let screen = null;
-    let strip = null;
+    let tex = null;
     let island = null;
     let size = null;
     let visible = false;
@@ -265,20 +245,22 @@ export default function PhoneCanvas({ rootRef }) {
     resize();
     window.addEventListener("resize", resize);
 
+    const dashReady = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => { dashImage = img; resolve(); };
+      img.onerror = () => resolve();
+      img.src = "/images/ai/dashboard.svg";
+    });
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
-    loader.load("/models/smartphone.glb", (gltf) => {
+    Promise.all([loader.loadAsync("/models/smartphone.glb"), dashReady]).then(([gltf]) => {
       model = gltf.scene;
       const box = new THREE.Box3().setFromObject(model);
       size = box.getSize(new THREE.Vector3());
       model.position.sub(box.getCenter(new THREE.Vector3()));
       pivot.add(model);
-      const tex = screenTextures(renderer);
-      strip = tex;
-      screen = new THREE.Mesh(
-        new THREE.PlaneGeometry(size.x * 0.895, size.y * 0.955),
-        new THREE.MeshBasicMaterial({ map: tex.map, alphaMap: tex.alphaMap, transparent: true, toneMapped: false, depthWrite: false }),
-      );
+      tex = screenTextures(renderer);
+      screen = new THREE.Mesh(new THREE.PlaneGeometry(size.x * 0.895, size.y * 0.955), screenMaterial(tex));
       screen.position.set(0, 0, size.z / 2 + size.z * 0.02);
       screen.renderOrder = 1;
       pivot.add(screen);
@@ -335,9 +317,12 @@ export default function PhoneCanvas({ rootRef }) {
       pivot.rotation.order = "ZXY";
       pivot.rotation.set(-lerp(pa.rx, pb.rx, e) * rad, lerp(pa.ry, pb.ry, e) * rad, -lerp(pa.rz, pb.rz, e) * rad);
       model.traverse((o) => { if (o.material) { o.material.transparent = alpha < 0.99; o.material.opacity = alpha; } });
-      // each section has its own screen: changing screen scrolls the strip up, like content scrolled on a real phone
+      // each section has its own screen: changing screen scrolls the content up, like content scrolled on a real phone
       const s = last ? n - 1 : i + e;
-      strip.map.offset.y = 1 - (s + 1) / strip.count;
+      const u = screen.material.userData.uniforms;
+      screen.material.map = tex.maps[i];
+      u.uMapB.value = tex.maps[last ? i : j];
+      u.uScroll.value = last ? 0 : e;
       // the island widens a little while the screen changes, like the real one reacting
       island.scale.x = 1 + 0.45 * Math.sin(Math.PI * (s - Math.floor(s)));
       renderer.render(scene, camera);
