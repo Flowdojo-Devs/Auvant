@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="262" height="12" viewBox="0 0 262 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Track">
+<rect y="4" width="262" height="4" rx="2" fill="#E7EBE6"/>
+<rect id="Fill" y="4" width="79" height="4" rx="2" fill="#5FA755"/>
+<circle id="Knob" cx="79" cy="6" r="5" fill="white" stroke-width="2" stroke="#4E8F43"/>
+</g>
+</svg>

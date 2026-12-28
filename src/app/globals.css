@@ -52,6 +52,13 @@
   --color-track: #efefef;
   --color-health-bg: #e4f3ec;
   --color-health-text: #046443;
+  /* Home workspace cards (Figma 156:5671) */
+  --color-green-mid: #4e8f43;
+  --color-green-soft: #9fcb91;
+  --color-green-pale: #e8f4e1;
+  --color-green-ink: #2f6b25;
+  --color-avatar: #e3ece7;
+  --color-notice-soft: #f6d65c;
   --color-error: #c2410c; /* not in the design */
 
   /* Fonts (files in src/fonts, loaded in src/app/layout.js) */

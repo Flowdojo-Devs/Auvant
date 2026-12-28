@@ -2,10 +2,11 @@
 
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
+import WorkspaceCard from "./WorkspaceCards";
 import WorkspaceVisual from "./WorkspaceVisual";
 import Tabs from "@/components/ui/Tabs";
 
-// Figma only designs tab 01: the copy and visuals for 02-04 are placeholders.
+// Tab 01 is the chart in WorkspaceVisual; tabs 02-04 are the cards in WorkspaceCards (Figma 156:5935, 156:6176, 156:6389).
 const TABS = [
   {
     title: "A Live Capital Model, Always Current",
@@ -22,45 +23,18 @@ const TABS = [
   },
   {
     title: "Every Mandate, From Brief to Close",
-    description: "Track each mandate, its owner and its next step from the first brief to the final decision",
-    visual: {
-      title: "Mandate Pipeline",
-      subtitle: "Every live mandate by stage",
-      filter: "All stages",
-      metricLabel: "Active mandates",
-      metric: "45",
-      delta: "+12 this quarter",
-      rows: [["Brief", "9"], ["Analysis", "18"], ["Board review", "12"], ["Close", "6"]],
-      notice: { title: "Refinancing moved to board review", text: "Halvorsen Energy · updated 5 min ago" },
-    },
+    description: "Every refinancing, sale and review in one pipeline, from first brief to signed close.",
+    visual: { card: "pipeline" },
   },
   {
     title: "Board Packs That Answer the Hard Questions",
     description: "Scenarios, risks and sources in one pack, ready before the board asks for them",
-    visual: {
-      title: "Board Materials",
-      subtitle: "Packs in preparation this month",
-      filter: "Monthly",
-      metricLabel: "Board decisions pending",
-      metric: "12",
-      delta: "4 due soon",
-      rows: [["Scenarios tested", "24"], ["Sources cited", "136"], ["Open questions", "3"], ["Packs ready", "8"]],
-      notice: { title: "Board pack ready for review", text: "Meridian Holdings · meets 30 Oct" },
-    },
+    visual: { card: "pack" },
   },
   {
     title: "A Secure Data Room You Fully Control",
     description: "Set access by role and mandate, and see who opened every document",
-    visual: {
-      title: "Data Room",
-      subtitle: "Documents and access by mandate",
-      filter: "All files",
-      metricLabel: "Documents secured",
-      metric: "1248",
-      delta: "+86 this week",
-      rows: [["Financial statements", "412"], ["Debt agreements", "96"], ["Board materials", "183"], ["Models", "57"]],
-      notice: { title: "Access request from an auditor", text: "Waiting for your approval" },
-    },
+    visual: { card: "room" },
   },
 ];
 
@@ -74,7 +48,7 @@ export default function WorkspaceSection({
       <Container>
         <Tabs
           tabs={tabs}
-          renderVisual={(visual) => <WorkspaceVisual visual={visual} />}
+          renderVisual={(visual) => (visual.card ? <WorkspaceCard kind={visual.card} /> : <WorkspaceVisual visual={visual} />)}
           intro={
             <div className="flex flex-col items-start gap-6">
               <Eyebrow>{eyebrow}</Eyebrow>

@@ -73,14 +73,49 @@
   opacity: 0;
   transition: opacity 0.3s;
 }
-.step:hover::before {
+.step[data-active]::before {
   opacity: 1;
 }
-.step:hover .icon {
+.step[data-active] .icon {
   background: #6fb65a;
 }
 .rule {
   flex: 1;
   border-top: 0.0625rem solid;
   border-image: linear-gradient(90deg, #49595800, #65a35866) 1;
+}
+
+/* card sets share one grid cell; the active one fades in and its cards rise one after another */
+.set {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0s 0.4s;
+}
+.set[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s;
+}
+.set[data-active] > div > * {
+  animation: cardIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.set[data-active] > div > :nth-child(2) { animation-delay: 0.08s; }
+.set[data-active] > div > :nth-child(3) { animation-delay: 0.16s; }
+.set[data-active] .bar { animation: barGrow 0.9s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: left; }
+.set[data-active] .reveal { animation: reveal 1s 0.3s ease-out both; }
+@keyframes cardIn {
+  from { opacity: 0; translate: 0 1.25rem; scale: 0.97; }
+}
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+}
+@keyframes reveal {
+  from { clip-path: inset(0 100% 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .set[data-active] > div > *, .set[data-active] .bar, .set[data-active] .reveal { animation: none; }
 }

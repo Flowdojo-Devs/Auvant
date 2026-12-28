@@ -4,8 +4,9 @@ import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Tabs from "@/components/ui/Tabs";
 import ModuleVisual from "./ModuleVisual";
+import PlatformCard from "./PlatformCards";
 
-// Figma designs tab 01 only: descriptions and cards for 02-06 are placeholders.
+// Tab 01 is the file list in ModuleVisual; tabs 02-06 are the cards in PlatformCards (Figma 156:6997 to 156:7960).
 const TABS = [
   {
     title: "Client & Engagement Portfolio",
@@ -23,73 +24,28 @@ const TABS = [
   },
   {
     title: "Strategic Scenario Planning",
-    description: "Test refinancing, growth and downside cases side by side before you commit to one.",
-    visual: {
-      title: "SCENARIO LAB",
-      badge: "3 Live cases",
-      rows: [
-        ["xls", "Base Case", "24 assumptions", "Current"],
-        ["xls", "Refinance 2028 Notes", "18 changes", "Partners", "dark"],
-        ["xls", "Downside · Rates", "9 changes", "Watch", "orange"],
-        ["pdf", "Scenario Summary", "6 pages", "Board"],
-      ],
-    },
+    description: "Run upside, base and stress cases on live numbers, and see which options still clear your covenants.",
+    visual: { card: "scenario" },
   },
   {
     title: "Capital Strategy & Modelling",
-    description: "Debt, equity, cash and covenants in one model that updates as your ledgers do.",
-    visual: {
-      title: "CAPITAL MODEL",
-      badge: "Updated today",
-      rows: [
-        ["xls", "Debt Schedule", "14 facilities", "Synced"],
-        ["xls", "Cash Forecast", "13 weeks", "Synced"],
-        ["pdf", "Covenant Tests", "4 covenants", "Watch", "orange"],
-        ["xls", "Capital Plan · FY26", "3 versions", "Partners", "dark"],
-      ],
-    },
+    description: "Model debt, equity and cash as one structure, then test a refinancing or buyback before you commit.",
+    visual: { card: "structure" },
   },
   {
     title: "Mandate & Deal Pipeline",
-    description: "Track each mandate, its owner and its next step from first brief to close.",
-    visual: {
-      title: "PIPELINE",
-      badge: "45 Mandates",
-      rows: [
-        ["pdf", "Halvorsen Refinancing", "3 lenders", "Board"],
-        ["zip", "Calder Acquisition", "41 files", "Deal team", "orange"],
-        ["pdf", "Kestrel Equity Raise", "2 term sheets", "Partners", "dark"],
-        ["pdf", "Northgate Review", "6 actions open", "Brief"],
-      ],
-    },
+    description: "Track every live mandate from first brief to signed close, with owners, stages and next dates in view.",
+    visual: { card: "pipeline" },
   },
   {
     title: "Board & Investment Materials",
-    description: "Build board packs from the live model, with every figure traced to its source.",
-    visual: {
-      title: "BOARD PACK · Q4",
-      badge: "Signed off",
-      rows: [
-        ["pdf", "Capital Allocation Memo", "12 pages", "Board"],
-        ["pdf", "Risk Appendix", "7 pages", "Board"],
-        ["xls", "Supporting Model", "136 sources cited", "Partners", "dark"],
-        ["zip", "Prior Packs", "8 quarters", "Archive", "orange"],
-      ],
-    },
+    description: "Build board and investment papers straight from the live model, every figure sourced and partner-signed.",
+    visual: { card: "pack" },
   },
   {
     title: "Secure Transaction Data Room",
-    description: "Set access by role and mandate, and see who opened every document.",
-    visual: {
-      title: "DATA ROOM",
-      badge: "Encrypted · 4 Roles",
-      rows: [
-        ["pdf", "Financial Statements", "412 files", "Board"],
-        ["pdf", "Debt Agreements", "96 files", "Partners", "dark"],
-        ["xls", "Management Accounts", "57 files", "Deal team", "orange"],
-        ["zip", "Auditor Requests", "3 pending", "Watch", "orange"],
-      ],
-    },
+    description: "Share lender files and diligence in an encrypted room, with access set by role and every view logged.",
+    visual: { card: "room" },
   },
 ];
 
@@ -110,7 +66,7 @@ export default function ModulesSection({
           <p className="max-w-[28.5rem] text-large text-muted">{text}</p>
         </div>
 
-        <Tabs tabs={tabs} stageClassName="min-h-[26.625rem]" renderVisual={(visual) => <ModuleVisual {...visual} />} />
+        <Tabs tabs={tabs} stageClassName="min-h-[26.625rem]" renderVisual={(visual) => (visual.card ? <PlatformCard kind={visual.card} /> : <ModuleVisual {...visual} />)} />
       </Container>
     </section>
   );
