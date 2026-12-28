@@ -62,7 +62,7 @@ Components are in `src/components/sections/about/`. The starter's `/about` page 
 | Ask Auvant AI (looping chat) | `131:30249` | Done |
 | Onboarding, first login to board day | `131:30454` | Done |
 | Security | `131:31212` | Done |
-| FAQs (shared `FaqsSection`; one answer repeated) | `131:31260` | Done |
+| FAQs (shared `FaqsSection`) | `131:31260` | Done |
 | Closing CTA (shared `ClosingSection`) | `131:31300` | Done |
 
 ## Insights page (`/insights`, Figma `131:32176`)
@@ -86,7 +86,7 @@ The grid lists ten real articles (`sections/insights/articles.js`, text in `bodi
 | Client logos (shared `LogoMarquee`) | `131:33731` | Done |
 | Four steps (shared `FeatureCardsSection`) | `131:33749` | Done |
 | One number per mandate (fixed featured case in the green panel; the other three are linked cards with a hover state) | `131:33782` | Done |
-| FAQs (shared `FaqsSection`; one answer repeated) | `131:33854` | Built, waiting for approval |
+| FAQs (shared `FaqsSection`) | `131:33854` | Built, waiting for approval |
 | Closing CTA (shared `ClosingSection`) | `131:33894` | Built, waiting for approval |
 
 ## Contact page (`/contact`, no Figma design)
@@ -158,12 +158,13 @@ Four ordinary sections with no fixed or viewport heights (`sections/ai/AiStorySe
 - Play-once numbers and bars use the `data-count` and `data-grow` attributes (`src/animations/dataAnimations.js`).
 - Visual-plus-text rows use `<SplitFeature variant="left|right">` (`src/components/ui/SplitFeature.jsx`).
 - Animations run only while their `<section>` is on screen: CSS ones are paused by `data-offscreen` (`src/animations/pauseOffscreen.js`); JS loops must check `useInView`.
-- Client stories use Swiper (vertical). Photos do not move: a clip-path uncovers the next one. Stories 2 and 3 are placeholders.
+- Client stories use Swiper (vertical). Photos do not move: a clip-path uncovers the next one. Stories 2 and 3 are illustrative quotes (no client photo or logo yet).
 - Pricing: the monthly retainer price ($187.50) is assumed from "Save 20%"; needs confirming.
 - Prices roll with `<Odometer value="$150" key={value} />` (`src/components/ui/Odometer.jsx`).
-- Accordions use `<Accordion items={[{ question, answer }]} />` (`src/components/ui/Accordion.jsx`). FAQ answers 2-5 repeat the first.
-- Links without pages point to `#` (Log In, most footer links).
-- Domain, contact form provider.
+- Accordions use `<Accordion items={[{ question, answer }]} />` (`src/components/ui/Accordion.jsx`). Every FAQ now has its own answer.
+- Every CTA points to a real page or section. Open: the Privacy Policy link on Contact still goes to `#` (no page or text yet); Log In goes to `/contact` (no client portal).
+- Domain, contact form provider, Privacy Policy page, a real contact email (the form shows `auvant@email.in`).
+- Copy: UK spelling throughout (modelling, programme, judgement); the product is always called Auvant AI. Home FAQs, Platform FAQs and Industries FAQs were written 2026-12-28 and need the developer's review; stories 2 and 3 on Home are illustrative.
 
 ## Environment notes
 - Ship Studio normally runs the dev server on port 3559; do not start another if one is listening.

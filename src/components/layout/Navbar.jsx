@@ -121,7 +121,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-2 large:flex">
-          <Link href="#" className="text-small rounded-chip p-2 font-medium text-muted transition-colors hover:text-foreground">
+          <Link href="/contact" className="text-small rounded-chip p-2 font-medium text-muted transition-colors hover:text-foreground">
             Log In
           </Link>
           <Button text="Book a Demo" link="/contact" size="sm" caret />

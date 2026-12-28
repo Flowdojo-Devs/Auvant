@@ -16,13 +16,13 @@ const FEATURED = {
   quote: "We went into the board meeting with one model, three options and a partner who had already stress-tested all of them.",
   role: "Group CFO",
   company: "Meridian Holdings, London",
-  link: "#",
+  link: "/insights/case-study-a-listed-industrial-cuts-leverage-by-a-full-turn",
 };
 
 const OTHERS = [
-  { sector: "Energy", value: "$310M", label: "Liquidity unlocked", note: "Refinancing tied to commissioning milestones.", link: "#" },
-  { sector: "Healthcare", value: "+1.8 pts", label: "ROIC uplift", note: "The pipeline funded program by program.", link: "#" },
-  { sector: "Consumer", value: "$140M", label: "Working capital freed", note: "Cash forecast week by week through the peak.", link: "#" },
+  { sector: "Energy", value: "$310M", label: "Liquidity unlocked", note: "Refinancing tied to commissioning milestones.", link: "/insights" },
+  { sector: "Healthcare", value: "+1.8 pts", label: "ROIC uplift", note: "The pipeline funded program by program.", link: "/insights" },
+  { sector: "Consumer", value: "$140M", label: "Working capital freed", note: "Cash forecast week by week through the peak.", link: "/insights" },
 ];
 
 export default function ResultsSection({

@@ -7,9 +7,9 @@ export default function InsightsHeroSection({
   eyebrow = "Auvant Insights",
   heading = "Research for the people who sign off.",
   text = "Partner-written analysis on capital structure, M&A, restructuring and AI in finance, with the numbers behind every call. Short enough to read before the board meeting.",
-  primaryButton = { text: "Find Your Sector", link: "#reading-paths" },
+  primaryButton = { text: "Browse Reading Paths", link: "#reading-paths" },
   secondaryButton = { text: "Explore The Platform", link: "/platform" },
-  image = { src: "/images/insights/hero.webp", alt: "A team meeting around a long boardroom table", label: "Profesional & kredibel" },
+  image = { src: "/images/insights/hero.webp", alt: "A team meeting around a long boardroom table", label: "Partner-written, evidence-first" },
 }) {
   return (
     <section className="py-10">

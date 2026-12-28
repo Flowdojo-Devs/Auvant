@@ -110,7 +110,7 @@ export default function AskChat({ question, answer, sources, reviewer }) {
                 </span>
               </p>
             ) : (
-              <p className="flex-1 text-[#878787]">Ask Questions...</p>
+              <p className="flex-1 text-[#878787]">Ask a question...</p>
             )}
             <span data-pressed={phase === 2 ? "" : undefined} className={s.send}>
               <Image src="/images/platform/send.svg" alt="" width={16} height={16} className="w-4" />

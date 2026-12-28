@@ -7,7 +7,7 @@ import TeamCard from "@/components/ui/TeamCard";
 const PEOPLE = [
   { photo: "/images/about/partner-1.png", name: "James Okafor", role: "Managing Partner" },
   { photo: "/images/about/partner-2.png", name: "Elena Marchetti", role: "Partner" },
-  { photo: "/images/about/partner-3.png", name: "Sid Raman", role: "Head of Auvant Intelligence" },
+  { photo: "/images/about/partner-3.png", name: "Sid Raman", role: "Head of Auvant AI" },
 ];
 
 export default function PartnersSection({
@@ -17,10 +17,10 @@ export default function PartnersSection({
   people = PEOPLE,
   count = "200+",
   countLabel = "CFOs Advised This Year",
-  button = { text: "Join Our Team", link: "#" },
+  button = { text: "Talk To Our Team", link: "/contact" },
 }) {
   return (
-    <section className="section-tint py-12 md:py-16 large:py-20">
+    <section id="partners" className="section-tint py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
         <div className="flex flex-col gap-6 large:flex-row large:items-end large:justify-between large:gap-20" fd-parent="">
           <div className="flex flex-col items-start gap-6">

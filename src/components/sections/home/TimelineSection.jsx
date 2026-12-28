@@ -39,7 +39,7 @@ export default function TimelineSection({
   eyebrow = "How Teams Use Auvant",
   heading = "From scattered numbers to a decision you can defend.",
   description = "One connected workspace to understand performance, test the options and build the case your board will approve.",
-  link = { text: "Explore The Platform", link: "#" },
+  link = { text: "Explore The Platform", link: "/platform" },
   steps = STEPS,
 }) {
   const section = useRef(null);

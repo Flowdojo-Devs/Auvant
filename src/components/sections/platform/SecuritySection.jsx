@@ -12,11 +12,11 @@ const ITEMS = [
 
 export default function SecuritySection({
   eyebrow = "Security & Compliance",
-  heading = "Board-level confidentiality,\nbuilt in from day 1.",
+  heading = "Board-level confidentiality,\nbuilt in from day one.",
   items = ITEMS,
 }) {
   return (
-    <section className="py-12 md:py-16 large:py-20">
+    <section id="security" className="py-12 md:py-16 large:py-20">
       <Container className="flex flex-col gap-10 large:gap-16">
         <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
           <Eyebrow>{eyebrow}</Eyebrow>

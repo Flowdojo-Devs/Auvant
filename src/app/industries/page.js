@@ -24,17 +24,13 @@ const STEPS = [
   step("brackets", "Track", "After the decision, we track the outcome against plan and against sector peers."),
 ];
 
-// The design only has one answer; every question uses it until the others are written.
-const FAQ_ANSWER =
-  "They are where most of our mandates sit, not a hard limit. If your sector isn’t listed, a partner will tell you honestly whether we have the experience to help.";
-
 const FAQS = [
-  "Do you only work with these six sectors?",
-  "How do you handle sector rules and covenants?",
-  "Do your partners have sector experience?",
-  "Can you benchmark us against sector peers?",
-  "Do you work with private and listed companies?",
-].map((question) => ({ question, answer: FAQ_ANSWER }));
+  ["Do you only work with these six sectors?", "They are where most of our mandates sit, not a hard limit. If your sector isn’t listed, a partner will tell you honestly whether we have the experience to help."],
+  ["How do you handle sector rules and covenants?", "We build them into the model from the start: the covenants in your facilities, the regulatory limits that apply to your sector and the triggers that matter, so you see headroom before a lender does."],
+  ["Do your partners have sector experience?", "Yes. Each mandate is led by a partner who has worked inside the sector, as a CFO, treasurer or strategy lead, and who signs the recommendation that goes to your board."],
+  ["Can you benchmark us against sector peers?", "Yes. We compare leverage, liquidity, returns and funding costs with sector peers, so your board can see how a decision looks against the market and not only against plan."],
+  ["Do you work with private and listed companies?", "Both. Listed groups usually need tighter reporting and market disclosure, and private groups often need support with lenders and sponsors. The model handles either."],
+].map(([question, answer]) => ({ question, answer }));
 
 export const metadata = {
   title: "Industries - Auvant",
@@ -67,7 +63,7 @@ export default function IndustriesPage() {
         <ClosingSection
           heading="Talk to a partner who knows your sector."
           text="Book a 45-minute briefing with a partner who has advised companies like yours on the decision you are facing."
-          button={{ text: "Book a Consultation", link: "/contact" }}
+          button={{ text: "Book a Briefing", link: "/contact" }}
         />
       </main>
     </>

@@ -10,7 +10,7 @@ export default function PlatformHeroSection({
   heading = "One live model.\nEvery decision.",
   text = "Auvant turns your finance data into one live capital model. Every scenario, board pack and AI answer reads from it, and a partner signs off before anything reaches your board.",
   primaryButton = { text: "Book a Demo", link: "/contact" },
-  secondaryButton = { text: "Explore The Platform", link: "#" },
+  secondaryButton = { text: "Meet Auvant AI", link: "/products/auvant-ai" },
 }) {
   return (
     <section className="py-10">

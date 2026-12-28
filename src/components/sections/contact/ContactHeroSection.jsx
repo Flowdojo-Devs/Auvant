@@ -24,7 +24,7 @@ function Field({ label, name, required = false, type = "text", ...props }) {
 export default function ContactHeroSection({
   eyebrow = "Reach Out",
   heading = "We Are Listening",
-  text = "We respond to every message within 24 hours. No bots, no templates - a real conversation with someone who has walked this path.",
+  text = "We respond to every message within 24 hours. No bots, no templates: a real conversation with someone who has walked this path.",
   email = "auvant@email.in",
   stepsHeading = "What happens next?",
   steps = STEPS,

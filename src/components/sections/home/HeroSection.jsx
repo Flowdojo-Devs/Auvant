@@ -9,7 +9,7 @@ export default function HeroSection({
   description = "Auvant brings your ERP, treasury and board data into one live capital model, then pairs AI analysis with senior partners. See risk early, test every option and take a decision to the board you can defend.",
   buttons = [
     { text: "Book a Demo", link: "/contact", variant: "primary", caret: true },
-    { text: "Explore The Platform", link: "#", variant: "secondary" },
+    { text: "Explore The Platform", link: "/platform", variant: "secondary" },
   ],
 }) {
   return (

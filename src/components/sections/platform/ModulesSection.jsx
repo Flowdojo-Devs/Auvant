@@ -36,7 +36,7 @@ const TABS = [
     },
   },
   {
-    title: "Capital Strategy & Modeling",
+    title: "Capital Strategy & Modelling",
     description: "Debt, equity, cash and covenants in one model that updates as your ledgers do.",
     visual: {
       title: "CAPITAL MODEL",

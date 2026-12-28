@@ -4,11 +4,11 @@ import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { ARTICLES } from "./articles";
 
-// each row is the start of an article's title, and links to that article
+// each row finds an article by the start of its title, then shows the full title and links to it
 const rows = (...titles) =>
   titles.map((title) => {
     const article = ARTICLES.find((a) => a.title.toLowerCase().includes(title.toLowerCase()));
-    return { title, link: article?.link ?? "/insights" };
+    return { title: article?.title ?? title, link: article?.link ?? "/insights" };
   });
 
 const PATHS = [

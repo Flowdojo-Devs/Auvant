@@ -20,8 +20,8 @@ export default function AboutHeroSection({
   eyebrow = "About Us",
   heading = "Built by CFOs who wanted better advice.",
   text = "We spent our careers on your side of the boardroom table. Auvant pairs senior finance counsel with a live view of capital, risk and structure, so leaders decide on evidence, not instinct.",
-  primaryButton = { text: "Meet The Partner", link: "#" },
-  secondaryButton = { text: "Explore The Platform", link: "#" },
+  primaryButton = { text: "Meet The Partners", link: "#partners" },
+  secondaryButton = { text: "Explore The Platform", link: "/platform" },
   photos = PHOTOS,
 }) {
   return (

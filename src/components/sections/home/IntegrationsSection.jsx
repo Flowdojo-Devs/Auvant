@@ -42,7 +42,7 @@ export default function IntegrationsSection({
   eyebrow = "Integrations",
   heading = "Plugs into the finance stack you already run.",
   text = "Connect your ERP, treasury, banks and warehouse once. Auvant keeps the model current from then on.",
-  button = { text: "See All Integrations", link: "#" },
+  button = { text: "See All Integrations", link: "/platform" },
 }) {
   const stage = useRef(null);
   const [seen, setSeen] = useState(false);

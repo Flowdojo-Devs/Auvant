@@ -23,7 +23,7 @@ const MENU = [
 
 const MIX = [
   ["Capital Structure", "$12.1M", "52%"],
-  ["M&A And Valuation", "$8.6M", "52%"],
+  ["M&A and Valuation", "$8.6M", "52%"],
   ["Portfolio Strategy", "$6.7M", "50%"],
   ["Restructuring", "$5.7M", "42%"],
 ];

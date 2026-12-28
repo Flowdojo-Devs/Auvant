@@ -7,7 +7,7 @@ const sector = (name, text, tags) => ({
   title: name,
   text,
   tags,
-  link: "#",
+  link: "/contact",
 });
 
 const SECTORS = [

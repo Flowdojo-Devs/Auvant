@@ -17,7 +17,7 @@ const PLANS = [
     price: { yearly: "Free", monthly: "Free" },
     text: "A 45-minute session with a senior partner on one live decision.",
     points: ["Direct access to a senior partner", "A clear recommendation, not a report", "A one-page decision memo"],
-    button: { text: "Book a Briefing", link: "#" },
+    button: { text: "Book a Briefing", link: "/contact" },
   },
   {
     name: "Advisory Retainer",
@@ -26,7 +26,7 @@ const PLANS = [
     period: "/Month",
     text: "Ongoing partner counsel with the full platform and AI analyst.",
     points: ["Dedicated partner and analyst team", "AI analysis reviewed by partners", "Live capital model and scenarios", "Board-ready packs every quarter"],
-    button: { text: "Start a Retainer", link: "#" },
+    button: { text: "Start a Retainer", link: "/contact" },
   },
   {
     name: "Enterprise Program",
@@ -34,7 +34,7 @@ const PLANS = [
     price: { yearly: "Custom", monthly: "Custom" },
     text: "Multi-entity programs for groups and listed companies.",
     points: ["Everything in Retainer", "Oversight across every entity", "Private cloud or on-prem deployment", "Integrated board portal", "Named partner team on call"],
-    button: { text: "Talk to Sales", link: "#" },
+    button: { text: "Talk to Sales", link: "/contact" },
   },
 ];
 
@@ -53,7 +53,7 @@ export default function PricingSection({
   const [billing, setBilling] = useState("yearly");
 
   return (
-    <section className="py-14 md:py-20">
+    <section id="pricing" className="py-14 md:py-20">
       <Container className="flex flex-col items-center gap-10 large:gap-12">
       <div className="flex flex-col items-center gap-6 text-center" fd-parent="">
         <Eyebrow>{eyebrow}</Eyebrow>

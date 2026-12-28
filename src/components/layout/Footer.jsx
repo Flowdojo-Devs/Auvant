@@ -2,19 +2,36 @@ import Container from "@/components/ui/Container";
 import Image from "next/image";
 import Link from "next/link";
 
-// Pages without a design or route yet point to "#".
+// Every footer link goes to a real page or section.
 const columns = [
-  { title: "Product", links: ["Capital modeling", "Scenario planning", "Deal pipeline", "Board materials", "Data room", "Auvant AI"] },
-  { title: "Company", links: ["Customers", "Pricing", "Careers", "Security"] },
-  { title: "Resources", links: ["Docs", "API", "Changelog", "Status", "Insights"] },
+  {
+    title: "Product",
+    links: [
+      { label: "Capital modelling", href: "/products/capital-modelling" },
+      { label: "Scenario planning", href: "/products/scenario-planning" },
+      { label: "Board materials", href: "/products/board-materials" },
+      { label: "Auvant AI", href: "/products/auvant-ai" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About us", href: "/about-us" },
+      { label: "Industries", href: "/industries" },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Platform", href: "/platform" },
+      { label: "Security", href: "/platform#security" },
+      { label: "Insights", href: "/insights" },
+      { label: "Client stories", href: "/#stories" },
+    ],
+  },
 ];
-const routes = {
-  Insights: "/insights",
-  "Capital modeling": "/products/capital-modelling",
-  "Scenario planning": "/products/scenario-planning",
-  "Board materials": "/products/board-materials",
-  "Auvant AI": "/products/auvant-ai",
-};
 
 export default function Footer() {
   return (
@@ -37,9 +54,9 @@ export default function Footer() {
             <div key={column.title} className="space-y-4 small:min-w-30">
               <p className="heading-h6">{column.title}</p>
               <ul className="text-body space-y-2 text-muted">
-                {column.links.map((label) => (
+                {column.links.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href={routes[label] ?? "#"} className="link-underline transition-colors hover:text-foreground">
+                    <Link href={href} className="link-underline transition-colors hover:text-foreground">
                       {label}
                     </Link>
                   </li>

@@ -20,10 +20,10 @@ export default function SegmentationSection() {
       <div className="relative min-h-[26rem] overflow-hidden" fd-parent="" fd-self="" role="img" aria-label="Two entities, Americas and APAC, with their covenant headroom">
         <Globe className="absolute inset-0" />
         <div className={`${s.card} ${s.float} absolute top-[14%] right-[8%] text-primary w-[46%] max-w-[13rem] p-3 small:right-[18%]`}>
-          <p className={s.label}>Entity · Americas</p><p className="my-1 text-[1.75rem] leading-none font-medium tracking-[-0.02em]">1.60x</p><span className="rounded bg-[#ffd9b8] px-1.5 py-0.5 text-[0.5625rem] text-orange">Version B · Watch</span>
+          <p className={s.label}>Entity · Americas</p><p className="my-1 text-[1.75rem] leading-none font-medium tracking-[-0.02em]">1.60x</p><span className="rounded bg-[#ffd9b8] px-1.5 py-0.5 text-[0.5625rem] text-orange">Watch</span>
         </div>
         <div className={`${s.card} ${s.float} absolute bottom-[8%] left-[8%] text-primary w-[46%] max-w-[13rem] p-3 small:left-[34%]`} style={{ animationDelay: "-3s" }}>
-          <p className={s.label}>Entity · APAC</p><p className="my-1 text-[1.75rem] leading-none font-medium tracking-[-0.02em] text-orange">1.30x</p><span className="rounded bg-[#d5e6f5] px-1.5 py-0.5 text-[0.5625rem] text-primary">Version A · Below floor</span>
+          <p className={s.label}>Entity · APAC</p><p className="my-1 text-[1.75rem] leading-none font-medium tracking-[-0.02em] text-orange">1.30x</p><span className="rounded bg-[#d5e6f5] px-1.5 py-0.5 text-[0.5625rem] text-primary">Below floor</span>
         </div>
       </div>
 

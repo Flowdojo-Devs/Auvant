@@ -158,7 +158,7 @@ export function DecideVisual() {
       <div className="overflow-hidden rounded-lg border border-border bg-white shadow-[0_0.25rem_0.5rem_#82828214]" {...rise(0)}>
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5">
           <p className="text-[0.875rem] leading-none font-medium tracking-[-0.02em] text-black">Decision Brief</p>
-          <span className="rounded-md bg-[#d2c4611a] px-1.5 py-0.5 text-[0.75rem] leading-[1.333] text-[#d2c461]">Ready for The Board</span>
+          <span className="rounded-md bg-[#d2c4611a] px-1.5 py-0.5 text-[0.75rem] leading-[1.333] text-[#d2c461]">Ready for the Board</span>
         </div>
         <div className="flex flex-col gap-4 py-4">
           <div className="flex flex-col gap-0.5 px-4" {...rise(1)}>

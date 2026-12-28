@@ -43,7 +43,7 @@ const POSTS = [
     slug: "how-we-review-every-ai-answer-before-the-board-sees-it",
     category: "AI Finance",
     title: "How we review every AI answer before the board sees it",
-    excerpt: "Inside the partner review step behind Auvant Intelligence.",
+    excerpt: "Inside the partner review step behind Auvant AI.",
     author: "james",
     minutes: 3,
     date: "Oct 29, 2026",

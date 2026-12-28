@@ -2,17 +2,13 @@ import Container from "@/components/ui/Container";
 import Accordion from "@/components/ui/Accordion";
 import Eyebrow from "@/components/ui/Eyebrow";
 
-// The design only has one answer; every question uses it until the others are written.
-const ANSWER =
-  "CFOs and leadership teams at large enterprises, multinationals and listed companies, usually with multi-entity capital structures and active lenders.";
-
 const ITEMS = [
-  "Who does Auvant work with?",
-  "How is Auvant Intelligence different from a chatbot?",
-  "How long does an engagement take?",
-  "Which finance systems do you connect to?",
-  "How do you keep board data confidential?",
-].map((question) => ({ question, answer: ANSWER }));
+  ["Who does Auvant work with?", "CFOs and leadership teams at large enterprises, multinationals and listed companies, usually with multi-entity capital structures and active lenders."],
+  ["How is Auvant AI different from a chatbot?", "A chatbot answers from general knowledge. Auvant AI answers from your own live capital model, shows the source and refresh time behind every figure, and a senior partner reviews anything that goes to your board."],
+  ["How long does an engagement take?", "A briefing is a single 45-minute session. A retainer usually has a first live position within a few weeks and then runs quarter by quarter alongside your board calendar."],
+  ["Which finance systems do you connect to?", "Your ERP, treasury system, banks, data warehouse and planning spreadsheets. Every connection is read-only, so your systems stay the source of record."],
+  ["How do you keep board data confidential?", "Access is permissioned by entity, mandate and role, every document view is logged, and your data is never used to train shared models."],
+].map(([question, answer]) => ({ question, answer }));
 
 /** FAQ section for any page: <FaqsSection heading text items={[{ question, answer }]} /> */
 export default function FaqsSection({

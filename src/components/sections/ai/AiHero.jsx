@@ -22,7 +22,7 @@ export default function AiHero() {
           <p className={g.text}>Auvant AI answers in plain English from your live capital model, shows where every figure came from, and has a senior partner review what reaches the board.</p>
           <div className={g.buttons}>
             <Button text="Book a Demo" link="/contact" variant="secondary" caret />
-            <Button text="Explore the Platform" link="/platform" variant="secondary" className={g.lime} />
+            <Button text="Explore The Platform" link="/platform" variant="secondary" className={g.lime} />
           </div>
         </div>
       </Container>

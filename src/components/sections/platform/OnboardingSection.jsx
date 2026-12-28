@@ -7,7 +7,7 @@ import s from "./Onboarding.module.css";
 const STEPS = [
   { id: "connect", tag: "Connect", tone: "bg-health-bg text-green", title: "Connect your systems.", text: "Read-only links to your ERP, treasury and bank feeds. Nothing to export, nothing to email." },
   { id: "model", tag: "Model", tone: "bg-[#8a4dff1a] text-[#8a4dff]", title: "Rebuild the model, line by line.", text: "We rebuild your capital structure as one live model and reconcile it line by line with your finance team." },
-  { id: "test", tag: "Test", tone: "bg-[#3d6ff41a] text-[#3d6ff4]", title: "Stress-test every case.", text: "Run scenarios on your real numbers. Auvant Intelligence stress-tests each one before you rely on it." },
+  { id: "test", tag: "Test", tone: "bg-[#3d6ff41a] text-[#3d6ff4]", title: "Stress-test every case.", text: "Run scenarios on your real numbers. Auvant AI stress-tests each one before you rely on it." },
   { id: "decide", tag: "Decide", tone: "bg-[#f973161a] text-orange", title: "Take a signed decision to the board.", text: "A partner-signed recommendation goes to your board, then gets tracked against plan as new data arrives." },
 ];
 

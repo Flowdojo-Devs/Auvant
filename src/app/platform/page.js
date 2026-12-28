@@ -8,17 +8,13 @@ import ClosingSection from "@/components/sections/shared/ClosingSection";
 import FaqsSection from "@/components/sections/shared/FaqsSection";
 import StatsSection from "@/components/sections/shared/StatsSection";
 
-// The design only has one answer; every question uses it until the others are written.
-const FAQ_ANSWER =
-  "No. Auvant connects read-only to the ERP, treasury, banking and planning tools you already use. Your systems stay the source of record; the platform builds the live model on top of them.";
-
 const FAQS = [
-  "Do we need to replace our ERP or planning tools?",
-  "How long does setup take?",
-  "Which systems can you connect to?",
-  "Can our finance team use it without a partner?",
-  "How does Auvant Intelligence avoid making things up?",
-].map((question) => ({ question, answer: FAQ_ANSWER }));
+  ["Do we need to replace our ERP or planning tools?", "No. Auvant connects read-only to the ERP, treasury, banking and planning tools you already use. Your systems stay the source of record; the platform builds the live model on top of them."],
+  ["How long does setup take?", "Most teams have a first live position within a few weeks, depending on how many entities, facilities and systems are involved. Your partner agrees the plan with you in the first week."],
+  ["Which systems can you connect to?", "The major ERP and treasury systems, bank feeds, data warehouses and planning spreadsheets. If you use something less common, we can usually connect it from a file export."],
+  ["Can our finance team use it without a partner?", "Yes. Your team can build scenarios, ask Auvant AI questions and draft board packs on their own. The partner review is there for the decisions that go to your board, and you choose when to use it."],
+  ["How does Auvant AI avoid making things up?", "It answers only from your live model, shows the source and refresh time behind every figure, and flags anything it cannot support. A named partner reviews what reaches your board."],
+].map(([question, answer]) => ({ question, answer }));
 
 export const metadata = {
   title: "Platform - Auvant",
@@ -38,7 +34,7 @@ export default function PlatformPage() {
         <SecuritySection />
         <FaqsSection
           heading="Before you connect a single system"
-          text="How setup works, what we connect to and how Auvant Intelligence stays accurate. If your question isn’t here, a partner will answer it on a short call."
+          text="How setup works, what we connect to and how Auvant AI stays accurate. If your question isn’t here, a partner will answer it on a short call."
           items={FAQS}
         />
         <ClosingSection

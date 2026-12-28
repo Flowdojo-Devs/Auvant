@@ -18,7 +18,7 @@ const POINTS = [
 ];
 
 export default function AskAuvantSection({
-  eyebrow = "Auvant Intelligence",
+  eyebrow = "Auvant AI",
   heading = "Ask your capital a question. Get an answer you can cite.",
   text = "An AI analyst that works inside your live model. Every answer shows the version, document and page it came from, and nothing reaches your board until a partner has reviewed it.",
   points = POINTS,

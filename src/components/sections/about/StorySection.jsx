@@ -8,7 +8,7 @@ import s from "./Story.module.css";
 const CARDS = [
   { icon: "/images/about/gear.svg", title: "Founded by operators", text: "Former CFOs and a strategy partner set out to make board advice traceable." },
   { icon: "/images/about/chart.svg", title: "One live capital model", text: "Clients and partners stopped trading decks and started working in one model." },
-  { icon: "/images/about/sparkle.svg", title: "Auvant Intelligence", text: "An AI analyst that cites its sources, with a partner signing off every answer." },
+  { icon: "/images/about/sparkle.svg", title: "Auvant AI", text: "An AI analyst that cites its sources, with a partner signing off every answer." },
 ];
 
 export default function StorySection({

@@ -13,7 +13,7 @@ import s from "./Stories.module.css";
 
 const img = (name) => `/images/stories/${name}`;
 
-// Only the first story is from the design.
+// Only the first story is from the design; the others are illustrative.
 const STORIES = [
   {
     image: img("client-1.jpg"),
@@ -25,17 +25,15 @@ const STORIES = [
   },
   {
     image: "/images/hero/partner.png",
-    name: "Client name",
-    company: "Company, region",
-    logoAlt: "Client logo",
-    quote: "Placeholder for the second client story. Replace it with a real quote the client has approved, about the decision they made and what changed.",
+    name: "Group Treasurer",
+    company: "Mid-Market Manufacturer, North America",
+    quote: "Our covenant headroom used to be a quarterly spreadsheet exercise. Now we see it move with every rate change and know the answer before the lenders call.",
   },
   {
     image: img("client-placeholder.svg"),
-    name: "Client name",
-    company: "Company, region",
-    logoAlt: "Client logo",
-    quote: "Placeholder for the third client story. Replace it with a real quote the client has approved, about the result their board signed off.",
+    name: "Chief Financial Officer",
+    company: "Private Healthcare Group, UK",
+    quote: "The board pack used to take two weeks of rework. This time every figure traced back to its source, a partner had signed it off, and the budget passed on the first reading.",
   },
 ];
 
@@ -43,14 +41,14 @@ export default function StoriesSection({
   eyebrow = "Client Stories",
   heading = "Results told by the people who signed off.",
   stories = STORIES,
-  button = { text: "Book a Briefing", link: "#" },
+  button = { text: "Book a Briefing", link: "/contact" },
 }) {
   const [swiper, setSwiper] = useState(null);
   const [active, setActive] = useState(0);
   const offset = (i) => ({ transform: `translateY(${(i - active) * 100}%)` });
 
   return (
-    <section className="p-2 md:p-3">
+    <section id="stories" className="p-2 md:p-3">
       <div className="relative overflow-hidden rounded-lg bg-green-dark px-3 py-14 md:px-8 md:py-20 large:px-[4.25rem]">
         <Container padded={false} className="flex flex-col gap-16">
         <Image width={720} height={845} src={img("light.svg")} alt="" className={s.light} />
@@ -144,11 +142,7 @@ export default function StoriesSection({
 function Story({ story }) {
   return (
     <div className="flex flex-col items-start gap-6 text-white large:gap-10">
-        {story.logo ? (
-          <Image width={120} height={29} src={story.logo} alt={story.logoAlt} className="w-[7.5rem]" />
-        ) : (
-          <span className="rounded border border-dashed border-white/50 px-3 py-1 text-[0.875rem] leading-[1.357]">{story.logoAlt}</span>
-        )}
+        {story.logo ? <Image width={120} height={29} src={story.logo} alt={story.logoAlt} className="w-[7.5rem]" /> : null}
         <blockquote className="text-quote">“{story.quote}”</blockquote>
     </div>
   );

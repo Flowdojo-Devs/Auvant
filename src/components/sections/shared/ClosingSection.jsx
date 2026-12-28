@@ -12,9 +12,9 @@ const LINES = ["left-2 top-7 large:left-[3.4%]", "left-[32.5%] bottom-4", "left-
 
 /** Closing call to action for any page: <ClosingSection heading text button /> */
 export default function ClosingSection({
-  heading = "Your next capital call, made with confidence.",
+  heading = "Your next capital decision, made with confidence.",
   text = "Book a 45-minute briefing with a senior partner and leave with a clear view of your next move.",
-  button = { text: "Book a Consultation", link: "/contact" },
+  button = { text: "Book a Briefing", link: "/contact" },
 }) {
   const art = useRef(null);
   const [seen, setSeen] = useState(false);
@@ -65,7 +65,7 @@ export default function ClosingSection({
               <p className={s.briefTitle}>Capital Allocation Review</p>
               <span className={s.ready}>
                 <Image width={13} height={13} src="/images/cta/check.svg" alt="" />
-                Ready for The Board
+                Ready for the Board
               </span>
             </div>
           </div>

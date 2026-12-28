@@ -4,7 +4,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import LogoMarquee from "../shared/LogoMarquee";
 import s from "./scenario.module.css";
 
-const ROWS = [["Base case", "3.1%", null, "$4.20"], ["Rates +100 bps", "3.6%", "+16%", "$3.94"], ["Refinance 2027 notes", "3.4%", "+10%", "$5.12"]];
+const ROWS = [["Base case", "1.80x", null, "6.2%"], ["Rates +100 bps", "1.45x", null, "7.2%"], ["Refinance 2027 notes", "2.05x", "+14%", "5.8%"]];
 
 export default function ScenarioHeroSection({
   eyebrow = "Scenario planning",
@@ -36,7 +36,7 @@ export default function ScenarioHeroSection({
             </div>
             <div className={`${s.card} relative w-full max-w-[24rem] small:absolute small:right-[6%] small:bottom-[12%] small:w-[62%] p-4`} aria-hidden="true">
               <p className="mb-3 flex items-center justify-between"><span className={s.label}>Capital plan test</span><span className="flex items-center gap-1 text-[0.625rem] uppercase text-health-text"><i className="inline-block h-1.5 w-1.5 rounded-full bg-green" />Live</span></p>
-              <p className={`${s.label} grid grid-cols-[1.5fr_1fr_1fr] gap-2 pb-2`}><span>Scenario</span><span>Headroom</span><span>Cost</span></p>
+              <p className={`${s.label} grid grid-cols-[1.5fr_1fr_1fr] gap-2 pb-2`}><span>Scenario</span><span>Headroom</span><span>Cost of debt</span></p>
               {ROWS.map(([name, rate, delta, cost], i) => (
                 <p key={name} className={`grid grid-cols-[1.5fr_1fr_1fr] items-center gap-2 rounded-md px-1 py-2 text-caption ${i === 2 ? "border border-border bg-white shadow-sm" : ""}`}>
                   <span className="font-medium">{name}</span>
@@ -44,7 +44,7 @@ export default function ScenarioHeroSection({
                   <span>{cost}</span>
                 </p>
               ))}
-              <p className={`${s.label} mt-4 flex justify-between`}><span>Funding allocation</span><span className="text-health-text">Scaling: Refinance</span></p>
+              <p className={`${s.label} mt-4 flex justify-between`}><span>Funding allocation</span><span className="text-health-text">Weighted: Refinance</span></p>
               <div className="mt-2 flex gap-1"><span className="h-1.5 flex-[17] rounded-full bg-neutral-40" /><span className="h-1.5 flex-[17] rounded-full bg-neutral-40" /><span className="h-1.5 flex-[66] rounded-full bg-green" /></div>
             </div>
           </div>
