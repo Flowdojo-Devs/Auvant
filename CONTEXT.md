@@ -89,6 +89,9 @@ The grid lists ten real articles (`sections/insights/articles.js`, text in `bodi
 | FAQs (shared `FaqsSection`) | `131:33854` | Built, waiting for approval |
 | Closing CTA (shared `ClosingSection`) | `131:33894` | Built, waiting for approval |
 
+## Case studies (`/case-studies/[slug]`, no Figma design)
+Four pages (meridian-holdings, energy, healthcare, consumer) from the developer's document `Auvant_Expanded_Case_Studies.docx`; layout follows flowdojo.in/case-studies in our theme. Data in `sections/cases/cases.js`, components in `sections/cases/CaseStudy.jsx` (hero with headline figure, overview row, four numbered sections with a sticky title, client quote in the green panel, more case studies, shared closing CTA). The Industries result cards link here. The Insights article on Meridian stays. Document text is verbatim; client descriptors, timelines, quotes and the photos of Energy, Healthcare and Consumer are illustrative (the photos are reused from Industries and Insights). Status: built, waiting for approval.
+
 ## Contact page (`/contact`, no Figma design)
 | Section | Status |
 | --- | --- |
