@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
@@ -55,6 +56,9 @@ function Block({ title, children }) {
 }
 
 export default function StyleGuidePage() {
+  // Internal reference: only available while developing, a 404 on the live site.
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <>
       <Navbar />

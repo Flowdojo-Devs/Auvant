@@ -13,7 +13,7 @@ Marketing site for Auvant (AI-powered capital advisory for enterprise finance), 
 
 ## Status
 - Phase 0 (setup): done.
-- Phase 1 (style guide, fonts, navbar, footer): built, feedback applied. Live at `/style-guide`.
+- Phase 1 (style guide, fonts, navbar, footer): built, feedback applied. Local only: `/style-guide` is a 404 in production builds.
 - Phase 2 (Home page): next, section by section.
 - Phase 3 (Sanity): dropped, Sanity removed from the project. Phase 4 (launch): not started.
 - Repository: `nikhil257/Auvant` (public). Work goes to `dev/nikhil257`, authored by the developer only (no AI attribution). Ask before every push.

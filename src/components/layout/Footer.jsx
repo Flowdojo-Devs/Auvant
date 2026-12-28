@@ -2,7 +2,7 @@ import Container from "@/components/ui/Container";
 import Image from "next/image";
 import Link from "next/link";
 
-// Every footer link goes to a real page or section.
+// Every footer link goes to a real page.
 const columns = [
   {
     title: "Product",
@@ -18,7 +18,6 @@ const columns = [
     links: [
       { label: "About us", href: "/about-us" },
       { label: "Industries", href: "/industries" },
-      { label: "Pricing", href: "/#pricing" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -26,9 +25,7 @@ const columns = [
     title: "Resources",
     links: [
       { label: "Platform", href: "/platform" },
-      { label: "Security", href: "/platform#security" },
       { label: "Insights", href: "/insights" },
-      { label: "Client stories", href: "/#stories" },
     ],
   },
 ];
@@ -67,8 +64,8 @@ export default function Footer() {
         </div>
       </Container>
 
-      {/* Figma wordmark; only its top half shows, as on the About page design (111 of 223) */}
-      <div className="mt-[2.3125rem] aspect-[1417/111] overflow-hidden" aria-hidden="true">
+      {/* Figma wordmark, cropped at the bottom; 150 of 223 shows so the letters read as AUVANT (the design showed 111) */}
+      <div className="mt-[2.3125rem] aspect-[1417/150] overflow-hidden" aria-hidden="true">
         <Image src="/images/auvant-wordmark.svg" alt="" width={1417} height={223} className="w-full" />
       </div>
     </footer>
