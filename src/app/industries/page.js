@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import IndustriesHeroSection from "@/components/sections/industries/IndustriesHeroSection";
+import SpotlightSection from "@/components/sections/industries/SpotlightSection";
 import ResultsSection from "@/components/sections/industries/ResultsSection";
 import SectorsSection from "@/components/sections/industries/SectorsSection";
 import ClosingSection from "@/components/sections/shared/ClosingSection";
@@ -46,6 +47,7 @@ export default function IndustriesPage() {
         <IndustriesHeroSection />
         <StatsSection stats={STATS} />
         <SectorsSection />
+        <SpotlightSection />
         <LogoMarquee />
         <FeatureCardsSection
           eyebrow="How We Work"
