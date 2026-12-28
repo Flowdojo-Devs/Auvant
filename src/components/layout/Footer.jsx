@@ -43,7 +43,18 @@ export default function Footer() {
               AI-powered capital advisory for finance teams who need decisions they can defend.
             </p>
           </div>
-          <p className="text-body font-medium">© Auvant {new Date().getFullYear()} - All Rights Reserved</p>
+          <div className="space-y-3">
+            <p className="text-body font-medium">© Auvant {new Date().getFullYear()} - All Rights Reserved</p>
+            <a
+              href="https://www.flowdojo.in"
+              target="_blank"
+              rel="noopener"
+              className="group flex w-fit items-center gap-2 text-body text-muted transition-colors hover:text-foreground focus-visible:text-foreground"
+            >
+              Website by
+              <Image src="/images/flowdojo-logo.svg" alt="Flowdojo" width={255} height={34} className="w-full max-w-[6.5rem] translate-y-[0.125rem] brightness-0 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
+            </a>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-10 small:flex small:gap-20">
