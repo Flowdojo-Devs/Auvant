@@ -29,7 +29,7 @@ const FAQS = [
 
 const TRUST = [
   { icon: "/images/about/check-circle.svg", title: "Approval before release", text: "Every version needs a named approver on your team before directors see it." },
-  { icon: "/images/about/check-square.svg", title: "A partner alongside you", text: "A senior partner reads each pack and challenges the story before it goes out." },
+  { icon: "/images/about/handshake.svg", title: "A partner alongside you", text: "A senior partner reads each pack and challenges the story before it goes out." },
   { icon: "/images/about/database.svg", title: "A full audit trail", text: "Each figure, edit and approval is logged, so the committee can follow it." },
   { icon: "/images/about/lock.svg", title: "Security documentation", text: "Review our security information and request the details your team needs." },
 ];

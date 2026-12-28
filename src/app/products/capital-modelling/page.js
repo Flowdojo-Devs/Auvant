@@ -27,7 +27,7 @@ const FAQS = [
 
 const TRUST = [
   { icon: "/images/about/check-circle.svg", title: "Partner-reviewed", text: "A senior partner signs off every recommendation that reaches your board." },
-  { icon: "/images/about/check-square.svg", title: "Reconciled to your records", text: "Every total ties back to your ledger, treasury and bank balances." },
+  { icon: "/images/about/handshake.svg", title: "Reconciled to your records", text: "Every total ties back to your ledger, treasury and bank balances." },
   { icon: "/images/about/database.svg", title: "Permissioned access", text: "Access is set by entity and role, and every change is logged." },
   { icon: "/images/about/lock.svg", title: "Confidential by design", text: "Your data never trains shared models. Request our security documentation." },
 ];

@@ -609,13 +609,12 @@ html.fluid-page.has-fluid .section-tint {
     padding-block: 1rem;
     border-bottom: 0.0625rem solid var(--color-border);
     opacity: 0.64;
-    transition: opacity 0.3s, padding 0.3s;
+    transition: opacity 0.3s;
   }
   [data-tab]:hover {
     opacity: 1;
   }
   [data-tab][data-open] {
-    padding-inline: 1rem;
     opacity: 1;
   }
   [data-tab-body] {

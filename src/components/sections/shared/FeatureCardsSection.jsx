@@ -3,7 +3,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import FeatureCard from "@/components/ui/FeatureCard";
 
 const CARDS = [
-  { icon: "/images/about/check-square.svg", title: "Evidence over opinion", text: "Every recommendation traces back to the figures and models behind it." },
+  { icon: "/images/about/handshake.svg", title: "Evidence over opinion", text: "Every recommendation traces back to the figures and models behind it." },
   { icon: "/images/about/database.svg", title: "One version of the numbers", text: "Clients and partners work in the same live model, so nothing is lost in translation." },
   { icon: "/images/about/check-circle.svg", title: "A partner on the hook", text: "A named partner signs off everything that reaches your board." },
   { icon: "/images/about/lock.svg", title: "Confidential by design", text: "Access is permissioned, and your data never trains shared models." },

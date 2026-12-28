@@ -6,7 +6,7 @@ import s from "./scenario.module.css";
 
 const ITEMS = [
   { icon: "/images/about/check-circle.svg", title: "Approval before it goes forward", text: "Your team reviews every recommendation before it reaches the board." },
-  { icon: "/images/about/check-square.svg", title: "A partner alongside you", text: "Work with senior advisers who help refine each scenario and read what comes next." },
+  { icon: "/images/about/handshake.svg", title: "A partner alongside you", text: "Work with senior advisers who help refine each scenario and read what comes next." },
   { icon: "/images/about/database.svg", title: "Your context, built in", text: "Give the model the guidance it needs to reflect your policies and covenants." },
   { icon: "/images/about/lock.svg", title: "Security documentation", text: "Review our security information and request the details your team needs." },
 ];
