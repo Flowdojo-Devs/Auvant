@@ -12,31 +12,22 @@ import s from "./Integrations.module.css";
 const ARCS = [219, 403.5, 537, 639.5];
 
 /*
-  Each item sits on an arc (0 = inner) at an angle in degrees. `small` is the angle
-  on phones, where the arcs are tall ellipses and items need more room.
   Items with a label are categories; the rest are product logos.
-  `at` is the exact centre on the design drawing, used from tablets up.
+  `at` is the exact centre on the design drawing, used from 62rem up; below that the
+  items are stacked in a centred, wrapping list.
 */
 const ITEMS = [
-  { icon: "banking", label: "Banking", arc: 3, at: [720, 282.5], small: 90, large: true },
-  { icon: "notion", name: "Notion", arc: 3, at: [394.5, 375.5], small: 125 },
-  { icon: "stripe", name: "Stripe", arc: 2, at: [890.5, 416.5], small: 100 },
-  { icon: "dashboards", label: "BI dashboards", arc: 2, at: [295.5, 611], small: 122 },
-  { icon: "warehouse", label: "Data warehouse", arc: 2, at: [1129.5, 611], small: 45 },
-  { icon: "spreadsheets", label: "Spreadsheets", arc: 0, at: [720, 708], small: 90 },
-  { icon: "gmail", name: "Gmail", arc: 1, at: [373.5, 714.5], small: 153 },
-  { icon: "treasury", label: "Treasury", arc: 1, at: [1051.5, 747], small: 50 },
-  { icon: "slack", name: "Slack", arc: 3, at: [1314.5, 696.5], small: 58 },
-  { icon: "claude", name: "Claude", arc: 3, at: [95.5, 824.5], small: 152 },
+  { icon: "banking", label: "Banking", at: [720, 282.5], large: true },
+  { icon: "notion", name: "Notion", at: [394.5, 375.5] },
+  { icon: "stripe", name: "Stripe", at: [890.5, 416.5] },
+  { icon: "dashboards", label: "BI dashboards", at: [295.5, 611] },
+  { icon: "warehouse", label: "Data warehouse", at: [1129.5, 611] },
+  { icon: "spreadsheets", label: "Spreadsheets", at: [720, 708] },
+  { icon: "gmail", name: "Gmail", at: [373.5, 714.5] },
+  { icon: "treasury", label: "Treasury", at: [1051.5, 747] },
+  { icon: "slack", name: "Slack", at: [1314.5, 696.5] },
+  { icon: "claude", name: "Claude", at: [95.5, 824.5] },
 ];
-
-// position on the arc as percentages of the drawing
-const point = (arc, angle) => {
-  const radians = (angle * Math.PI) / 180;
-  return [50 + (ARCS[arc] / 1280) * 100 * Math.cos(radians), 100 - (ARCS[arc] / 640) * 100 * Math.sin(radians)].map(
-    (value) => `${value.toFixed(2)}%`,
-  );
-};
 
 export default function IntegrationsSection({
   eyebrow = "Integrations",
@@ -85,17 +76,16 @@ export default function IntegrationsSection({
             ))}
           </svg>
 
-          <ul aria-label="Integrations">
+          <ul aria-label="Integrations" className={s.list}>
             {ITEMS.map((item, i) => {
               // the drawing is 1280 x 640 and starts at 80, 288 in the design
               const x = `${(((item.at[0] - 80) / 1280) * 100).toFixed(2)}%`;
               const y = `${(((item.at[1] - 288) / 640) * 100).toFixed(2)}%`;
-              const [mx, my] = point(item.arc, item.small);
               return (
                 <li
                   key={item.icon}
                   className={`${s.item} ${item.label ? s.chip : s.logo} ${item.large ? s.chipLarge : ""}`}
-                  style={{ "--x": x, "--y": y, "--mx": mx, "--my": my, "--i": i }}
+                  style={{ "--x": x, "--y": y, "--i": i }}
                 >
                   <span className={s.icon}>
                     <Image width={24} height={24} src={`/images/integrations/${item.icon}.svg`} alt={item.name ?? ""} />
