@@ -2,15 +2,21 @@ import "./globals.css";
 
 import SiteShell from "@/components/layout/SiteShell";
 
-import { SanityLive } from "@/sanity/lib/live";
-
-import { draftMode } from "next/headers";
-import { VisualEditing } from "next-sanity/visual-editing";
 import localFont from "next/font/local";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://auvant-fd.vercel.app";
+
 export const metadata = {
-  title: "Auvant",
-  description: "AI-powered capital advisory for enterprise finance.",
+  metadataBase: new URL(siteUrl),
+  title: "Auvant - AI-powered capital advisory for enterprise finance",
+  description:
+    "Auvant pairs senior finance partners with one live capital model, so CFOs can test scenarios, answer the board and decide with confidence.",
+  openGraph: {
+    siteName: "Auvant",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: { card: "summary" },
 };
 
 
@@ -34,17 +40,13 @@ const hedvig = localFont({
   variable: "--font-hedvig",
 });
 
-export default async function RootLayout({ children }) {
-  const { isEnabled: isDraftMode } = await draftMode();
-
+export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${hedvig.variable}`}>
       <body>
         <SiteShell>
           {children}
         </SiteShell>
-        <SanityLive includeDrafts={isDraftMode} />
-        {isDraftMode ? <VisualEditing /> : null}
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 // The article list, from "Auvant Insights" (Word document). Full text is in bodies.js.
-// Static until the articles come from Sanity.
+// Static article content.
 export const CATEGORIES = ["Capital Structure", "M&A", "Restructuring", "AI Finance"];
 
 const AUTHORS = {

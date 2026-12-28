@@ -2,31 +2,18 @@ import Navbar from "@/components/layout/Navbar";
 import ContactHeroSection from "@/components/sections/contact/ContactHeroSection";
 import StoriesSection from "@/components/sections/home/StoriesSection";
 import FaqsSection from "@/components/sections/shared/FaqsSection";
-import { getContactPage } from "@/sanity/queries";
 
-export async function generateMetadata() {
-  const contactPage = await getContactPage();
+export const metadata = {
+  title: "Contact - Auvant",
+  description: "Talk to a senior Auvant partner. Tell us about your next capital decision and we will reply with how we would approach it.",
+};
 
-  return {
-    title: contactPage?.seo?.title || "Contact - Auvant",
-    description:
-      contactPage?.seo?.description ||
-      "Get in touch with Auvant.",
-  };
-}
-
-export default async function ContactPage() {
-  const contactPage = (await getContactPage()) || {};
+export default function ContactPage() {
   return (
     <>
       <Navbar />
       <main>
-        <ContactHeroSection
-          eyebrow={contactPage?.eyebrow || undefined}
-          heading={contactPage?.title || undefined}
-          text={contactPage?.subtitle || undefined}
-          email={contactPage?.email || undefined}
-        />
+        <ContactHeroSection />
         <StoriesSection />
         <FaqsSection />
       </main>

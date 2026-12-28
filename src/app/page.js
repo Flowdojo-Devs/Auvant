@@ -11,7 +11,7 @@ import ProcessSection from "@/components/sections/home/ProcessSection";
 import TimelineSection from "@/components/sections/home/TimelineSection";
 import WorkspaceSection from "@/components/sections/home/WorkspaceSection";
 
-// Static content while the page is built section by section; Sanity comes in Phase 3.
+// Static content, section by section.
 export default function HomePage() {
   return (
     <>

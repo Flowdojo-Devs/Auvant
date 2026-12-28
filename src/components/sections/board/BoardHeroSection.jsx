@@ -2,7 +2,7 @@ import GradientHero from "../shared/GradientHero";
 import BoardMockup from "./BoardMockup";
 import s from "../products/CapitalHero.module.css";
 
-// Props mirror the future Sanity fields. Floaters reuse the Capital Modelling hero's placement and type styles.
+// Floaters reuse the Capital Modelling hero's placement and type styles.
 export default function BoardHeroSection({
   badge = { label: "New", text: "Board Materials" },
   heading = "Board packs your directors can read, trust and act on.",

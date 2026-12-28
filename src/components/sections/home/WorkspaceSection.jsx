@@ -5,7 +5,6 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import WorkspaceVisual from "./WorkspaceVisual";
 import Tabs from "@/components/ui/Tabs";
 
-// Props mirror the future Sanity fields.
 // Figma only designs tab 01: the copy and visuals for 02-04 are placeholders.
 const TABS = [
   {

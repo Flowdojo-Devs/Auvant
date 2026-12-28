@@ -6,7 +6,6 @@ import s from "./scenario.module.css";
 
 const ROWS = [["Base case", "3.1%", null, "$4.20"], ["Rates +100 bps", "3.6%", "+16%", "$3.94"], ["Refinance 2027 notes", "3.4%", "+10%", "$5.12"]];
 
-// Props mirror the future Sanity fields.
 export default function ScenarioHeroSection({
   eyebrow = "Scenario planning",
   first = "Plan the scenarios.",

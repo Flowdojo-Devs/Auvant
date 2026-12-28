@@ -3,7 +3,7 @@
 Last updated: 2026-12-17.
 
 ## What it is
-Marketing site for Auvant (AI-powered capital advisory for enterprise finance), built from the Flowdojo Next.js + Sanity starter. Process: `INSTRUCTIONS.md`.
+Marketing site for Auvant (AI-powered capital advisory for enterprise finance), built from the Flowdojo Next.js starter. Sanity was removed on 2026-12-28: content is static in the components and there is no CMS, Studio or `/blog` (Insights is the blog). Process: `INSTRUCTIONS.md`.
 
 ## Design source
 - Figma: https://www.figma.com/design/lBOCiw2z97W0dCFwN3FlbH/Nikhil-s-Internal?node-id=131-25444&m=dev
@@ -15,7 +15,7 @@ Marketing site for Auvant (AI-powered capital advisory for enterprise finance), 
 - Phase 0 (setup): done.
 - Phase 1 (style guide, fonts, navbar, footer): built, feedback applied. Live at `/style-guide`.
 - Phase 2 (Home page): next, section by section.
-- Phase 3 (Sanity) and Phase 4 (launch): not started.
+- Phase 3 (Sanity): dropped, Sanity removed from the project. Phase 4 (launch): not started.
 - Repository: `nikhil257/Auvant` (public). Work goes to `dev/nikhil257`, authored by the developer only (no AI attribution). Ask before every push.
 
 ## Home sections
@@ -37,7 +37,7 @@ Marketing site for Auvant (AI-powered capital advisory for enterprise finance), 
 
 Fidelity check at 1440px done 2026-12-16 (report: `.design/home/fidelity-report.md`, local only). Colours are theme tokens, images use `next/image`, sections use `<Container>` and are registered in `page-sections.tsx`.
 
-`src/app/page.js` renders the finished sections from `src/components/sections/home/` (static content until Phase 3).
+`src/app/page.js` renders the finished sections from `src/components/sections/home/` (static content).
 
 ## About page (`/about-us`, Figma `131:28318`)
 | Section | Figma node | Status |
@@ -73,8 +73,8 @@ Components are in `src/components/sections/about/`. The starter's `/about` page 
 | Reading paths | `131:32465` | Done |
 | Closing CTA (shared `ClosingSection`) | `131:32525` | Done |
 
-Nav and footer "Insights" links point here. The starter's `/blog` routes are left in place.
-The grid lists ten real articles (`sections/insights/articles.js`, text in `bodies.js`, generated from the developer's Word document; static until Sanity). Article pages are at `/insights/[slug]`: hero, body with a table of contents built from the h2s and share buttons, More Insights, closing CTA (`closing.js`), footer. No Figma design; layout follows the developer's reference in our own styles. The article body enters as one block (`fd-parent fd-self`); its h2s have no heading reveal (developer's choice). Article 10 has no date yet and borrows the hero photo.
+Nav and footer "Insights" links point here. The starter's `/blog` routes were removed with Sanity.
+The grid lists ten real articles (`sections/insights/articles.js`, text in `bodies.js`, generated from the developer's Word document). Article pages are at `/insights/[slug]`: hero, body with a table of contents built from the h2s and share buttons, More Insights, closing CTA (`closing.js`), footer. No Figma design; layout follows the developer's reference in our own styles. The article body enters as one block (`fd-parent fd-self`); its h2s have no heading reveal (developer's choice). Article 10 has no date yet and borrows the hero photo.
 
 ## Industries page (`/industries`, Figma `131:33401`)
 | Section | Figma node | Status |
@@ -129,6 +129,7 @@ Four ordinary sections with no fixed or viewport heights (`sections/ai/AiStorySe
 | 3D story (hero, ask, features, dashboard), How it works, quote, trust, related, FAQs, closing CTA | Built, waiting for approval |
 
 ## Decisions
+- Metadata: every page sets its own `title` ("Page - Auvant") and `description`; the root layout sets the home title, `metadataBase` (from `NEXT_PUBLIC_SITE_URL`, falling back to the Vercel URL) and Open Graph basics. Favicon is the supplied `src/app/icon.svg` plus `src/app/apple-icon.png` (rendered from it).
 - Navbar has a Product dropdown (desktop, hover or focus): the three product pages on the left, a small illustration of the hovered page on the right (`layout/ProductPreviews.jsx`). On mobile the three pages are listed under "Product". The footer's Product column links to the same pages.
 - Dark bands end with `Points` (`scenario/bits.jsx`): three icon, title and text points in the same columns on every page. The globe (`scenario/Globe`) draws a drop shadow on the floor under it.
 - Every tab section uses `<Tabs>` (`src/components/ui/Tabs.jsx`); its motion is set by attribute (`data-rise`, `data-tab*`, styled in `globals.css`). Platform tabs 02-06 have placeholder copy and visuals (Figma has titles only).
@@ -143,14 +144,13 @@ Four ordinary sections with no fixed or viewport heights (`sections/ai/AiStorySe
 - Hover, focus, disabled and form error states are our own.
 - Low-contrast design colors are kept as designed (see `STYLE-GUIDE.md`).
 
-- Fluid background (`components/fluid/`, three.js): mounted once in `layout/SiteShell`, so on every page except `/studio`. It affects the background only, never images or content. Settings in `fluidConfig.ts`; `pressureRetention` must stay under 0.5 or the fluid never settles. Page background is #F7F7F7 where it is used.
+- Fluid background (`components/fluid/`, three.js): mounted once in `layout/SiteShell`, so on every page. It affects the background only, never images or content. Settings in `fluidConfig.ts`; `pressureRetention` must stay under 0.5 or the fluid never settles. Page background is #F7F7F7 where it is used.
 
 - No widows: `globals.css` sets `text-wrap: balance` on headings and `pretty` on running text, and `layout/NoWidows` joins the last two words of every text block with a non-breaking space (skips counters and split headings). Hero dashboard and other mock-up labels are included.
 - Scenario Planning "Impact" shows the supplied `refinancing-test.svg` as an inline, animated component (`scenario/RefinancingTest`): cards rise in, lines draw left to right, bars fill, the cycle repeats every 9s.
 
 ## Open questions
 - Card mockups in later sections: export from Figma as images, or build in code?
-- Favicon not supplied.
 - The mobile menu will be redesigned later (developer will say how).
 - Workspace tabs 02-04: Figma has titles only; descriptions and visuals are placeholders.
 - Workspace tabs: below 62rem the visual opens inside the open tab; from 62rem up it sits on the right (rendered once, placed by JS).
@@ -163,7 +163,7 @@ Four ordinary sections with no fixed or viewport heights (`sections/ai/AiStorySe
 - Prices roll with `<Odometer value="$150" key={value} />` (`src/components/ui/Odometer.jsx`).
 - Accordions use `<Accordion items={[{ question, answer }]} />` (`src/components/ui/Accordion.jsx`). FAQ answers 2-5 repeat the first.
 - Links without pages point to `#` (Log In, most footer links).
-- Domain, contact form provider, Sanity project ID.
+- Domain, contact form provider.
 
 ## Environment notes
 - Ship Studio normally runs the dev server on port 3559; do not start another if one is listening.

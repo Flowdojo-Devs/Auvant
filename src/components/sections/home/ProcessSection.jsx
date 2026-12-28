@@ -7,7 +7,6 @@ import s from "./Process.module.css";
 
 const img = (name) => `/images/process/${name}`;
 
-// Props mirror the future Sanity fields.
 const STEPS = [
   { icon: "one.svg", title: "Frame the decision", text: "Connect your sources, then set the entities, periods and assumptions the decision depends on." },
   { icon: "two.svg", title: "Test every scenario", text: "Model the upside, base and stress cases, and see which options still clear your covenants." },

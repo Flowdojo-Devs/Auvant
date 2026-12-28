@@ -3,7 +3,11 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import s from "./not-found.module.css";
 
-export const metadata = { title: "Page not found - Auvant" };
+export const metadata = {
+  title: "Page not found - Auvant",
+  description: "This page is not on the books. Head back to the Auvant home page.",
+  robots: { index: false },
+};
 
 export default function NotFound() {
   return (

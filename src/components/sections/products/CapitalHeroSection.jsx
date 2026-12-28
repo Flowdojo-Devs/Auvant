@@ -2,7 +2,6 @@ import GradientHero from "../shared/GradientHero";
 import CapitalMockup from "./CapitalMockup";
 import s from "./CapitalHero.module.css";
 
-// Props mirror the future Sanity fields.
 export default function CapitalHeroSection({
   badge = { label: "New", text: "Capital Modelling" },
   heading = "Every capital decision starts with knowing where you stand.",

@@ -14,7 +14,6 @@ const CAPITAL = {
   notice: { icon: "synced", title: "3 Sources Synced", text: "ERP · Treasury · Banking · 2 min ago" },
 };
 
-// Props mirror the future Sanity fields.
 const FEATURES = [
   {
     variant: "left",

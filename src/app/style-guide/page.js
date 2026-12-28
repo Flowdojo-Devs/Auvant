@@ -4,7 +4,8 @@ import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 
 export const metadata = {
-  title: "Style guide | Auvant",
+  title: "Style guide - Auvant",
+  description: "Auvant design tokens, typography and components.",
   robots: { index: false, follow: false },
 };
 

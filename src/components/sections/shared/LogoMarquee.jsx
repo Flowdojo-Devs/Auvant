@@ -1,7 +1,6 @@
 import Image from "next/image";
 import s from "./LogoMarquee.module.css";
 
-// Props mirror the future Sanity fields.
 const LOGOS = [
   { name: "Rippling", src: "/images/logos/rippling.svg" },
   { name: "SpaceX", src: "/images/logos/spacex.svg" },

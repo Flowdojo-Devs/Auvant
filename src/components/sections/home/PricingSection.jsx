@@ -9,7 +9,7 @@ import Odometer from "@/components/ui/Odometer";
 import s from "./Pricing.module.css";
 
 
-// Props mirror the future Sanity fields. The monthly price is not in the design:
+// The monthly price is not in the design:
 // it is worked back from "Save 20%" on the yearly one.
 const PLANS = [
   {

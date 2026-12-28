@@ -7,18 +7,12 @@ import FeatureCardsSection from "@/components/sections/shared/FeatureCardsSectio
 import StatsSection from "@/components/sections/shared/StatsSection";
 import StorySection from "@/components/sections/about/StorySection";
 import ClosingSection from "@/components/sections/shared/ClosingSection";
-import {getAboutPage} from "@/sanity/queries";
 
-export async function generateMetadata() {
-  const aboutPage = await getAboutPage();
-
-  return {
-    title: aboutPage?.seo?.title || "About Us - Auvant",
-    description:
-      aboutPage?.seo?.description ||
-      "Auvant was built by CFOs who wanted better advice: senior finance counsel with a live view of capital, risk and structure.",
-  };
-}
+export const metadata = {
+  title: "About Us - Auvant",
+  description:
+    "Auvant was built by CFOs who wanted better advice: senior finance counsel with a live view of capital, risk and structure.",
+};
 
 export default function AboutPage() {
   return (

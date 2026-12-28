@@ -11,12 +11,6 @@ import NoWidows from "@/components/layout/NoWidows";
 
 export default function SiteShell({children}) {
   const pathname = usePathname();
-  const isStudio = pathname?.startsWith("/studio");
-
-  if (isStudio) {
-    return <>{children}</>;
-  }
-
   return (
     <>
       {/* outside the animated wrappers: one canvas, kept across page changes */}

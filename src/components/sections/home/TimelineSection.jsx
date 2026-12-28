@@ -9,7 +9,6 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import s from "./Timeline.module.css";
 
 
-// Props mirror the future Sanity fields.
 const STEPS = [
   {
     icon: "/images/timeline/file.svg",

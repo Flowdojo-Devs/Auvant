@@ -13,7 +13,7 @@ import s from "./Stories.module.css";
 
 const img = (name) => `/images/stories/${name}`;
 
-// Props mirror the future Sanity fields. Only the first story is from the design.
+// Only the first story is from the design.
 const STORIES = [
   {
     image: img("client-1.jpg"),

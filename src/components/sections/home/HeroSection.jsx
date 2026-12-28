@@ -2,7 +2,6 @@ import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import HeroDashboard from "./HeroDashboard";
 
-// Props mirror the future Sanity fields.
 export default function HeroSection({
   badge = "New",
   tagline = "AI Capital Advisory for Enterprise Finance",
