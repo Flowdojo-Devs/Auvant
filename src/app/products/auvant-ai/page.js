@@ -23,7 +23,7 @@ const FAQS = [
 
 const TRUST = [
   { icon: "/images/about/check-circle.svg", title: "Sources on every answer", text: "Each figure links to the system it came from and its refresh time." },
-  { icon: "/images/about/check-square.svg", title: "Partner-reviewed", text: "A senior partner checks the answers that reach your board." },
+  { icon: "/images/about/handshake.svg", title: "Partner-reviewed", text: "A senior partner checks the answers that reach your board." },
   { icon: "/images/about/database.svg", title: "Your context, built in", text: "Give the model your policies, covenants and definitions." },
   { icon: "/images/about/lock.svg", title: "Private by design", text: "Your data never trains shared models. Request our security documentation." },
 ];

@@ -5,8 +5,9 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import FeatureCard from "@/components/ui/FeatureCard";
 import AiHero from "./AiHero";
 import PhoneCanvas from "./PhoneCanvas";
+import StaticPhone from "./StaticPhone";
 
-const ICONS = ["sparkle", "database", "check-square", "chart", "gear", "lock"];
+const ICONS = ["sparkle", "database", "handshake", "chart", "gear", "lock"];
 const FEATURES = [
   ["Plain-English answers", "Ask a capital question the way you would ask a colleague."],
   ["Every figure sourced", "See which system a number came from and when it refreshed."],
@@ -25,7 +26,7 @@ const POINTERS = [
 
 const WRAP = "mx-auto w-full max-w-[90rem] px-4 md:px-6 large:px-20";
 /** Where the 3D phone lands in a scene: an empty box with the phone's proportions (the canvas measures it). */
-const Slot = ({ big }) => <div data-slot="" className={`mx-auto aspect-[1/2] w-full max-w-[9.5rem] small:max-w-[12rem] ${big ? "large:max-w-[19rem]" : "large:max-w-[16rem]"}`} />;
+const Slot = ({ big, n }) => <div data-slot="" className={`relative mx-auto aspect-[1/2] w-full max-w-[9.5rem] small:max-w-[12rem] ${big ? "large:max-w-[19rem]" : "large:max-w-[16rem]"}`}><StaticPhone n={n} /></div>;
 
 /**
  * The Auvant AI story: four ordinary sections (no fixed or viewport heights). One 3D phone, drawn on a fixed canvas by
@@ -58,7 +59,7 @@ export default function AiStorySection() {
               </ol>
             </div>
           </div>
-          <div className="large:order-1"><Slot /></div>
+          <div className="large:order-1"><Slot n={1} /></div>
         </div>
       </section>
 
@@ -71,7 +72,7 @@ export default function AiStorySection() {
           </div>
           <div className="grid w-full items-center gap-x-[4.5rem] gap-y-8 large:grid-cols-[minmax(0,1fr)_minmax(0,19rem)_minmax(0,1fr)]">
             <div className="order-2 grid grid-cols-1 gap-3 small:grid-cols-2 large:order-1 large:flex large:flex-col large:justify-center large:gap-3" fd-parent="">{FEATURES.slice(0, 3).map((f, i) => <Feature key={f[0]} item={f} icon={ICONS[i]} side="left" />)}</div>
-            <div className="order-1 large:order-2"><Slot big /></div>
+            <div className="order-1 large:order-2"><Slot big n={2} /></div>
             <div className="order-3 grid grid-cols-1 gap-3 small:grid-cols-2 large:flex large:flex-col large:justify-center large:gap-3" fd-parent="">{FEATURES.slice(3).map((f, i) => <Feature key={f[0]} item={f} icon={ICONS[i + 3]} side="right" />)}</div>
           </div>
         </div>
@@ -84,7 +85,7 @@ export default function AiStorySection() {
             <h2 fd-animate="heading-reveal" className="heading-h2">From one question<br /><span className="text-green">to a live dashboard.</span></h2>
             <p className="max-w-[30rem] text-body text-muted">The same model sits behind every answer, so the dashboard and the AI never disagree.</p>
           </div>
-          <div data-slot="" data-landscape="" className="mx-auto aspect-[2/1] w-full max-w-[58rem]" />
+          <div data-slot="" data-landscape="" className="relative mx-auto aspect-[2/1] w-full max-w-[58rem]"><StaticPhone n={3} /></div>
         </div>
       </section>
     </div>

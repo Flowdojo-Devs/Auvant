@@ -2,6 +2,7 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import g from "../shared/GradientHero.module.css";
 import s from "./AiHero.module.css";
+import StaticPhone from "./StaticPhone";
 
 // [inset share of the rings box, start angle, seconds per turn]
 const RINGS = [["0%", "20deg", "120s"], ["11%", "200deg", "90s"], ["22%", "80deg", "70s"], ["33%", "300deg", "110s"]];
@@ -32,7 +33,7 @@ export default function AiHero() {
             <span key={inset} className={s.ring} style={{ inset, "--a": angle, "--t": secs }}><i className={s.dot} /></span>
           ))}
         </div>
-        <div data-slot="" className={s.slot} />
+        <div data-slot="" className={s.slot}><StaticPhone n={0} priority className="[mask-image:linear-gradient(#000_50%,#0000_97%)]" /></div>
         <div className={`${g.floater} ${s.future}`} style={{ animationDelay: "0s" }} aria-hidden="true">
           <p className={s.serif}>Answers you can sign, <i>today.</i></p>
         </div>

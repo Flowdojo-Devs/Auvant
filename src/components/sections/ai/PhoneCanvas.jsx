@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -116,48 +116,46 @@ function drawDash() {
   return c.cv;
 }
 
-/** The Dynamic Island: a black pill with the front camera, drawn once and kept fixed while the screens scroll under it. */
-function islandTexture() {
+
+/** Apple logo for the back: pale and glossy against the frosted glass, as on the real phone. Transparent square texture. */
+function logoTexture() {
   const cv = document.createElement("canvas");
-  cv.width = 320;
-  cv.height = 96;
+  cv.width = 512;
+  cv.height = 512;
   const c = cv.getContext("2d");
-  c.fillStyle = "#050607"; rr(c, 0, 0, 320, 96, 48); c.fill();
-  c.fillStyle = "#12161c"; c.beginPath(); c.arc(256, 48, 26, 0, 7); c.fill();
-  c.fillStyle = "#0a0d12"; c.beginPath(); c.arc(256, 48, 17, 0, 7); c.fill();
-  c.fillStyle = "#2b3a66"; c.beginPath(); c.arc(251, 43, 5, 0, 7); c.fill();
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  const g = c.createLinearGradient(96, 96, 416, 416);
+  g.addColorStop(0, "#e6e9ec"); g.addColorStop(1, "#c3c8ce");
+  c.fillStyle = g;
+  c.translate(96, 96);
+  c.scale(13.3, 13.3);
+  c.fill(new Path2D("M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"));
+  const map = new THREE.CanvasTexture(cv);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  return map;
 }
 
 /**
- * One texture per screen (each 2x, so at most 1280 x 2708: fine for every GPU). The phone material blends two of them with a
- * vertical offset, which is what makes a screen change read as a scroll. The rounded corners come from a separate mask.
+ * One texture per screen (each 2x, so at most 1280 x 2708: fine for every GPU). The phone's OLED material blends two of them with a
+ * vertical offset, which is what makes a screen change read as a scroll.
  */
 function screenTextures(renderer) {
   S = 2;
   const maps = [drawAsk(), drawAnswer(), drawTrust(), drawDash()].map((cv) => {
     const map = new THREE.CanvasTexture(cv);
     map.colorSpace = THREE.SRGBColorSpace;
+    map.flipY = false; // the model's screen UVs follow the glTF convention
     map.anisotropy = renderer.capabilities.getMaxAnisotropy();
     map.wrapS = map.wrapT = THREE.ClampToEdgeWrapping;
     return map;
   });
-  const mask = document.createElement("canvas");
-  mask.width = W * S;
-  mask.height = H * S;
-  const mc = mask.getContext("2d");
-  mc.scale(S, S);
-  mc.fillStyle = "#000"; mc.fillRect(0, 0, W, H);
-  mc.fillStyle = "#fff"; rr(mc, 0, 0, W, H, 92); mc.fill();
-  return { maps, alphaMap: new THREE.CanvasTexture(mask) };
+  return { maps };
 }
 
 /** The screen material: shows screen A scrolled up by `uScroll` with screen B coming in under it, sampled a little sharper than plain mipmapping. */
 function screenMaterial(tex) {
   const uniforms = { uMapB: { value: tex.maps[1] }, uScroll: { value: 0 }, uBias: { value: -0.9 } };
-  const m = new THREE.MeshBasicMaterial({ map: tex.maps[0], alphaMap: tex.alphaMap, transparent: true, toneMapped: false, depthWrite: false });
+  const m = new THREE.MeshBasicMaterial({ map: tex.maps[0], toneMapped: false, side: THREE.DoubleSide });
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.fragmentShader = shader.fragmentShader
@@ -165,11 +163,11 @@ function screenMaterial(tex) {
       .replace(
         "#include <map_fragment>",
         `#ifdef USE_MAP
-          vec2 uvA = vec2(vMapUv.x, vMapUv.y - uScroll);
-          vec2 uvB = vec2(vMapUv.x, vMapUv.y - uScroll + 1.0);
+          vec2 uvA = vec2(1.0 - vMapUv.x, vMapUv.y + uScroll);
+          vec2 uvB = vec2(1.0 - vMapUv.x, vMapUv.y + uScroll - 1.0);
           vec4 sA = texture2D(map, vec2(uvA.x, clamp(uvA.y, 0.0, 1.0)), uBias);
           vec4 sB = texture2D(uMapB, vec2(uvB.x, clamp(uvB.y, 0.0, 1.0)), uBias);
-          diffuseColor *= (uvA.y >= 0.0 ? sA : sB);
+          diffuseColor *= (uvA.y <= 1.0 ? sA : sB);
         #endif`,
       );
   };
@@ -189,14 +187,24 @@ const smooth = (a, b, v) => ease(Math.min(1, Math.max(0, (v - a) / (b - a))));
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /**
- * The real 3D phone (public/models/smartphone.glb) on one fixed canvas. It has no timeline: every frame it measures the
+ * The real 3D phone, an iPhone 17 Pro (public/models/iphone-17-pro.glb) on one fixed canvas. It has no timeline: every frame it measures the
  * `[data-slot]` placeholders in the page and travels between them as they pass the middle of the screen, so the sections
  * keep their natural height. The last slot is landscape (`data-landscape`): the phone turns on its side there, with the dashboard on its screen, and stops.
  */
 export default function PhoneCanvas({ rootRef }) {
   const canvasRef = useRef(null);
+  const [wide, setWide] = useState(false); // 3D only from 75rem up; narrower screens get StaticPhone pictures
 
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 75rem)");
+    const sync = () => setWide(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!wide) return;
     const root = rootRef.current;
     const canvas = canvasRef.current;
     let renderer;
@@ -207,15 +215,28 @@ export default function PhoneCanvas({ rootRef }) {
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 0.92;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    const key = new THREE.DirectionalLight(0xffffff, 1.6);
-    key.position.set(-300, 400, 600);
-    scene.add(key);
+    scene.environmentIntensity = 0.42; // soft fill only: the shape comes from the key light, so there are real shadows
+    // key light from the top right; it follows the phone so the shadows always cover it
+    const KEY_OFFSET = new THREE.Vector3(520, 640, 560);
+    const key = new THREE.DirectionalLight(0xffffff, 2.3);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.camera.left = -700; key.shadow.camera.right = 700; key.shadow.camera.top = 900; key.shadow.camera.bottom = -900;
+    key.shadow.camera.near = 100; key.shadow.camera.far = 3000;
+    key.shadow.bias = -0.0004; key.shadow.normalBias = 1;
+    key.shadow.radius = 4;
+    scene.add(key, key.target);
+    const rear = new THREE.DirectionalLight(0xffffff, 0.9); // the same top-right light, seen from behind, for the back of the phone while it flips
+    rear.position.set(400, 500, -600);
+    scene.add(rear);
 
     const camera = new THREE.PerspectiveCamera(22, 1, 10, 6000);
     const pivot = new THREE.Group();
@@ -254,29 +275,56 @@ export default function PhoneCanvas({ rootRef }) {
     });
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
-    Promise.all([loader.loadAsync("/models/smartphone.glb"), dashReady]).then(([gltf]) => {
+    Promise.all([loader.loadAsync("/models/iphone-17-pro.glb"), dashReady]).then(([gltf]) => {
       model = gltf.scene;
+      model.rotation.y = Math.PI; // this model's screen faces -z
+      model.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(model);
       size = box.getSize(new THREE.Vector3());
       model.position.sub(box.getCenter(new THREE.Vector3()));
       pivot.add(model);
+      pivot.updateMatrixWorld(true);
       tex = screenTextures(renderer);
-      screen = new THREE.Mesh(new THREE.PlaneGeometry(size.x * 0.895, size.y * 0.955), screenMaterial(tex));
-      screen.position.set(0, 0, size.z / 2 + size.z * 0.02);
-      screen.renderOrder = 1;
-      pivot.add(screen);
-      // Dynamic Island, centred near the top of the screen
-      const sw = size.x * 0.895;
-      const sh = size.y * 0.955;
-      const iw = sw * 0.3;
-      island = new THREE.Mesh(
-        new THREE.PlaneGeometry(iw, iw * 0.3),
-        new THREE.MeshBasicMaterial({ map: islandTexture(), transparent: true, toneMapped: false, depthWrite: false }),
+      let oled = null;
+      let frosted = null;
+      let oledOff = null;
+      model.traverse((o) => {
+        if (!o.isMesh) return;
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        o.castShadow = true;
+        o.receiveShadow = true;
+        mats.forEach((m) => {
+          m.normalMap = null; m.bumpMap = null; m.clearcoatNormalMap = null; // the model's grain lives in these maps; smooth body instead
+          if (m.name === "Anodized_aluminum" || m.name === "Frosted_glass") { m.roughnessMap = null; m.metalnessMap = null; m.roughness = 0.42; m.needsUpdate = true; }
+          if (m.transmission) m.transmission = 0; // no extra render pass; the lens still reads as glass
+          if (m.name === "OLED") oled = o;
+          if (m.name === "Frosted_glass") frosted = o;
+          if (m.name === "OLED_off") { oledOff = o; m.polygonOffset = true; m.polygonOffsetFactor = -4; m.polygonOffsetUnits = -4; } // the real Dynamic Island
+          if (m.name === "Glass") { o.castShadow = false; o.receiveShadow = false; m.transparent = true; m.opacity = 1; m.blending = THREE.AdditiveBlending; m.depthWrite = false; m.envMapIntensity = 0.4; } // cover glass: adds reflections only, never darkens the screen
+        });
+      });
+      screen = oled;
+      oledOff.material = new THREE.MeshBasicMaterial({ color: 0x000000, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, side: THREE.DoubleSide }); // flat black island
+      screen.material = screenMaterial(tex);
+      // Apple logo on the frosted back panel (this model has none)
+      const fb = new THREE.Box3().setFromObject(frosted);
+      const lw = (fb.max.x - fb.min.x) * 0.3;
+      const logo = new THREE.Mesh(
+        new THREE.PlaneGeometry(lw, lw),
+        new THREE.MeshStandardMaterial({ map: logoTexture(), transparent: true, roughness: 0.15, metalness: 0.1, depthWrite: false }),
       );
-      island.userData.baseY = sh / 2 - sh * 0.028 - (iw * 0.3) / 2;
-      island.position.set(0, island.userData.baseY, size.z / 2 + size.z * 0.025);
-      island.renderOrder = 2;
-      pivot.add(island);
+      logo.rotation.y = Math.PI;
+      logo.position.set((fb.max.x + fb.min.x) / 2, (fb.max.y + fb.min.y) / 2 + (fb.max.y - fb.min.y) * 0.08, fb.min.z - size.z * 0.004);
+      logo.renderOrder = 1;
+      pivot.add(logo);
+      // the model's own Dynamic Island, wrapped so it can widen around its centre
+      const ib = new THREE.Box3().setFromObject(oledOff);
+      const grp = new THREE.Group();
+      grp.position.copy(ib.getCenter(new THREE.Vector3()));
+      pivot.add(grp);
+      grp.updateMatrixWorld(true);
+      grp.attach(oledOff);
+      island = grp;
     });
 
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: "200px" });
@@ -320,10 +368,11 @@ export default function PhoneCanvas({ rootRef }) {
       drawn = true;
       pivot.scale.setScalar(h / size.y);
       pivot.position.set(x - vw / 2, -(y - vh / 2), 0);
+      key.target.position.copy(pivot.position);
+      key.position.copy(pivot.position).add(KEY_OFFSET);
       const rad = Math.PI / 180;
       pivot.rotation.order = "ZXY";
       pivot.rotation.set(-lerp(pa.rx, pb.rx, e) * rad, lerp(pa.ry, pb.ry, e) * rad, -lerp(pa.rz, pb.rz, e) * rad);
-      model.traverse((o) => { if (o.material) { o.material.transparent = alpha < 0.99; o.material.opacity = alpha; } });
       // each section has its own screen: changing screen scrolls the content up, like content scrolled on a real phone
       const s = last ? n - 1 : i + e;
       const u = screen.material.userData.uniforms;
@@ -344,7 +393,7 @@ export default function PhoneCanvas({ rootRef }) {
       renderer.dispose();
       scene.traverse((o) => { o.geometry?.dispose?.(); });
     };
-  }, [rootRef]);
+  }, [rootRef, wide]);
 
-  return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-30 h-full w-full [filter:drop-shadow(0_0.5rem_0.75rem_rgb(0_0_0/0.28))_drop-shadow(0_2.5rem_3rem_rgb(0_0_0/0.38))]" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-30 hidden h-full w-full large:block [filter:drop-shadow(0_0.5rem_0.75rem_rgb(0_0_0/0.28))_drop-shadow(0_2.5rem_3rem_rgb(0_0_0/0.38))]" aria-hidden="true" />;
 }
