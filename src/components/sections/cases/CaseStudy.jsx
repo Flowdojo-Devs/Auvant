@@ -38,21 +38,6 @@ export function CaseHero({ c }) {
   );
 }
 
-/** Overview: client, sector, mandate and timeline in one row. */
-export function CaseOverview({ c }) {
-  return (
-    <section className="py-6">
-      <Container>
-        <dl className="grid gap-x-8 gap-y-6 rounded-lg border border-border bg-white p-6 small:grid-cols-2 large:grid-cols-[1.35fr_0.8fr_1.6fr_0.95fr] large:gap-0 large:p-0" fd-parent="">
-          {c.overview.map(([k, v]) => (
-            <div key={k} className="flex flex-col gap-1 large:border-l large:border-border large:px-6 large:py-5 large:first:border-l-0"><dt className="text-caption uppercase tracking-[0.04em] text-subtle">{k}</dt><dd className="text-body font-medium text-primary large:whitespace-nowrap">{v}</dd></div>
-          ))}
-        </dl>
-      </Container>
-    </section>
-  );
-}
-
 /** The article layout used by Insights: table of contents on the left, the text on the right. */
 export function CaseBody({ c }) {
   const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

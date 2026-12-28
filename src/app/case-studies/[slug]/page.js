@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
-import { CaseBody, CaseHero, CaseOverview, CaseQuote, MoreCases } from "@/components/sections/cases/CaseStudy";
+import { CaseBody, CaseHero, CaseQuote, MoreCases } from "@/components/sections/cases/CaseStudy";
 import { CASES } from "@/components/sections/cases/cases";
 import ClosingSection from "@/components/sections/shared/ClosingSection";
 
@@ -23,7 +23,6 @@ export default async function CaseStudyPage({ params }) {
       <Navbar />
       <main>
         <CaseHero c={c} />
-        <CaseOverview c={c} />
         <CaseBody c={c} />
         <CaseQuote c={c} />
         <MoreCases slug={c.slug} />

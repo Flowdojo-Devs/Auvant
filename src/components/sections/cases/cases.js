@@ -8,24 +8,6 @@ export const CASES = [
     "value": "-1.2x",
     "label": "Leverage reduced in 18 months",
     "note": "A carve-out, a refinancing and a buyback, run as one plan.",
-    "overview": [
-      [
-        "Client",
-        "Meridian Holdings, London"
-      ],
-      [
-        "Sector",
-        "Industrials"
-      ],
-      [
-        "Mandate",
-        "Carve-out, refinancing and buyback"
-      ],
-      [
-        "Timeline",
-        "18 months"
-      ]
-    ],
     "quote": "We went into the board meeting with one model, three options and a partner who had already stress-tested all of them.",
     "who": "Group CFO",
     "where": "Meridian Holdings, London",
@@ -71,24 +53,6 @@ export const CASES = [
     "value": "$310M",
     "label": "Liquidity unlocked",
     "note": "Refinancing tied to commissioning milestones.",
-    "overview": [
-      [
-        "Client",
-        "Listed Energy Group, Europe"
-      ],
-      [
-        "Sector",
-        "Energy"
-      ],
-      [
-        "Mandate",
-        "Project finance and refinancing"
-      ],
-      [
-        "Timeline",
-        "14 months"
-      ]
-    ],
     "quote": "Our lenders could finally see the project's funding need move with its delivery schedule, and so could our board.",
     "who": "Chief Financial Officer",
     "where": "Listed Energy Group, Europe",
@@ -134,24 +98,6 @@ export const CASES = [
     "value": "+1.8 pts",
     "label": "ROIC uplift",
     "note": "The pipeline funded programme by programme.",
-    "overview": [
-      [
-        "Client",
-        "Private Healthcare Group, UK"
-      ],
-      [
-        "Sector",
-        "Healthcare"
-      ],
-      [
-        "Mandate",
-        "Portfolio strategy and capital allocation"
-      ],
-      [
-        "Timeline",
-        "24 months"
-      ]
-    ],
     "quote": "Every programme now has its own case for capital, and the board can see what each pound is expected to return.",
     "who": "Chief Financial Officer",
     "where": "Private Healthcare Group, UK",
@@ -197,24 +143,6 @@ export const CASES = [
     "value": "$140M",
     "label": "Working capital freed",
     "note": "Cash forecast week by week through the peak.",
-    "overview": [
-      [
-        "Client",
-        "Consumer Retail Group, North America"
-      ],
-      [
-        "Sector",
-        "Consumer"
-      ],
-      [
-        "Mandate",
-        "Working capital and cash flow management"
-      ],
-      [
-        "Timeline",
-        "One peak season"
-      ]
-    ],
     "quote": "A monthly view hid our tightest weeks. Once we forecast week by week, we knew exactly when we needed cash and when we did not.",
     "who": "Group Treasurer",
     "where": "Consumer Retail Group, North America",
