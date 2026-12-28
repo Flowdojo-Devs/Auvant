@@ -64,7 +64,7 @@ export function CaseQuote({ c }) {
   );
 }
 
-/** The other three case studies. */
+/** The next three case studies after this one. */
 export function MoreCases({ slug }) {
   return (
     <section className="py-12 large:py-20">
@@ -74,7 +74,7 @@ export function MoreCases({ slug }) {
           <h2 fd-animate="heading-reveal" className="heading-h2">Every mandate is judged on one number.</h2>
         </div>
         <ul className="grid gap-3 md:grid-cols-3" fd-parent="">
-          {CASES.filter((x) => x.slug !== slug).map((x) => (
+          {[1, 2, 3].map((n) => CASES[(CASES.findIndex((x) => x.slug === slug) + n) % CASES.length]).map((x) => (
             <li key={x.slug}>
               <Link href={`/case-studies/${x.slug}`} className={s.card}>
                 <span className={s.tag}>{x.sector}</span>

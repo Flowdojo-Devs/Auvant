@@ -9,7 +9,7 @@ import s from "./Spotlight.module.css";
 
 const photo = (name) => `/images/industries/spot-${name}.webp`;
 
-// Figma 131:33666 (copy and figures from 156:8511 to 156:8836). Technology and Automotive have no case study page yet.
+// Figma 131:33666 (copy and figures from 156:8511 to 156:8836).
 const SECTORS = [
   {
     name: "Energy", image: "energy", position: "50% 15%",
@@ -41,7 +41,7 @@ const SECTORS = [
     title: "Fast growth. Contested valuations. Idle cash.",
     text: "Growth outruns proof of value, so every deal gets priced on a story. Meanwhile, cash piles up on the balance sheet with no clear plan.",
     help: ["Value targets on unit economics, not headlines", "Weigh every acquisition against cash and dilution", "Set a clear policy for buybacks and growth capital"],
-    button: ["Talk To A Partner", "/contact"],
+    button: ["Read Case Study", "/case-studies/technology"],
   },
   {
     name: "Consumer", image: "consumer",
@@ -57,7 +57,7 @@ const SECTORS = [
     title: "EV transition. Ageing plants. Supplier risk.",
     text: "Billions must go into EV platforms while combustion plants still earn the profit, and one weak supplier can stop a whole line.",
     help: ["Phase EV investment against combustion cash flow", "Right-size the plant footprint before it costs you", "Spot supplier distress before it stops a line"],
-    button: ["Talk To A Partner", "/contact"],
+    button: ["Read Case Study", "/case-studies/automotive"],
   },
 ];
 

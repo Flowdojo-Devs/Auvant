@@ -27,15 +27,28 @@
   transition: background-color 0.3s, color 0.3s;
 }
 /* the highlighted card of the design */
-.card:is(:hover, :focus-visible) {
+.card:is(:hover, :focus-visible, [data-active]) {
   border-color: var(--color-green);
   background: var(--color-neutral-10);
   box-shadow: 0 0 0 0.125rem #65a3581a, 0 0.75rem 1.5rem -0.375rem #65a35859;
 }
-.card:is(:hover, :focus-visible) .tag {
+.card:is(:hover, :focus-visible, [data-active]) .tag {
   background: var(--color-green);
   color: var(--color-neutral-10);
 }
 @media (min-width: 62rem) {
   .panel { padding: 2.5rem; }
+}
+
+/* results share one grid cell; the chosen one fades in */
+.result {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0s 0.4s;
+}
+.result[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s;
 }
