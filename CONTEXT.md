@@ -1,6 +1,6 @@
 # Auvant: project context
 
-Last updated: 2026-12-17.
+Last updated: 2026-12-28.
 
 ## What it is
 Marketing site for Auvant (AI-powered capital advisory for enterprise finance), built from the Flowdojo Next.js starter. Sanity was removed on 2026-12-28: content is static in the components and there is no CMS, Studio or `/blog` (Insights is the blog). Process: `INSTRUCTIONS.md`.
@@ -24,18 +24,18 @@ Marketing site for Auvant (AI-powered capital advisory for enterprise finance), 
 | - | Navbar (header) | `131:25462` | Done |
 | 1 | Hero with dashboard | `131:25488` | Done |
 | 2 | Company logo strip | `131:26318` | Done |
-| 3 | One workspace for every capital decision | `131:26336` | Done |
+| 3 | One workspace for every capital decision (tabs 02-04 use the Figma cards, `home/WorkspaceCards.jsx`) | `131:26336` | Done |
 | 4 | From scattered numbers to a decision | `131:26557` | Done |
-| 5 | From first question to board approval | `131:26615` | Done |
+| 5 | From first question to board approval (three card sets chosen by hovering, focusing or tapping a step; `home/ProcessTabs.jsx`, `ProcessCards`, `ProcessSets.jsx`; first set active by default) | `131:26615` | Done |
 | 6 | The data is everywhere | `131:26770` | Done |
-| 7 | Plugs into the finance stack | `131:27176` | Done |
+| 7 | Plugs into the finance stack (arcs from 62rem up; below that the items are a centred, wrapping stack) | `131:27176` | Done |
 | 8 | Client stories | `131:27235` | Done |
 | 9 | Pricing | `131:27288` | Done |
 | 10 | FAQs | `131:27402` | Done |
 | 11 | Closing call to action | `131:27442` | Built, waiting for approval |
 | - | Footer | `131:28278` | Done |
 
-Fidelity check at 1440px done 2026-12-16 (report: `.design/home/fidelity-report.md`, local only). Colours are theme tokens, images use `next/image`, sections use `<Container>` and are registered in `page-sections.tsx`.
+Fidelity check at 1440px done 2026-12-16 (report: `.design/home/fidelity-report.md`, local only). Colours are theme tokens, images use `next/image`, sections use `<Container>` and are composed directly in each `page.js` (there is no section registry).
 
 `src/app/page.js` renders the finished sections from `src/components/sections/home/` (static content).
 
@@ -83,14 +83,15 @@ The grid lists ten real articles (`sections/insights/articles.js`, text in `bodi
 | Stats (shared `StatsSection`) | `131:33493` | Done |
 | Six sectors (`ui/SectorCard`; the tilted green card is the hover state) | `131:33507` | Done |
 | Challenge and how we solve it | `131:33666` | Skipped for now (user asked) |
+| Sector Spotlight (`industries/SpotlightSection`: six sector panels stacked in one grid cell so nothing shifts, white-pill active tab, no autoplay; Technology and Automotive link to their case pages) | no Figma frame | Built, waiting for approval |
 | Client logos (shared `LogoMarquee`) | `131:33731` | Done |
 | Four steps (shared `FeatureCardsSection`) | `131:33749` | Done |
-| One number per mandate (fixed featured case in the green panel; the other three are linked cards with a hover state) | `131:33782` | Done |
+| Client Results (`industries/ResultsSection`, client component: the Energy, Healthcare and Consumer cards choose which result the green panel shows on hover, focus or click; all panels share one grid cell; Energy opens the Meridian panel, as in Figma) | `131:33782` | Done |
 | FAQs (shared `FaqsSection`) | `131:33854` | Built, waiting for approval |
 | Closing CTA (shared `ClosingSection`) | `131:33894` | Built, waiting for approval |
 
 ## Case studies (`/case-studies/[slug]`, no Figma design)
-Four pages (meridian-holdings, energy, healthcare, consumer) from the developer's document `Auvant_Expanded_Case_Studies.docx`; layout follows flowdojo.in/case-studies in our theme. Data in `sections/cases/cases.js`, components in `sections/cases/CaseStudy.jsx` (hero with headline figure, four numbered sections with a sticky title, client quote in the green panel, more case studies, shared closing CTA). The Industries result cards link here. The Insights article on Meridian stays. Document text is verbatim; client descriptors, quotes and the photos of Energy, Healthcare and Consumer are illustrative (the photos are reused from Industries and Insights). Status: built, waiting for approval.
+Six pages (meridian-holdings, energy, healthcare, consumer, technology, automotive) from the developer's documents `Auvant_Expanded_Case_Studies.docx` and `Auvant_Technology_and_Automotive_Case_Studies.docx`; layout follows flowdojo.in/case-studies in our theme. Data in `sections/cases/cases.js`, components in `sections/cases/CaseStudy.jsx` (hero with headline figure, four numbered sections with a sticky title, client quote in the green panel, more case studies, shared closing CTA). The Industries result cards link here. The Insights article on Meridian stays. Document text is verbatim; client descriptors, quotes and the photos are illustrative (reused from Industries and Insights). Technology (Lolvana Technology, Singapore, -18%) and Automotive (Vantor Automotive, Stuttgart, $600M) have no quote in their document, so their two quotes are placeholders. Healthcare (Kestrel Pharmaceuticals, Basel) and Consumer (Northgate Retail, Manchester) use the updated details and new photos; Meridian's contact is Joshua Alexandria. `MoreCases` shows the next three cases cyclically. Status: built, waiting for approval.
 
 ## Contact page (`/contact`, no Figma design)
 | Section | Status |
@@ -135,9 +136,14 @@ Four ordinary sections with no fixed or viewport heights (`sections/ai/AiStorySe
 - Metadata: every page sets its own `title` ("Page - Auvant") and `description`; the root layout sets the home title, `metadataBase` (from `NEXT_PUBLIC_SITE_URL`, falling back to the Vercel URL) and Open Graph basics. Favicon is the supplied `src/app/icon.svg` plus `src/app/apple-icon.png` (rendered from it).
 - Navbar has a Product dropdown (desktop, hover or focus): the three product pages on the left, a small illustration of the hovered page on the right (`layout/ProductPreviews.jsx`). On mobile the three pages are listed under "Product". The footer's Product column links to the same pages.
 - Dark bands end with `Points` (`scenario/bits.jsx`): three icon, title and text points in the same columns on every page. The globe (`scenario/Globe`) draws a drop shadow on the floor under it.
-- Every tab section uses `<Tabs>` (`src/components/ui/Tabs.jsx`); its motion is set by attribute (`data-rise`, `data-tab*`, styled in `globals.css`). Platform tabs 02-06 have placeholder copy and visuals (Figma has titles only).
+- Every tab section uses `<Tabs>` (`src/components/ui/Tabs.jsx`); its motion is set by attribute (`data-rise`, `data-tab*`, styled in `globals.css`). Platform tabs 02-06 use the Figma cards (`platform/PlatformCards.jsx`); their copy is still the Figma text.
 - Shared across pages: `Navbar` and `Footer` (`src/components/layout/`, footer added by `SiteShell`) `ClosingSection` (props `heading`, `text`, `button`) `StatsSection` (prop `stats`) `FaqsSection` (props `heading`, `text`, `items`), `LogoMarquee` and `FeatureCardsSection` (props `eyebrow`, `heading`, `cards`), all in `src/components/sections/shared/`.
 - Inner page template (`shared/GradientHero`, props `badge`, `heading`, `text`, `buttons`, `floaters`, `visual`, `label`): green gradient hero, centred heading, rings with dots, a product window rising from the bottom and floating cards. Reference: a fintech hero the developer supplied. Every new product or inner page starts with it; the page supplies its own `visual` and floaters (see `sections/products/CapitalHeroSection`).
+- Footer credit: under the copyright, "Website by" and the Flowdojo logo (`public/images/flowdojo-logo.svg`, the light version darkened with `brightness-0`) linking to https://www.flowdojo.in; hover darkens the text and slides the logo 4px.
+- `public/robots.txt` allows every crawler (search and AI bots); there is no sitemap yet. `.gitignore` also covers `.shipstudio-team/`, `Thumbs.db` and `.claude/worktrees/`.
+- Images are WebP (compressed with `sharp`, which is a dependency); `public/` is about 5 MB. Dynamically built asset paths (`sector-${name}`, `step-${icon}`, `spot-${name}`, `path-${icon}`, `sec-${icon}`, `avatar-${n}`, `phone-${n}`) look unused to a text scan but are used: do not delete them. Unused `ui/FaqSection`, `ui/TestimonialCard` and the packages `@gsap/react`, `lucide`, `tailwind-merge`, `class-variance-authority` were removed on 2026-12-28.
+- New theme tokens: `green-mid`, `green-soft`, `green-pale`, `green-ink`, `avatar`, `notice-soft`.
+- Auvant AI phone: it passes behind the navbar when it scrolls past the top on laptops. The developer wanted the overlap reduced but rejected both fixes tried (drawing it above the navbar, and stopping it under the navbar), so it was left as it was. Open.
 - Fonts: Geist and Hedvig Letters Serif (files supplied by the developer). Geist replaces Helvetica Neue on buttons.
 - Motion: keep `fd-animate` and Lenis.
 - Page transitions: React `<ViewTransition>` default cross-fade, no custom CSS (`layout/PageTransition`, keyed by pathname in `SiteShell`). Browser Back/Forward do not animate (React limitation).
@@ -155,7 +161,7 @@ Four ordinary sections with no fixed or viewport heights (`sections/ai/AiStorySe
 ## Open questions
 - Card mockups in later sections: export from Figma as images, or build in code?
 - The mobile menu will be redesigned later (developer will say how).
-- Workspace tabs 02-04: Figma has titles only; descriptions and visuals are placeholders.
+- Remaining Figma "Assets Prep" frame not yet applied: Mobile `156:5672`. The Home process step icons are still the plain 1, 2, 3 versions.
 - Workspace tabs: below 62rem the visual opens inside the open tab; from 62rem up it sits on the right (rendered once, placed by JS).
 - Timeline: Figma numbers the steps 01, 03, 04, 02; the site uses 01-04. Inactive steps at 50% opacity.
 - Play-once numbers and bars use the `data-count` and `data-grow` attributes (`src/animations/dataAnimations.js`).
