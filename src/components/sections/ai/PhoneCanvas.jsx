@@ -246,7 +246,6 @@ export default function PhoneCanvas({ rootRef }) {
     let model = null;
     let screen = null;
     let tex = null;
-    let island = null;
     let size = null;
     let visible = false;
     let drawn = false;
@@ -317,14 +316,6 @@ export default function PhoneCanvas({ rootRef }) {
       logo.position.set((fb.max.x + fb.min.x) / 2, (fb.max.y + fb.min.y) / 2 + (fb.max.y - fb.min.y) * 0.08, fb.min.z - size.z * 0.004);
       logo.renderOrder = 1;
       pivot.add(logo);
-      // the model's own Dynamic Island, wrapped so it can widen around its centre
-      const ib = new THREE.Box3().setFromObject(oledOff);
-      const grp = new THREE.Group();
-      grp.position.copy(ib.getCenter(new THREE.Vector3()));
-      pivot.add(grp);
-      grp.updateMatrixWorld(true);
-      grp.attach(oledOff);
-      island = grp;
     });
 
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: "200px" });
@@ -379,8 +370,6 @@ export default function PhoneCanvas({ rootRef }) {
       screen.material.map = tex.maps[i];
       u.uMapB.value = tex.maps[last ? i : j];
       u.uScroll.value = last ? 0 : e;
-      // the island widens a little while the screen changes, like the real one reacting
-      island.scale.x = 1 + 0.45 * Math.sin(Math.PI * (s - Math.floor(s)));
       renderer.render(scene, camera);
     };
     tick();
