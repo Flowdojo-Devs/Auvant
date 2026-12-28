@@ -148,7 +148,7 @@ export default function ProcessCards() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Image width={64} height={64} src="/images/hero/partner.png" alt="" className="w-[1.625rem] flex-none rounded" />
+            <Image width={64} height={64} src="/images/hero/partner.webp" alt="" className="w-[1.625rem] flex-none rounded" />
             <p className="text-[0.625rem] leading-[1.2]">
               <span className="block text-[0.75rem] leading-[1.167] font-medium text-primary">Elena Marchetti</span>
               Lead partner

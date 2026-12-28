@@ -5,9 +5,9 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import TeamCard from "@/components/ui/TeamCard";
 
 const PEOPLE = [
-  { photo: "/images/about/partner-1.png", name: "James Okafor", role: "Managing Partner" },
-  { photo: "/images/about/partner-2.png", name: "Elena Marchetti", role: "Partner" },
-  { photo: "/images/about/partner-3.png", name: "Sid Raman", role: "Head of Auvant AI" },
+  { photo: "/images/about/partner-1.webp", name: "James Okafor", role: "Managing Partner" },
+  { photo: "/images/about/partner-2.webp", name: "Elena Marchetti", role: "Partner" },
+  { photo: "/images/about/partner-3.webp", name: "Sid Raman", role: "Head of Auvant AI" },
 ];
 
 export default function PartnersSection({

@@ -43,7 +43,7 @@ export function ConnectVisual() {
             <circle className={s.pulse} cx="400" cy="142" r="4" />
           </g>
         </svg>
-        <Image src="/images/platform/globe.png" alt="" width={432} height={432} className={s.globe} />
+        <Image src="/images/platform/globe.webp" alt="" width={432} height={432} className={s.globe} />
         {FEEDS.map(([name, label, position], i) => (
           <div key={name} className={`absolute ${position}`} {...rise(i + 1)}>
             <p className={`${s.chip} flex items-center gap-1.5 rounded-md border border-border bg-white p-1.5 text-[0.75rem] leading-[1.167] whitespace-nowrap text-primary shadow-[0_0.25rem_0.5rem_#65656514]`}>

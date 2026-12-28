@@ -8,7 +8,7 @@ const CHAT = {
   question: "What happens to covenant headroom if we refinance the 2028 notes this quarter?",
   answer: "Headroom improves from *1.8×* to *2.3×* by Q2 FY27. Interest cost falls about *$4.2M* a year, and the *1.5×* floor is never tested in the stress case.",
   sources: ["Debt schedule · v14", "Lender terms · p.12", "Stress case"],
-  reviewer: { photo: "/images/hero/partner.png", title: "Reviewed by Elena Marchetti", note: "Cleared for the board pack" },
+  reviewer: { photo: "/images/hero/partner.webp", title: "Reviewed by Elena Marchetti", note: "Cleared for the board pack" },
 };
 
 const POINTS = [

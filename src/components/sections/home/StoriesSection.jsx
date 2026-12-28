@@ -24,7 +24,7 @@ const STORIES = [
     quote: "We walked into the board meeting with one model, three tested scenarios and a clear recommendation. The refinancing was approved in a single session.",
   },
   {
-    image: "/images/hero/partner.png",
+    image: "/images/hero/partner.webp",
     name: "Group Treasurer",
     company: "Mid-Market Manufacturer, North America",
     quote: "Our covenant headroom used to be a quarterly spreadsheet exercise. Now we see it move with every rate change and know the answer before the lenders call.",

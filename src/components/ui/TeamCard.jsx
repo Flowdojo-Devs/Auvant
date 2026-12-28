@@ -2,7 +2,7 @@ import Image from "next/image";
 import s from "./TeamCard.module.css";
 
 /**
- * <TeamCard photo="/images/about/partner-1.png" name="…" role="…" />
+ * <TeamCard photo="/images/about/partner-1.webp" name="…" role="…" />
  * The photo is a cut-out, so the green backdrop and glow are added here.
  */
 export default function TeamCard({ photo, name, role }) {

@@ -48,7 +48,7 @@ export default function CovenantVisual() {
       </div>
 
       <div data-rise="" style={{ "--step": 4.5 }} className="flex items-center gap-2 rounded-lg bg-white py-2 pr-3 pl-2">
-        <Image width={64} height={64} src="/images/hero/partner.png" alt="" className="w-8 flex-none rounded-md border border-border" />
+        <Image width={64} height={64} src="/images/hero/partner.webp" alt="" className="w-8 flex-none rounded-md border border-border" />
         <div className="text-caption text-muted">
           <p className="mb-1 text-[0.875rem] leading-none font-medium tracking-[-0.02em] text-primary">Partner Notified</p>
           <p>Elena Marchetti · reviewing options</p>

@@ -6,21 +6,21 @@ import s from "./Boardroom.module.css";
 
 const CARDS = [
   {
-    image: "/images/about/story-1.jpg",
+    image: "/images/about/story-1.webp",
     alt: "A founder of the firm in afternoon light",
     title: "Founded by operators,\nnot consultants.",
     text: "Our founders spent two decades as CFOs and treasurers, watching boards make major calls on numbers nobody could trace. They left to build the advisory firm they had always wanted to hire.",
     points: ["Started by three former CFOs and a strategy partner", "First mandate: refinancing for a listed industrial", "Partner-led on every engagement from day one"],
   },
   {
-    image: "/images/about/story-2.jpg",
+    image: "/images/about/story-2.webp",
     alt: "The team working at a long shared desk",
     title: "One live model instead of\nslide decks.",
     text: "We stopped sending decks. Clients and partners moved into one live capital model, so every board conversation starts from the same numbers.",
     points: ["First 20 clients moved into the shared model", "Expanded to 22 markets across four regions", "352+ enterprise and listed clients today"],
   },
   {
-    image: "/images/about/story-3.jpg",
+    image: "/images/about/story-3.webp",
     alt: "A presentation in a meeting room",
     title: "AI that answers, a partner\nwho signs.",
     text: "Our AI analyst models scenarios and answers with its sources attached. Nothing it produces reaches a board until a named partner has reviewed it and signed it off.",

@@ -6,11 +6,11 @@ import TeamSlider from "./TeamSlider";
 import s from "./AboutHero.module.css";
 
 const PHOTOS = [
-  { src: "/images/about/team-1.jpg", alt: "A partner presenting to a room" },
-  { src: "/images/about/team-2.jpg", alt: "Two advisors in discussion at a table" },
-  { src: "/images/about/team-3.jpg", alt: "A partner writing notes at a desk" },
-  { src: "/images/about/team-4.jpg", alt: "Two people shaking hands" },
-  { src: "/images/about/team-5.jpg", alt: "A team meeting around a round table" },
+  { src: "/images/about/team-1.webp", alt: "A partner presenting to a room" },
+  { src: "/images/about/team-2.webp", alt: "Two advisors in discussion at a table" },
+  { src: "/images/about/team-3.webp", alt: "A partner writing notes at a desk" },
+  { src: "/images/about/team-4.webp", alt: "Two people shaking hands" },
+  { src: "/images/about/team-5.webp", alt: "A team meeting around a round table" },
 ];
 
 // falling lines: outer pair from the 62rem layout up, inner pair only on wide screens
