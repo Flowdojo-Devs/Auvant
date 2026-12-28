@@ -53,3 +53,12 @@ next-env.d.ts
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# Ship Studio comment records (travel on their own git ref)
+.shipstudio-team/
+
+# macOS and Windows junk
+Thumbs.db
+
+# local assistant files
+.claude/worktrees/
