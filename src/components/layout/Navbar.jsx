@@ -192,7 +192,7 @@ export default function Navbar() {
             {navItems.map((item) =>
               item.menu ? (
                 <li key={item.label} className="overflow-hidden border-b border-white/10 py-2 first:border-t">
-                  <p className="mobile-nav-link-text block pt-3 pb-1 font-heading text-4xl leading-none">{item.label}</p>
+                  <p className="mobile-nav-link-text block pt-4 pb-1 font-heading text-[1.5rem] leading-[1.2]">{item.label}</p>
                   <ul className="mobile-nav-link-text flex flex-col pb-2">
                     {PRODUCTS.map((product) => (
                       <li key={product.title}><Link href={product.href} onClick={() => setOpen(false)} className="block py-1.5 text-large text-white/70 transition-colors hover:text-white">{product.title}</Link></li>
@@ -201,7 +201,7 @@ export default function Navbar() {
                 </li>
               ) : (
                 <li key={item.label} className="overflow-hidden border-b border-white/10 py-2 first:border-t">
-                  <Link href={item.href} onClick={() => setOpen(false)} className="mobile-nav-link-text block py-3 font-heading text-4xl leading-none transition-colors hover:text-secondary">
+                  <Link href={item.href} onClick={() => setOpen(false)} className="mobile-nav-link-text block pt-4 pb-3 font-heading text-[1.5rem] leading-[1.2] transition-colors hover:text-secondary">
                     {item.label}
                   </Link>
                 </li>
