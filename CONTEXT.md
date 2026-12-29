@@ -133,7 +133,7 @@ Four ordinary sections with no fixed or viewport heights (`sections/ai/AiStorySe
 | 3D story (hero, ask, features, dashboard), How it works, quote, trust, related, FAQs, closing CTA | Built, waiting for approval |
 
 ## Decisions
-- Metadata: every page sets its own `title` ("Page - Auvant") and `description`; the root layout sets the home title, `metadataBase` (from `NEXT_PUBLIC_SITE_URL`, falling back to the Vercel URL) and Open Graph basics. Favicon is the supplied `src/app/icon.svg` plus `src/app/apple-icon.png` (rendered from it).
+- Metadata: every page sets its own `title` ("Page - Auvant") and `description`; the root layout sets the home title, `metadataBase` (from `NEXT_PUBLIC_SITE_URL`, falling back to https://www.auvantcapital.com, the live domain) and Open Graph basics. Favicon is the supplied `src/app/icon.svg` plus `src/app/apple-icon.png` (rendered from it).
 - Navbar has a Product dropdown (desktop, hover or focus): the three product pages on the left, a small illustration of the hovered page on the right (`layout/ProductPreviews.jsx`). On mobile the three pages are listed under "Product". The footer's Product column links to the same pages.
 - Dark bands end with `Points` (`scenario/bits.jsx`): three icon, title and text points in the same columns on every page. The globe (`scenario/Globe`) draws a drop shadow on the floor under it.
 - Every tab section uses `<Tabs>` (`src/components/ui/Tabs.jsx`); its motion is set by attribute (`data-rise`, `data-tab*`, styled in `globals.css`). Platform tabs 02-06 use the Figma cards (`platform/PlatformCards.jsx`); their copy is still the Figma text.

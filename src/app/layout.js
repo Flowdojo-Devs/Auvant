@@ -4,7 +4,7 @@ import SiteShell from "@/components/layout/SiteShell";
 
 import localFont from "next/font/local";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://auvant-fd.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.auvantcapital.com";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
