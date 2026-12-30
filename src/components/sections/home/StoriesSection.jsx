@@ -30,7 +30,7 @@ const STORIES = [
     quote: "Our covenant headroom used to be a quarterly spreadsheet exercise. Now we see it move with every rate change and know the answer before the lenders call.",
   },
   {
-    image: img("client-placeholder.svg"),
+    image: img("client-3.webp"),
     name: "Chief Financial Officer",
     company: "Private Healthcare Group, UK",
     quote: "The board pack used to take two weeks of rework. This time every figure traced back to its source, a partner had signed it off, and the budget passed on the first reading.",
