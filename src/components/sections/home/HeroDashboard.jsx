@@ -245,7 +245,7 @@ export function DashboardApp() {
                 <div className={s.facts}>
                   <p className={s.fact}>Relationship:<span><Icon name="signal" className={s.iconLg} />Very Strong</span></p>
                   <p className={s.fact}>Client Since:<span>March 2021</span></p>
-                  <p className={s.fact}>Lead Partner:<span><Image width={32} height={32} src={img("partner.png")} alt="" className={s.face} />Elena Marchetti</span></p>
+                  <p className={s.fact}>Lead Partner:<span><Image width={32} height={32} src={img("partner.webp")} alt="" className={s.face} />Elena Marchetti</span></p>
                   <p className={s.fact}>Next Board:<span>30 Oct 2026</span></p>
                 </div>
                 <div className={s.rule} />
